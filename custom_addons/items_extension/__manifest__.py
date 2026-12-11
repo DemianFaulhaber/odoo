@@ -14,6 +14,7 @@ Long description of module's purpose
         'views/product_template_hide_fields.xml',
         'views/product_list_extension.xml',
     ],
+    'license': 'LGPL-3',
     'installable': True,
     'application':True,
 }

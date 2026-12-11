@@ -1,8 +1,18 @@
 {
     'name': 'Sale Extension',
-    'version': '1.0',
-    'depends': ['sale', 'product', 'global_utilities', 'base', 'calendar', 'mail'],
+    'version': '18.0.1.1.0',
+    'depends': [
+        'sale_management',
+        'sale_stock',
+        'sale_pdf_quote_builder',
+        'l10n_ar',
+        'calendar',
+        'global_utilities',
+        'items_extension',
+    ],
     'data': [
+        'data/ir_sequence.xml',
+        'data/ir_cron.xml',
         'views/sale_order_form_inherit.xml',
         'views/res_partner_form_extension.xml',
         'views/res_partner_form_hide_fields.xml',
@@ -12,9 +22,7 @@
         'views/res_partner_kanban_extension.xml',
         'views/sale_order_list_extension.xml',
         'views/sale_order_custom_templates.xml',
-        # 'views/remove_email_button.xml',
         'views/mail_template_inherit.xml',
-        # 'views/email_template.xml'
     ],
     'assets': {
         'web.assets_backend': [
@@ -22,10 +30,9 @@
             'sale_extension/static/src/scss/hide_buttons.scss',
             'sale_extension/static/src/scss/sales_kanban_hide_fields.scss',
             'sale_extension/static/src/scss/sale_order_custom.scss',
-            'sale_extension/static/src/js/sale_order_list_colors.js',
-            'sale_extension/static/src/js/sale_order_tabs.js'
         ],
     },
+    'license': 'LGPL-3',
     'installable': True,
     'application':True,
     'auto_install': False,

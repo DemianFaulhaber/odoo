@@ -1,0 +1,10 @@
+.git
+venv
+frontend
+debian
+doc
+setup
+*.log
+**/__pycache__
+**/*.pyc
+.env

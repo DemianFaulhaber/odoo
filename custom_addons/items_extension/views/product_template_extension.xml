@@ -6,7 +6,7 @@
             <field name="inherit_id" ref="product.product_template_only_form_view"/>
             <field name="arch" type="xml">
                 <xpath expr="//group[@name='group_general']" position="inside">
-                    <field name="item_category" placeholder='Categoría'/>
+                    <field name="item_category" placeholder='Categoría' string="Categoría"/>
                     <field name="item_brand" placeholder='Marca del producto'/>
                     <field name="item_model" placeholder='Modelo'/>
                     <field name="item_description" placeholder='Descripción del producto...'/>
@@ -28,7 +28,7 @@
             <field name="model">product.template</field> <field name="inherit_id" ref="product.product_template_kanban_view"/> <field name="arch" type="xml">
                 <xpath expr="//span[field[@name='list_price']]" position="after">
                     <div class="mt-2"> 
-                        <field name="item_description" class="o_text_overflow"/>
+                        <field name="item_model" class="o_text_overflow"/>
                     </div>
                 </xpath>
             </field>

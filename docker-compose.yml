@@ -1,0 +1,62 @@
+# Index: PostgreSQL + Odoo (backend) + nginx con el front de React.
+#
+#   cp .env.example .env   # y completá las contraseñas
+#   docker compose up -d --build
+#
+# App de ventas: http://localhost:${HTTP_PORT:-8080}/app/
+# Backoffice Odoo: http://localhost:${HTTP_PORT:-8080}/odoo
+name: index
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Definí DB_PASSWORD en .env}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    build:
+      context: .
+      dockerfile: docker/odoo/Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_USER: odoo
+      DB_PASSWORD: ${DB_PASSWORD}
+      ODOO_DB: ${ODOO_DB:-index}
+      ODOO_MASTER_PASSWORD: ${ODOO_MASTER_PASSWORD:?Definí ODOO_MASTER_PASSWORD en .env}
+      ODOO_ADMIN_PASSWORD: ${ODOO_ADMIN_PASSWORD:?Definí ODOO_ADMIN_PASSWORD en .env}
+      ODOO_WORKERS: ${ODOO_WORKERS:-2}
+      ODOO_MODULES: ${ODOO_MODULES:-sale_extension,index_inventory,index_frontend_api}
+      ODOO_UPDATE: ${ODOO_UPDATE:-}
+      COMPANY_NAME: ${COMPANY_NAME:-Index Technology}
+    volumes:
+      # filestore (adjuntos), sesiones y PDFs archivados (sales_folder)
+      - odoo-data:/var/lib/odoo
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      ODOO_DB: ${ODOO_DB:-index}
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    depends_on:
+      odoo:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  odoo-data:

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_index_inventory" model="ir.ui.view">
+        <field name="name">product.template.form.index.inventory</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Inventario Index" name="index_inventory">
+                    <group>
+                        <group string="Clasificación">
+                            <field name="inventory_kind"/>
+                            <field name="inventory_measure"/>
+                            <field name="inventory_used_for"/>
+                            <field name="inventory_supplier"/>
+                            <field name="inventory_lead_time"/>
+                        </group>
+                        <group string="Niveles">
+                            <field name="stock_min"/>
+                            <field name="stock_max"/>
+                            <field name="qty_in_process"/>
+                            <field name="process_ref"/>
+                            <field name="stock_state" widget="badge"
+                                   decoration-danger="stock_state in ('out', 'low')"
+                                   decoration-warning="stock_state == 'mid'"
+                                   decoration-success="stock_state == 'ok'"
+                                   decoration-info="stock_state == 'excess'"/>
+                            <field name="stock_suggested"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

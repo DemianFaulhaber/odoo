@@ -51,3 +51,12 @@ package.json
 /man/
 /share/
 /src/
+
+# Entorno local
+venv/
+*.log
+odoo.conf
+!.env.example
+!.dockerignore
+!frontend/package.json
+!frontend/package-lock.json

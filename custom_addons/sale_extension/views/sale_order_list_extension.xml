@@ -12,9 +12,6 @@
                 <attribute name="column_invisible">True</attribute>
                 <attribute name="optional">hide</attribute>
             </xpath>
-            <xpath expr="//field[@name='team_id']" position="attributes">
-                <attribute name="optional">hide</attribute>
-            </xpath>
             <xpath expr="//field[@name='amount_untaxed']" position="attributes">
                 <attribute name="column_invisible">True</attribute>
                 <attribute name="optional">hide</attribute>
@@ -63,6 +60,9 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_quotation_tree_with_onboarding"/>
         <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="class">o_sale_index_list</attribute>
+            </xpath>
             <xpath expr="//field[@name='name']" position="attributes">
                 <attribute name="string">Número de presupuesto</attribute>
             </xpath>
@@ -74,13 +74,20 @@
             <xpath expr="//field[@name='amount_total']" position="after">
                 <field name="buy_order_display" optional="show"/>
                 <field name="buy_order_date" optional="show"/>
-                <field name="order_note_state" optional="show"/>
+                <field name="order_note_state" optional="show" widget="badge"
+                       decoration-danger="order_note_state == 'emitida'"
+                       decoration-warning="order_note_state == 'process'"
+                       decoration-success="order_note_state == 'finished'"/>
                 <field name="order_note_date" optional="show"/>
                 <field name="remito_number" optional="show"/>
-                <field name="remito_status" optional="show"/>
+                <field name="remito_status" optional="show" widget="badge"
+                       decoration-danger="remito_status == 'pending'"
+                       decoration-success="remito_status == 'delivered'"/>
                 <field name="remito_date" optional="show"/>
                 <field name="bill_number" optional="show"/>
-                <field name="bill_status" optional="show"/>
+                <field name="bill_status" optional="show" widget="badge"
+                       decoration-danger="bill_status == 'issued'"
+                       decoration-success="bill_status == 'billed'"/>
                 <field name="bill_date" optional="show"/>
             </xpath>
             <xpath expr="//field[@name='amount_total']" position="attributes">

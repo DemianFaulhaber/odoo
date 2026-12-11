@@ -1,0 +1,213 @@
+/* ── Tokens ───────────────────────────────────────────── */
+/* Paleta de Index Technology: naranja #FFA500, gris cálido #BDB7A5 y grafito #2E2E2E. */
+:root {
+  --naranja: #ffa500;
+  --naranja-2: #ff8a00;
+  --gris-marca: #bdb7a5;
+  --grafito: #2e2e2e;
+
+  --fondo: #f7f5f0;
+  --fondo-2: #ece7dc;
+  --figura-1: var(--gris-marca);
+  --figura-2: var(--naranja);
+  --figura-opacidad: 0.22;
+  --texto: #2e2e2e;
+  --texto-suave: #6b665c;
+  --acento: var(--naranja);
+  --acento-2: var(--naranja-2);
+  --acento-texto: #a35f00; /* naranja legible sobre fondo claro */
+  --sobre-acento: #2e2e2e;
+  --ok: #1d7f57;
+  --ok-punto: #2fbf7f;
+  --peligro: #b3261e;
+  --peligro-punto: #e5484d;
+
+  --vidrio: rgb(255 255 255 / 0.62);
+  --vidrio-fuerte: rgb(255 255 255 / 0.88);
+  --vidrio-borde: rgb(46 46 46 / 0.08);
+  --vidrio-brillo: rgb(255 255 255 / 0.9);
+  --input: rgb(255 255 255 / 0.75);
+  --input-foco: #fff;
+  --linea: rgb(46 46 46 / 0.18);
+  --sombra: 0 10px 30px rgb(70 55 20 / 0.1);
+  --sombra-chica: 0 2px 8px rgb(70 55 20 / 0.07);
+  --anillo: 0 0 0 3px rgb(255 165 0 / 0.35);
+
+  /* Encabezado: franja grafito en el tema claro */
+  --enc-fondo: var(--grafito);
+  --enc-texto: #f4f4f4;
+  --enc-suave: var(--gris-marca);
+  --enc-boton: rgb(255 255 255 / 0.08);
+  --enc-borde: rgb(255 255 255 / 0.14);
+
+  --radio: 20px;
+  --radio-chico: 12px;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  color-scheme: light;
+  font: 16px/1.5 var(--sans);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+:root[data-theme='dark'] {
+  --fondo: #181715;
+  --fondo-2: #22201d;
+  --figura-opacidad: 0.08;
+  --texto: #f1eee8;
+  --texto-suave: #a8a294;
+  --acento-texto: #ffb833;
+  --sobre-acento: #1b1a18;
+  --ok: #4fd39a;
+  --ok-punto: #3fcf8e;
+  --peligro: #ff8a80;
+  --peligro-punto: #ef5350;
+
+  --vidrio: rgb(44 42 38 / 0.6);
+  --vidrio-fuerte: rgb(54 51 46 / 0.82);
+  --vidrio-borde: rgb(255 255 255 / 0.08);
+  --vidrio-brillo: rgb(255 255 255 / 0.04);
+  --input: rgb(0 0 0 / 0.25);
+  --input-foco: rgb(0 0 0 / 0.4);
+  --linea: rgb(189 183 165 / 0.25);
+  --sombra: 0 10px 30px rgb(0 0 0 / 0.4);
+  --sombra-chica: 0 2px 8px rgb(0 0 0 / 0.3);
+  --anillo: 0 0 0 3px rgb(255 165 0 / 0.3);
+
+  --enc-fondo: var(--vidrio);
+  --enc-texto: var(--texto);
+  --enc-suave: var(--texto-suave);
+  --enc-boton: var(--vidrio-fuerte);
+  --enc-borde: var(--vidrio-borde);
+
+  color-scheme: dark;
+}
+
+/* Tonos de las insignias de estado (no están en el dashboard) */
+:root {
+  --tono-neutro: #6b665c;
+  --tono-info: #2563eb;
+  --tono-alerta: #b45309;
+}
+
+:root[data-theme='dark'] {
+  --tono-neutro: #a8a294;
+  --tono-info: #7aa7ff;
+  --tono-alerta: #ffb833;
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: linear-gradient(160deg, var(--fondo), var(--fondo-2)) fixed;
+  color: var(--texto);
+}
+
+/* Los dos triángulos del isotipo, grandes y tenues, detrás del vidrio */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  width: 75vmax;
+  height: 55vmax;
+  opacity: var(--figura-opacidad);
+  pointer-events: none;
+}
+
+body::before {
+  top: -12vmax;
+  left: -18vmax;
+  background: var(--figura-1);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+body::after {
+  bottom: -14vmax;
+  right: -18vmax;
+  background: var(--figura-2);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+a {
+  color: var(--acento-texto);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* ── Utilidades ───────────────────────────────────────── */
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+.chico {
+  font-size: 0.85rem;
+}
+
+.derecha {
+  text-align: right;
+}
+
+.negativo {
+  color: var(--peligro);
+  font-weight: 700;
+}
+
+.texto-multilinea {
+  white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

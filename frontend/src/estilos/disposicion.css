@@ -1,0 +1,174 @@
+/* Estructura de la página: encabezado, contenido, login y menú lateral de las apps de Odoo. */
+
+.app {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 12px 32px;
+  display: grid;
+  gap: 16px;
+}
+
+.contenido {
+  min-width: 0;
+}
+
+.pagina {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pantalla-carga {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  color: var(--texto-suave);
+}
+
+/* ── Encabezado ───────────────────────────────────────── */
+/* .encabezado.vidrio: más específico que .vidrio, para que la franja grafito gane en el tema claro. */
+.encabezado.vidrio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 12px 14px;
+  background: var(--enc-fondo);
+  color: var(--enc-texto);
+  border-color: var(--enc-borde);
+}
+
+.menu-principal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+}
+
+.menu-principal a {
+  padding: 8px 12px;
+  border-radius: var(--radio-chico);
+  color: var(--enc-suave);
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.menu-principal a:hover {
+  color: var(--enc-texto);
+}
+
+.menu-principal a.active {
+  color: var(--acento);
+  background: var(--enc-boton);
+}
+
+.encabezado-acciones {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Encabezado de cada página ────────────────────────── */
+.encabezado-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.enlace-volver {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ── Login ────────────────────────────────────────────── */
+.pantalla-auth {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 56px 16px 24px;
+}
+
+.auth-tema {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.auth-tarjeta {
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  gap: 18px;
+}
+
+.auth-logo {
+  justify-self: center;
+  width: auto;
+  height: 112px;
+}
+
+.auth-titulo {
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.auth-pie {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* ── Aplicaciones de Odoo: menú lateral + contenido ───── */
+.disposicion-aplicacion {
+  display: grid;
+  gap: 16px;
+}
+
+.contenido-aplicacion {
+  min-width: 0;
+}
+
+@media (min-width: 600px) {
+  .app {
+    padding: 20px 20px 48px;
+  }
+
+  .tarjeta {
+    padding: 22px;
+  }
+}
+
+@media (min-width: 960px) {
+  .app {
+    padding: 28px 24px 64px;
+    gap: 20px;
+  }
+
+  .disposicion-aplicacion {
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* El menú queda a mano mientras se recorre la lista. */
+  .menu-aplicacion {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+  }
+}

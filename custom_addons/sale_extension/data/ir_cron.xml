@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Lo dispara sale.order._queue_pdf_archive() al momento; el intervalo
+         diario es solo un respaldo para reintentar pendientes. -->
+    <record id="ir_cron_archive_sale_pdfs" model="ir.cron">
+        <field name="name">Ventas: archivar PDFs de presupuestos y notas de pedido</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_archive_pdfs(commit=True)</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

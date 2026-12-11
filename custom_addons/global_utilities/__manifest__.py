@@ -26,5 +26,6 @@ LQ Modules to easy work on anothers
         ],
     },
 
+    'license': 'LGPL-3',
 }
 

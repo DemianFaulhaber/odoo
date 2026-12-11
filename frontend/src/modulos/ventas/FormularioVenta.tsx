@@ -1,0 +1,261 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useNavigate, useParams } from 'react-router'
+import { AvisoError } from '../../componentes/Aviso'
+import { Campo } from '../../componentes/Campo'
+import { EncabezadoPagina } from '../../componentes/EncabezadoPagina'
+import { SelectorRegistro } from '../../componentes/SelectorRegistro'
+import { urlReporte } from '../../odoo/enlaces'
+import {
+  actualizarVenta, type BorradorLinea, comandosDeLineas, crearVenta, type EtapaVenta,
+  obtenerCamposEditablesPorEtapa, obtenerVenta, type ValoresVenta,
+} from './api'
+import {
+  CAMPOS_DE_ESTADO, type CabeceraVenta, cabeceraDesdeVenta, calcularTotales, lineasDesdeVenta,
+  lineasDistintas, valoresCambiados,
+} from './borradorVenta'
+import { BarraEtapas, SelectorOpcionVenta } from './componentes/opciones'
+import { TablaLineas } from './componentes/TablaLineas'
+
+export function FormularioVenta() {
+  const { idVenta: parametroId } = useParams()
+  const idVenta = parametroId ? Number(parametroId) : undefined
+  const esNueva = idVenta === undefined
+  const navegar = useNavigate()
+  const clienteConsultas = useQueryClient()
+
+  const { data: camposEditablesPorEtapa } = useQuery({
+    queryKey: ['campos-editables-por-etapa'],
+    queryFn: obtenerCamposEditablesPorEtapa,
+    staleTime: Infinity,
+  })
+  const { data: venta, isPending, error: errorAlCargar } = useQuery({
+    queryKey: ['venta', idVenta],
+    queryFn: () => obtenerVenta(idVenta!),
+    enabled: !esNueva,
+  })
+
+  const cabeceraGuardada = useMemo(() => cabeceraDesdeVenta(venta), [venta])
+  const lineasGuardadas = useMemo(() => lineasDesdeVenta(venta), [venta])
+  const [cabecera, setCabecera] = useState<CabeceraVenta>(cabeceraGuardada)
+  const [lineas, setLineas] = useState<BorradorLinea[]>(lineasGuardadas)
+  const [errorAlGuardar, setErrorAlGuardar] = useState<string | null>(null)
+
+  // Al cargar (o recargar después de guardar) se descarta el borrador.
+  useEffect(() => {
+    setCabecera(cabeceraGuardada)
+    setLineas(lineasGuardadas)
+  }, [cabeceraGuardada, lineasGuardadas])
+
+  const etapa: EtapaVenta = venta?.sale_status ?? 'quotation'
+  const esEditable = (campo: string) =>
+    CAMPOS_DE_ESTADO.includes(campo) || Boolean(camposEditablesPorEtapa?.[etapa]?.includes(campo))
+  const lineasEditables = esEditable('order_line')
+
+  const cambiaronLineas = lineasDistintas(lineas, lineasGuardadas)
+  const valoresDeCabecera = valoresCambiados(cabecera, cabeceraGuardada, esEditable)
+  const hayCambios = esNueva || cambiaronLineas || Object.keys(valoresDeCabecera).length > 0
+  const totales = calcularTotales(venta, hayCambios, lineas, cabecera)
+
+  // Avisa si se cierra la pestaña con cambios sin guardar.
+  useEffect(() => {
+    if (!hayCambios || esNueva) return
+    const avisar = (evento: BeforeUnloadEvent) => evento.preventDefault()
+    window.addEventListener('beforeunload', avisar)
+    return () => window.removeEventListener('beforeunload', avisar)
+  }, [hayCambios, esNueva])
+
+  const guardar = useMutation({
+    mutationFn: async () => {
+      const comandos = lineasEditables && cambiaronLineas ? comandosDeLineas(venta?.lineas ?? [], lineas) : []
+      const valores: ValoresVenta = { ...valoresDeCabecera, ...(comandos.length ? { order_line: comandos } : {}) }
+      if (esNueva) return crearVenta(valores)
+      await actualizarVenta(idVenta, valores)
+      return idVenta
+    },
+    onSuccess: async (idGuardado) => {
+      setErrorAlGuardar(null)
+      await clienteConsultas.invalidateQueries({ queryKey: ['ventas'] })
+      await clienteConsultas.invalidateQueries({ queryKey: ['venta', idGuardado] })
+      if (esNueva) navegar(`/ventas/${idGuardado}`, { replace: true })
+    },
+    onError: (error: Error) => setErrorAlGuardar(error.message),
+  })
+
+  if (!esNueva && isPending) return <p className="vacio">Cargando…</p>
+  if (errorAlCargar) return <AvisoError error={errorAlCargar} />
+
+  const cambiar = <Clave extends keyof CabeceraVenta>(clave: Clave, valor: CabeceraVenta[Clave]) =>
+    setCabecera((actual) => ({ ...actual, [clave]: valor }))
+
+  const descartarCambios = () => {
+    setCabecera(cabeceraGuardada)
+    setLineas(lineasGuardadas)
+    setErrorAlGuardar(null)
+  }
+
+  function enviar(evento: FormEvent) {
+    evento.preventDefault()
+    if (!cabecera.cliente) {
+      setErrorAlGuardar('Elegí un cliente.')
+      return
+    }
+    guardar.mutate()
+  }
+
+  const mostrarNotaDePedido = etapa !== 'quotation'
+  const mostrarRemito = etapa === 'remito' || etapa === 'bill'
+  const mostrarFactura = etapa === 'bill'
+
+  return (
+    <form onSubmit={enviar} className="pagina">
+      <EncabezadoPagina
+        volverA={{ ruta: '/ventas', texto: 'Ventas' }}
+        titulo={esNueva ? 'Nuevo presupuesto' : venta?.name}
+        acciones={
+          <>
+            {venta && venta.quotation_status !== 'draft' && (
+              <a className="boton-secundario" href={urlReporte('sale.report_saleorder', venta.id)} target="_blank" rel="noreferrer">
+                Imprimir presupuesto
+              </a>
+            )}
+            {venta?.order_note_state === 'finished' && (
+              <a className="boton-secundario" href={urlReporte('sale_extension.order_note_template', venta.id)} target="_blank" rel="noreferrer">
+                Imprimir nota de pedido
+              </a>
+            )}
+            {hayCambios && !esNueva && (
+              <button type="button" className="boton-secundario" onClick={descartarCambios}>Descartar</button>
+            )}
+            <button className="boton-primario" disabled={!hayCambios || guardar.isPending}>
+              {guardar.isPending ? 'Guardando…' : 'Guardar'}
+            </button>
+          </>
+        }
+      />
+
+      {!esNueva && <BarraEtapas etapaActual={etapa} />}
+      <AvisoError error={errorAlGuardar} />
+
+      <section className="tarjeta vidrio grilla-campos">
+        <Campo etiqueta="Cliente" obligatorio>
+          <SelectorRegistro
+            modelo="res.partner"
+            valor={cabecera.cliente}
+            alCambiar={(cliente) => cambiar('cliente', cliente)}
+            deshabilitado={!esEditable('partner_id')}
+            textoGuia="Buscar cliente…"
+          />
+        </Campo>
+        <Campo etiqueta="Fecha de cotización">
+          <input type="date" value={cabecera.date_order} disabled={!esEditable('date_order')}
+                 onChange={(evento) => cambiar('date_order', evento.target.value)} />
+        </Campo>
+        <Campo etiqueta="Vencimiento">
+          <input type="date" value={cabecera.validity_date || ''} disabled={!esEditable('validity_date')}
+                 onChange={(evento) => cambiar('validity_date', evento.target.value || false)} />
+        </Campo>
+        <Campo etiqueta="Fecha de entrega" ayuda={esNueva ? 'Se sugiere según el stock al guardar' : undefined}>
+          <input type="date" value={cabecera.delivery_date || ''} disabled={!esEditable('delivery_date')}
+                 onChange={(evento) => cambiar('delivery_date', evento.target.value || false)} />
+        </Campo>
+        <Campo etiqueta="Lugar de entrega">
+          <SelectorOpcionVenta campo="delivery_method" valor={cabecera.delivery_method} deshabilitado={!esEditable('delivery_method')}
+                               alCambiar={(valor) => cambiar('delivery_method', valor)} />
+        </Campo>
+        <Campo etiqueta="Descuento (%)">
+          <input type="number" min={0} max={100} step="0.01" value={cabecera.discount} disabled={!esEditable('discount')}
+                 onChange={(evento) => cambiar('discount', Number(evento.target.value))} />
+        </Campo>
+        <Campo etiqueta="Impuestos (%)">
+          <input type="number" min={0} step="0.5" value={cabecera.taxes} disabled={!esEditable('taxes')}
+                 onChange={(evento) => cambiar('taxes', Number(evento.target.value))} />
+        </Campo>
+        <Campo etiqueta="Estado de presupuesto">
+          <SelectorOpcionVenta campo="quotation_status" permitirVacio={false} valor={cabecera.quotation_status}
+                               alCambiar={(valor) => cambiar('quotation_status', valor)} />
+        </Campo>
+      </section>
+
+      <TablaLineas
+        lineas={lineas}
+        lineasGuardadas={venta?.lineas ?? []}
+        alCambiarLineas={setLineas}
+        editable={lineasEditables}
+        porcentajeDescuento={cabecera.discount}
+        porcentajeImpuestos={cabecera.taxes}
+        totales={totales}
+      />
+
+      {mostrarNotaDePedido && (
+        <section className="tarjeta vidrio">
+          <h2>Nota de pedido {venta?.order_note_id && <span className="texto-suave">{venta.order_note_id}</span>}</h2>
+          <div className="grilla-campos">
+            <Campo etiqueta="Estado nota de pedido">
+              <SelectorOpcionVenta campo="order_note_state" valor={cabecera.order_note_state}
+                                   alCambiar={(valor) => cambiar('order_note_state', valor)} />
+            </Campo>
+            <Campo etiqueta="Fecha de nota de pedido">
+              <input type="date" value={cabecera.order_note_date || ''} disabled={!esEditable('order_note_date')}
+                     onChange={(evento) => cambiar('order_note_date', evento.target.value || false)} />
+            </Campo>
+            <Campo etiqueta="Orden de compra del cliente">
+              <SelectorOpcionVenta campo="buy_order" valor={cabecera.buy_order} deshabilitado={!esEditable('buy_order')}
+                                   alCambiar={(valor) => cambiar('buy_order', valor)} />
+            </Campo>
+            {cabecera.buy_order === 'number' && (
+              <Campo etiqueta="Número de orden de compra">
+                <input type="number" value={cabecera.buy_order_number || ''} disabled={!esEditable('buy_order_number')}
+                       onChange={(evento) => cambiar('buy_order_number', Number(evento.target.value))} />
+              </Campo>
+            )}
+            <Campo etiqueta="Fecha orden de compra">
+              <input type="date" value={cabecera.buy_order_date || ''} disabled={!esEditable('buy_order_date')}
+                     onChange={(evento) => cambiar('buy_order_date', evento.target.value || false)} />
+            </Campo>
+          </div>
+        </section>
+      )}
+
+      {mostrarRemito && (
+        <section className="tarjeta vidrio">
+          <h2>Remito</h2>
+          <div className="grilla-campos">
+            <Campo etiqueta="Estado remito">
+              <SelectorOpcionVenta campo="remito_status" valor={cabecera.remito_status}
+                                   alCambiar={(valor) => cambiar('remito_status', valor)} />
+            </Campo>
+            <Campo etiqueta="Número de remito">
+              <input value={cabecera.remito_number || ''} disabled={!esEditable('remito_number')}
+                     onChange={(evento) => cambiar('remito_number', evento.target.value || false)} />
+            </Campo>
+            <Campo etiqueta="Fecha de remito">
+              <input type="date" value={cabecera.remito_date || ''} disabled={!esEditable('remito_date')}
+                     onChange={(evento) => cambiar('remito_date', evento.target.value || false)} />
+            </Campo>
+          </div>
+        </section>
+      )}
+
+      {mostrarFactura && (
+        <section className="tarjeta vidrio">
+          <h2>Factura</h2>
+          <div className="grilla-campos">
+            <Campo etiqueta="Estado de factura">
+              <SelectorOpcionVenta campo="bill_status" valor={cabecera.bill_status}
+                                   alCambiar={(valor) => cambiar('bill_status', valor)} />
+            </Campo>
+            <Campo etiqueta="Número de factura">
+              <input type="number" value={cabecera.bill_number || ''} disabled={!esEditable('bill_number')}
+                     onChange={(evento) => cambiar('bill_number', Number(evento.target.value))} />
+            </Campo>
+            <Campo etiqueta="Fecha de factura">
+              <input type="date" value={cabecera.bill_date || ''} disabled={!esEditable('bill_date')}
+                     onChange={(evento) => cambiar('bill_date', evento.target.value || false)} />
+            </Campo>
+          </div>
+        </section>
+      )}
+    </form>
+  )
+}

@@ -1,72 +1,20 @@
-from odoo import fields, models, api
+from odoo import fields, models
 
 
-class ProductExtension(models.Model):
-    _inherit = "product.template"
+class ProductTemplate(models.Model):
+    _inherit = 'product.template'
 
-    item_brand = fields.Char(
-        string='Marca',
-        readOnly=False,
-        store=True,
-        help='Marca de este producto',
-        default=""
-    )
-
-    item_model = fields.Char(
-        string='Modelo',
-        readOnly=False,
-        store=True,
-        help='Modelo de este producto',
-        default=""
-    )
-
-    item_category  = fields.Char(
-        string="Descripción",
-        readOnlu=False,
-        store=True,
-        help='Categoría',
-        default=""
-    )
-
+    item_brand = fields.Char(string='Marca', help='Marca de este producto')
+    item_model = fields.Char(string='Modelo', help='Modelo de este producto')
+    item_category = fields.Char(string='Categoría', help='Categoría')
     item_delivery_lead = fields.Integer(
         string='Días de entrega',
-        readOnly=False,
-        store=True,
-        help='Tiempo estimado de entrega para este producto en días.',
-        default=0
+        help='Tiempo estimado de entrega para este producto en días (si es 0 se usan 15).',
     )
+    item_stock = fields.Integer(string='Stock', help='Stock de este producto')
+    item_amount = fields.Integer(string='Cantidad a fabricar', help='Cantidad a fabricar')
+    item_description = fields.Text(string='Descripción', help='Descripción del producto')
 
-    item_stock = fields.Integer(
-        string='Stock',
-        readOnly=False,
-        store=True,
-        help='Stock de este producto',
-        default=0
-    )
-
-    item_amount = fields.Integer(
-        string='Cantidad a fabricar',
-        readOnly=False,
-        store=True,
-        help='Cantidad a fabricar',
-        default=0
-    )
-
-    item_description = fields.Text(
-        string='Descripción',
-        readOnly=False,
-        store=True,
-        help='Descripción del producto'
-    )
-
-    def import_csv(self):
-        print("HOLA")
-        pass
-
-    @api.model
-    def action_import_csv(self):
-        return {
-        }
-    
     def action_save_product(self):
+        # El botón "Guardar" del form: al ser type="object" el cliente guarda el registro antes.
         return True
