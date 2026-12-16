@@ -1053,8 +1053,8 @@ msgid ""
 "Trigger a decrease of the delivered/received quantity in the associated Sale"
 " Order/Purchase Order"
 msgstr ""
-"Activar una disminución de la cantidad entregada/recibida en la orden de "
-"venta/compra asociada"
+"Activar una disminución de la cantidad entregada/recibida en la nota de "
+"pedido/orden de compra asociada"
 
 #. module: stock_account
 #: model_terms:ir.ui.view,arch_db:stock_account.stock_valuation_layer_tree
@@ -1081,7 +1081,7 @@ msgstr "Unidad de medida"
 #: model:ir.model.fields,field_description:stock_account.field_stock_move__to_refund
 #: model:ir.model.fields,field_description:stock_account.field_stock_return_picking_line__to_refund
 msgid "Update quantities on SO/PO"
-msgstr "Actualizar cantidades en órdenes de venta o compra"
+msgstr "Actualizar cantidades en notas de pedido u órdenes de compra"
 
 #. module: stock_account
 #. odoo-python
@@ -1196,7 +1196,7 @@ msgid ""
 msgstr ""
 "El valor del lote (calculado de forma automática con AVCO)\n"
 "        Se utiliza para valorar el producto cuando se desconoce el costo de compra (por ejemplo, en un ajuste de inventario).\n"
-"         Se utiliza para calcular los márgenes de las órdenes de venta."
+"         Se utiliza para calcular los márgenes de las notas de pedido."
 
 #. module: stock_account
 #. odoo-python

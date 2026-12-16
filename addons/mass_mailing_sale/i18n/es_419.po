@@ -107,7 +107,7 @@ msgstr "Análisis de ventas"
 #. module: mass_mailing_sale
 #: model:ir.model,name:mass_mailing_sale.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: mass_mailing_sale
 #: model:ir.model.fields,help:mass_mailing_sale.field_utm_campaign__ab_testing_winner_selection

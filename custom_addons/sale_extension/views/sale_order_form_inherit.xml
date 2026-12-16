@@ -38,8 +38,7 @@
                             string="Imprimir Presupuesto"
                             type="object"
                             class="btn btn-secondary"
-                            icon="fa-print"
-                            invisible="quotation_status == 'draft'"/>
+                            icon="fa-print"/>
                     <button name="print_ordernote_report"
                             string="Imprimir Nota de Pedido"
                             type="object"

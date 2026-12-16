@@ -256,7 +256,7 @@ msgid ""
 "If set, SO with this template will invoice in this journal; otherwise the "
 "sales journal with the lowest sequence is used."
 msgstr ""
-"Si está establecido, las órdenes de venta con esta plantilla se facturarán "
+"Si está establecido, las notas de pedido con esta plantilla se facturarán "
 "en este diario; de lo contrario se usará el diario de ventas con la "
 "secuencia más baja."
 
@@ -479,22 +479,22 @@ msgstr "Ventas"
 #. module: sale_management
 #: model:ir.model,name:sale_management.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_management
 #: model:ir.model,name:sale_management.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale_management
 #: model:ir.model.fields,field_description:sale_management.field_sale_order_option__order_id
 msgid "Sales Order Reference"
-msgstr "Referencia de la orden de venta"
+msgstr "Referencia de la nota de pedido"
 
 #. module: sale_management
 #: model_terms:ir.ui.view,arch_db:sale_management.sale_order_form_quote
 msgid "Sales Quotation Template Lines"
-msgstr "Líneas de la plantilla de la orden de venta"
+msgstr "Líneas de la plantilla de la nota de pedido"
 
 #. module: sale_management
 #: model_terms:ir.ui.view,arch_db:sale_management.sale_order_template_view_search
@@ -535,7 +535,7 @@ msgstr ""
 "¿Se le dificulta gestionar un catálogo complejo? Use el configurador de "
 "producto para ayudar a que ventas configure las diferentes opciones de "
 "productos: colores, tamaño, capacidad, etc. Facilite y evite errores al "
-"codificar órdenes de venta."
+"codificar notas de pedido."
 
 #. module: sale_management
 #: model_terms:ir.ui.view,arch_db:sale_management.sale_order_template_view_form

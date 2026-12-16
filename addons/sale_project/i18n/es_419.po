@@ -46,13 +46,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/sale_project/models/project_project.py:0
 msgid "%(name)s's Sales Order Items"
-msgstr "Artículos de la orden de venta de %(name)s"
+msgstr "Artículos de la nota de pedido de %(name)s"
 
 #. module: sale_project
 #. odoo-python
 #: code:addons/sale_project/models/project_project.py:0
 msgid "%(name)s's Sales Orders"
-msgstr "Órdenes de venta de %(name)s"
+msgstr "Notas de pedido de %(name)s"
 
 #. module: sale_project
 #: model_terms:ir.ui.view,arch_db:sale_project.view_edit_project_inherit_form
@@ -63,10 +63,10 @@ msgid ""
 "the cancellation of the sales order.\" invisible=\"sale_order_state != "
 "'cancel'\"/>"
 msgstr ""
-"<span class=\"fa fa-exclamation-triangle text-warning\" title=\"La orden de "
-"venta asociada a este proyecto se canceló. Le recomendamos actualizar el "
-"artículo de la orden de venta o cancelar el proyecto para que coincida con "
-"la cancelación de la orden de venta.\" invisible=\"sale_order_state != "
+"<span class=\"fa fa-exclamation-triangle text-warning\" title=\"La nota de "
+"pedido asociada a este proyecto se canceló. Le recomendamos actualizar el "
+"artículo de la nota de pedido o cancelar el proyecto para que coincida con "
+"la cancelación de la nota de pedido.\" invisible=\"sale_order_state != "
 "'cancel'\"/>"
 
 #. module: sale_project
@@ -78,10 +78,10 @@ msgid ""
 "cancellation of the sales order.\" invisible=\"sale_order_state != "
 "'cancel'\"/>"
 msgstr ""
-"<span class=\"fa fa-exclamation-triangle text-warning\" title=\"La orden de "
-"venta asociada a esta tarea se canceló. Le recomendamos ya sea actualizar el"
-" artículo de la orden de venta o cancelar esta tarea, de acuerdo con la "
-"cancelación de la orden de venta.\" invisible=\"sale_order_state != "
+"<span class=\"fa fa-exclamation-triangle text-warning\" title=\"La nota de "
+"pedido asociada a esta tarea se canceló. Le recomendamos ya sea actualizar el"
+" artículo de la nota de pedido o cancelar esta tarea, de acuerdo con la "
+"cancelación de la nota de pedido.\" invisible=\"sale_order_state != "
 "'cancel'\"/>"
 
 #. module: sale_project
@@ -95,7 +95,7 @@ msgid ""
 "                        </span>"
 msgstr ""
 "<span class=\"o_stat_text\">\n"
-"                            <span class=\"o_stat_value\">0</span> Orden de venta\n"
+"                            <span class=\"o_stat_value\">0</span> Nota de pedido\n"
 "                        </span>\n"
 "                        <span class=\"o_stat_text\">\n"
 "                            Facturable\n"
@@ -109,7 +109,7 @@ msgid ""
 "                        </span>"
 msgstr ""
 "<span class=\"o_stat_text\">\n"
-"                            Órdenes de venta\n"
+"                            Notas de pedido\n"
 "                        </span>"
 
 #. module: sale_project
@@ -126,7 +126,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_project.project_sharing_inherit_project_task_view_form
 #: model_terms:ir.ui.view,arch_db:sale_project.view_sale_project_inherit_form
 msgid "<span class=\"o_stat_text\">Sales Order</span>"
-msgstr "<span class=\"o_stat_text\">Orden de venta</span>"
+msgstr "<span class=\"o_stat_text\">Nota de pedido</span>"
 
 #. module: sale_project
 #: model_terms:ir.ui.view,arch_db:sale_project.view_order_form_inherit_sale_project
@@ -155,9 +155,9 @@ msgid ""
 "analytic distribution of this project will also serve as a reference for "
 "newly created sales order items."
 msgstr ""
-"Se creará una tarea para el proyecto al confirmar la orden de venta. La "
+"Se creará una tarea para el proyecto al confirmar la nota de pedido. La "
 "distribución analítica de este proyecto también servirá como referencia para"
-" los nuevos artículos de la orden de venta."
+" los nuevos artículos de la nota de pedido."
 
 #. module: sale_project
 #: model:ir.model.fields,help:sale_project.field_sale_order_line__qty_delivered_method
@@ -240,8 +240,8 @@ msgid ""
 "Create a project for the order with a task for each sales order line to "
 "track the time spent."
 msgstr ""
-"Cree un proyecto para la orden con una tarea por cada línea de la orden de "
-"venta para llevar seguimiento del tiempo usado."
+"Cree un proyecto para la orden con una tarea por cada línea de la nota de "
+"pedido para llevar seguimiento del tiempo usado."
 
 #. module: sale_project
 #. odoo-python
@@ -332,7 +332,7 @@ msgstr "Campaña de marketing digital (proyecto)"
 #. module: sale_project
 #: model:ir.model.fields,field_description:sale_project.field_project_task__display_sale_order_button
 msgid "Display Sales Order"
-msgstr "Mostrar la orden de venta"
+msgstr "Mostrar la nota de pedido"
 
 #. module: sale_project
 #. odoo-python
@@ -419,7 +419,7 @@ msgid ""
 msgstr ""
 "Establecer las cantidades en la orden de forma manual: facture según la cantidad que usted ingrese, sin crear una cuenta analítica.\n"
 "Hojas de horas en el contrato: facture según las horas registradas en la hoja de horas correspondiente.\n"
-"Crear una tarea y hacer un seguimiento de las horas: cree una tarea en la validación de la orden de venta y haga un seguimiento de las horas laborales."
+"Crear una tarea y hacer un seguimiento de las horas: cree una tarea en la validación de la nota de pedido y haga un seguimiento de las horas laborales."
 
 #. module: sale_project
 #. odoo-python
@@ -444,7 +444,7 @@ msgstr "Objetivos"
 #. odoo-python
 #: code:addons/sale_project/models/sale_order_line.py:0
 msgid "New Sales Order Item"
-msgstr "Nuevo artículo en la orden de venta"
+msgstr "Nuevo artículo en la nota de pedido"
 
 #. module: sale_project
 #: model_terms:ir.ui.view,arch_db:sale_project.project_milestone_view_form
@@ -469,8 +469,8 @@ msgstr "Set de muebles de oficina (tarea)"
 msgid ""
 "Once the quotation is confirmed by the customer, it becomes a sales order."
 msgstr ""
-"Cuando el cliente confirma la cotización, esta se convierte en una orden de "
-"venta. "
+"Cuando el cliente confirma la cotización, esta se convierte en una nota de "
+"pedido. "
 
 #. module: sale_project
 #. odoo-python
@@ -501,7 +501,7 @@ msgstr "Servicios de plomería"
 #. odoo-python
 #: code:addons/sale_project/models/project_task.py:0
 msgid "Portal Sale Order"
-msgstr "Orden de venta del portal"
+msgstr "Nota de pedido del portal"
 
 #. module: sale_project
 #. odoo-python
@@ -528,7 +528,7 @@ msgid ""
 msgstr ""
 "Los productos agregados a las recolecciones de stock (con el tipo de "
 "operación configurado para generar costos analíticos) serán refacturados en "
-"esta orden de venta si están configurados para ello."
+"esta nota de pedido si están configurados para ello."
 
 #. module: sale_project
 #: model:ir.model,name:sale_project.model_project_project
@@ -569,7 +569,7 @@ msgstr "Plantilla de proyecto"
 #. module: sale_project
 #: model:ir.model.fields,field_description:sale_project.field_project_task__project_sale_order_id
 msgid "Project's sale order"
-msgstr "Orden de venta del proyecto"
+msgstr "Nota de pedido del proyecto"
 
 #. module: sale_project
 #. odoo-python
@@ -614,7 +614,7 @@ msgstr "Reporte del análisis de ventas"
 #: model:ir.model.fields,field_description:sale_project.field_report_project_task_user__sale_order_id
 #: model:project.project,name:sale_project.so_template_project
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_project
 #. odoo-python
@@ -626,13 +626,13 @@ msgstr "Orden de venta"
 #: model_terms:ir.ui.view,arch_db:sale_project.project_sharing_inherit_project_task_view_form
 #: model_terms:ir.ui.view,arch_db:sale_project.view_sale_project_inherit_form
 msgid "Sales Order Item"
-msgstr "Artículo de la orden de venta"
+msgstr "Artículo de la nota de pedido"
 
 #. module: sale_project
 #: model:ir.model.fields,help:sale_project.field_project_milestone__sale_line_id
 msgid "Sales Order Item that will be updated once the milestone is reached."
 msgstr ""
-"Artículo en la orden de venta que se actualizará una vez que se alcance el "
+"Artículo en la nota de pedido que se actualizará una vez que se alcance el "
 "objetivo."
 
 #. module: sale_project
@@ -642,9 +642,9 @@ msgid ""
 "By default the sales order item set on the project will be selected. In the absence of one, the last prepaid sales order item that has time remaining will be used.\n"
 "Remove the sales order item in order to make this task non billable. You can also change or remove the sales order item of each timesheet entry individually."
 msgstr ""
-"Artículo de la orden de venta al que se agregará el tiempo utilizado para facturar al cliente.\n"
-"El artículo de la orden de venta que está configurado en el proyecto se seleccionará de forma predeterminada. Si no hay uno, se utilizará el último artículo de la orden de venta prepagado y que todavía tenga tiempo por usar.\n"
-"Elimine el artículo de la orden de venta si quiere que esta tarea no sea facturable. También puede cambiar o eliminar el artículo de la orden de venta de las entradas de cada hoja de horas por separado."
+"Artículo de la nota de pedido al que se agregará el tiempo utilizado para facturar al cliente.\n"
+"El artículo de la nota de pedido que está configurado en el proyecto se seleccionará de forma predeterminada. Si no hay uno, se utilizará el último artículo de la nota de pedido prepagado y que todavía tenga tiempo por usar.\n"
+"Elimine el artículo de la nota de pedido si quiere que esta tarea no sea facturable. También puede cambiar o eliminar el artículo de la nota de pedido de las entradas de cada hoja de horas por separado."
 
 #. module: sale_project
 #. odoo-javascript
@@ -652,12 +652,12 @@ msgstr ""
 #: code:addons/sale_project/models/project_project.py:0
 #: code:addons/sale_project/static/src/components/project_right_side_panel/components/project_profitability_section.xml:0
 msgid "Sales Order Items"
-msgstr "Artículos en la orden de venta"
+msgstr "Artículos en la nota de pedido"
 
 #. module: sale_project
 #: model:ir.model,name:sale_project.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale_project
 #. odoo-python
@@ -665,7 +665,7 @@ msgstr "Línea de la orden de venta"
 #: model:ir.embedded.actions,name:sale_project.project_embedded_action_sales_orders
 #: model:ir.embedded.actions,name:sale_project.project_embedded_action_sales_orders_dashboard
 msgid "Sales Orders"
-msgstr "Órdenes de venta"
+msgstr "Notas de pedido"
 
 #. module: sale_project
 #: model:ir.model.fields,help:sale_project.field_project_project__sale_line_id
@@ -673,13 +673,13 @@ msgid ""
 "Sales order item that will be selected by default on the tasks and timesheets of this project, except if the employee set on the timesheets is explicitely linked to another sales order item on the project.\n"
 "It can be modified on each task and timesheet entry individually if necessary."
 msgstr ""
-"Artículo de orden de venta que se seleccionará de forma predeterminada en las tareas y hojas de horas de este proyecto, a no ser que el empleado establecido en las hojas de horas esté vinculado a otro artículo de orden de venta del proyecto.\n"
+"Artículo de nota de pedido que se seleccionará de forma predeterminada en las tareas y hojas de horas de este proyecto, a no ser que el empleado establecido en las hojas de horas esté vinculado a otro artículo de nota de pedido del proyecto.\n"
 "Esto se puede modificar en cada tarea y entrada de hoja de horas si es necesario."
 
 #. module: sale_project
 #: model:ir.model.fields,help:sale_project.field_project_task__sale_order_id
 msgid "Sales order to which the task is linked."
-msgstr "Orden de venta a la que está vinculada la tarea."
+msgstr "Nota de pedido a la que está vinculada la tarea."
 
 #. module: sale_project
 #: model:product.template,name:sale_project.product_product_screw_driver_product_template
@@ -696,7 +696,7 @@ msgstr "Buscar en la factura"
 #. odoo-python
 #: code:addons/sale_project/controllers/portal.py:0
 msgid "Search in Sales Order"
-msgstr "Buscar en la orden de venta"
+msgstr "Buscar en la nota de pedido"
 
 #. module: sale_project
 #: model_terms:ir.ui.view,arch_db:sale_project.project_project_view_form_simplified_inherit
@@ -752,7 +752,7 @@ msgstr "Análisis de las tareas"
 #: code:addons/sale_project/models/sale_order_line.py:0
 msgid "The Sale Order Item should contain a service product."
 msgstr ""
-"El artículo de la orden de venta debe contener un producto de servicio."
+"El artículo de la nota de pedido debe contener un producto de servicio."
 
 #. module: sale_project
 #. odoo-python
@@ -790,15 +790,15 @@ msgid ""
 "The project couldn't be created as the Sales Order must be confirmed, is "
 "already linked to a project, or doesn't involve any services."
 msgstr ""
-"Este proyecto no se pudo crear porque no se pudo confirmar la orden de "
-"venta, ya está vinculado a un proyecto o no involucra ningún servicio."
+"Este proyecto no se pudo crear porque no se pudo confirmar la nota de "
+"pedido, ya está vinculado a un proyecto o no involucra ningún servicio."
 
 #. module: sale_project
 #. odoo-python
 #: code:addons/sale_project/models/sale_order.py:0
 msgid "This Sales Order must contain at least one product of type \"Service\"."
 msgstr ""
-"Esta orden de venta debe contener al menos un producto del tipo "
+"Esta nota de pedido debe contener al menos un producto del tipo "
 "\"Servicio\"."
 
 #. module: sale_project
@@ -834,7 +834,7 @@ msgstr "Facturas de proveedores"
 #. module: sale_project
 #: model_terms:ir.ui.view,arch_db:sale_project.project_milestone_view_tree
 msgid "View Sales Order"
-msgstr "Ver orden de venta "
+msgstr "Ver nota de pedido "
 
 #. module: sale_project
 #: model:product.template,name:sale_project.product_service_create_project_and_task_product_template

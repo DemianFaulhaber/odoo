@@ -1,4 +1,5 @@
 // Todo lo que el módulo de inventario le pide a Odoo (métodos de index_inventory en product.template).
+import { urlImagen } from '../../odoo/enlaces'
 import { llamarMetodo } from '../../odoo/orm'
 
 export type TipoInventario = 'finished' | 'semi' | 'raw'
@@ -21,6 +22,8 @@ export type ItemInventario = {
   process_ref: string
   state: EstadoStock
   suggested: number
+  /** Versión de la imagen, o '' si no tiene. La imagen en sí se pide con urlImagenItem. */
+  image: string
 }
 
 /** Campos que se pueden editar desde la app (el backend valida la misma lista). */
@@ -60,6 +63,15 @@ export const crearItem = (tipo: TipoInventario, valores: ValoresItem) =>
 
 export const actualizarItem = (idItem: number, valores: ValoresItem) =>
   llamarMetodo<ItemInventario>(MODELO, 'inventory_update', [[idItem], valores])
+
+export const urlImagenItem = (item: ItemInventario, tamano: 128 | 512 | 1920) =>
+  urlImagen(MODELO, item.id, tamano, item.image)
+
+/** Carga o reemplaza la imagen; con null la quita. */
+export const guardarImagen = async (idItem: number, archivo: File | null) =>
+  llamarMetodo<ItemInventario>(MODELO, 'inventory_update', [
+    [idItem], { image_1920: archivo ? await archivoEnBase64(archivo) : false },
+  ])
 
 /** Recuento: fija el stock en la cantidad contada. */
 export const fijarCantidad = (idItem: number, cantidad: number, motivo?: string) =>

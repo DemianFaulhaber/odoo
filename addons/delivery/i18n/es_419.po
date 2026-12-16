@@ -101,7 +101,7 @@ msgid ""
 "for customers to follow."
 msgstr ""
 "Una descripción del método de envío que desea comunicar a sus clientes en la"
-" orden de venta y en el correo electrónico de confirmación de venta. Por "
+" nota de pedido y en el correo electrónico de confirmación de venta. Por "
 "ejemplo, instrucciones que el cliente debe seguir."
 
 #. module: delivery
@@ -287,7 +287,7 @@ msgstr "Registro de depuración"
 #: model:ir.model.fields,help:delivery.field_res_users__property_delivery_carrier_id
 msgid "Default delivery method used in sales orders."
 msgstr ""
-"Método de envío predeterminado que se utiliza en las órdenes de venta."
+"Método de envío predeterminado que se utiliza en las notas de pedido."
 
 #. module: delivery
 #: model_terms:ir.actions.act_window,help:delivery.action_delivery_carrier_form
@@ -433,7 +433,7 @@ msgid ""
 "Real Cost: the customer will be invoiced the real cost of the shipping, the cost of theshipping will be updated on the SO after the delivery."
 msgstr ""
 "Costo estimado: se le facturará al cliente el costo estimado del envío.\n"
-"Costo real: se le facturará al cliente el costo real del envío y este se actualizará en la orden de venta después del envío. "
+"Costo real: se le facturará al cliente el costo real del envío y este se actualizará en la nota de pedido después del envío. "
 
 #. module: delivery
 #: model:ir.model.fields.selection,name:delivery.selection__delivery_carrier__invoice_policy__estimated
@@ -789,12 +789,12 @@ msgstr "Precio de venta"
 #. module: delivery
 #: model:ir.model,name:delivery.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: delivery
 #: model:ir.model,name:delivery.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: delivery
 #. odoo-javascript
@@ -852,7 +852,7 @@ msgid ""
 "confirmation emails. E.g. Instructions for customers to follow."
 msgstr ""
 "Detalles del método de envío que se incluirán en la parte inferior de las "
-"órdenes de venta y sus correos electrónicos de confirmación. Por ejemplo, "
+"notas de pedido y sus correos electrónicos de confirmación. Por ejemplo, "
 "instrucciones que los clientes deben seguir."
 
 #. module: delivery
@@ -935,7 +935,7 @@ msgid ""
 "            quotation) or the invoice (based on the delivery orders)."
 msgstr ""
 "Estos métodos le permiten calcular de forma automática el precio de envío\n"
-"            de acuerdo a sus ajustes; en la orden de venta (de acuerdo con la\n"
+"            de acuerdo a sus ajustes; en la nota de pedido (de acuerdo con la\n"
 "            cotización) o en la factura (de acuerdo con las órdenes de envío). "
 
 #. module: delivery

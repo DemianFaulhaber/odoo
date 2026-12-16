@@ -1,10 +1,16 @@
 // Lógica pura del formulario de venta (sin React ni llamadas a Odoo): fácil de leer y de probar.
 import type { RegistroElegido } from '../../componentes/SelectorRegistro'
-import { fechaDeHoy } from '../../utilidades/formato'
+import { fechaDeHoy, sumarDias } from '../../utilidades/formato'
 import type { BorradorLinea, ValoresVenta, Venta } from './api'
 
 /** Campos de estado: siempre editables, son los que hacen avanzar o retroceder la venta. */
 export const CAMPOS_DE_ESTADO = ['quotation_status', 'order_note_state', 'remito_status', 'bill_status']
+
+/** Igual que QUOTATION_VALIDITY_DAYS en el backend: acá es para mostrar la sugerencia antes de guardar. */
+const DIAS_DE_VALIDEZ = 10
+
+export const vencimientoSugerido = (fechaDeCotizacion: string) =>
+  fechaDeCotizacion ? sumarDias(fechaDeCotizacion, DIAS_DE_VALIDEZ) : false
 
 /** Datos de cabecera mientras se editan. Las claves son los nombres de campo de Odoo. */
 export type CabeceraVenta = {
@@ -33,12 +39,12 @@ export function cabeceraDesdeVenta(venta: Venta | undefined): CabeceraVenta {
   return {
     cliente: venta?.partner_id ? { id: venta.partner_id[0], nombre: venta.partner_id[1] } : null,
     date_order: venta?.date_order?.slice(0, 10) ?? fechaDeHoy(),
-    validity_date: venta?.validity_date ?? false,
+    validity_date: venta ? venta.validity_date : vencimientoSugerido(fechaDeHoy()),
     delivery_date: venta?.delivery_date ?? false,
     delivery_method: venta?.delivery_method ?? false,
     discount: venta?.discount ?? 0,
     taxes: venta?.taxes ?? 21,
-    quotation_status: venta?.quotation_status ?? 'draft',
+    quotation_status: venta?.quotation_status ?? 'confirmed',
     buy_order: venta?.buy_order ?? false,
     buy_order_number: venta?.buy_order_number ?? 0,
     buy_order_date: venta?.buy_order_date ?? false,
@@ -81,6 +87,8 @@ export function valoresCambiados(
       valores[clave] = clave === 'date_order' ? `${valorActual} 12:00:00` : valorActual
     }
   }
+  // Al cambiar date_order el backend vuelve a sugerir el vencimiento: mandamos siempre el que se ve en pantalla.
+  if ('date_order' in valores) valores.validity_date = cabecera.validity_date
   return valores
 }
 

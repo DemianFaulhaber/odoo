@@ -104,7 +104,7 @@ class TestSaleFlow(TransactionCase):
         n1 = int(o1.order_note_id.split('-')[-1])
         self.assertEqual(o2.order_note_id, f'{prefix}{n1 + 1}')
         # Volver a presupuesto y re-aprobar no cambia el número
-        o1.quotation_status = 'draft'
+        o1.quotation_status = 'confirmed'
         o1.quotation_status = 'approved'
         self.assertEqual(o1.order_note_id, f'{prefix}{n1}')
 
@@ -148,7 +148,7 @@ class TestSaleFlow(TransactionCase):
         # Campos de la etapa actual sí se editan
         order.buy_order = 'email'
         # Y se puede volver atrás
-        order.quotation_status = 'draft'
+        order.quotation_status = 'confirmed'
         order.discount = 10
 
     def test_approve_and_edit_lines_in_same_save(self):
@@ -183,9 +183,40 @@ class TestSaleFlow(TransactionCase):
         order.delivery_date = today  # editable a mano
         self.assertEqual(order.delivery_date, today)
 
+    def test_quotation_has_no_draft_status(self):
+        self.assertEqual(self._order().quotation_status, 'confirmed')
+        statuses = self.env['sale.order'].fields_get(['quotation_status'])['quotation_status']['selection']
+        self.assertEqual([key for key, _label in statuses], ['confirmed', 'approved'])
+
+    def test_validity_date(self):
+        order = self._order(date_order='2026-03-25 12:00:00')
+        self.assertEqual(order.validity_date, fields.Date.to_date('2026-04-04'))
+        # Editable a mano, y otros cambios no lo pisan
+        order.validity_date = '2026-05-01'
+        order.discount = 5
+        self.assertEqual(order.validity_date, fields.Date.to_date('2026-05-01'))
+        # Al cambiar la fecha de cotización se vuelve a sugerir…
+        order.date_order = '2026-04-01 12:00:00'
+        self.assertEqual(order.validity_date, fields.Date.to_date('2026-04-11'))
+        # …salvo que en el mismo guardado se indique otra
+        order.write({'date_order': '2026-04-02 12:00:00', 'validity_date': '2026-04-30'})
+        self.assertEqual(order.validity_date, fields.Date.to_date('2026-04-30'))
+        # Confirmar pisa date_order, pero no mueve el vencimiento
+        order.action_confirm()
+        self.assertEqual(order.validity_date, fields.Date.to_date('2026-04-30'))
+        # Se puede indicar al crear
+        self.assertEqual(self._order(validity_date='2026-12-31').validity_date, fields.Date.to_date('2026-12-31'))
+
+    def test_quotation_pdf_archived_on_create_and_edit(self):
+        order = self._order()
+        self.assertEqual(order.pdf_archive_pending, 'quotation')
+        self.env['sale.order']._cron_archive_pdfs()
+        self.assertFalse(order.pdf_archive_pending)
+        order.discount = 5
+        self.assertEqual(order.pdf_archive_pending, 'quotation')
+
     def test_pdf_archived_once_per_document(self):
         order = self._order()
-        order.quotation_status = 'confirmed'
         order.quotation_status = 'approved'
         order.order_note_state = 'finished'
         self.assertEqual(order.pdf_archive_pending, 'order_note,quotation')

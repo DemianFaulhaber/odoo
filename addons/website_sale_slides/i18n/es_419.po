@@ -204,7 +204,7 @@ msgstr "Ventas"
 #. module: website_sale_slides
 #: model:ir.model,name:website_sale_slides.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: website_sale_slides
 #. odoo-javascript

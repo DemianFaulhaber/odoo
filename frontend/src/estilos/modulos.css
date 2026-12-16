@@ -186,6 +186,66 @@
 .tono-info { border-left-color: var(--tono-info); }
 .tono-neutro { border-left-color: var(--tono-neutro); }
 
+.miniatura {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: var(--vidrio-fuerte);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 8px;
+}
+
+.imagen-item {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.imagen-item img {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: var(--radio-chico);
+}
+
+.imagen-vacia {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 120px;
+  color: var(--texto-suave);
+  border: 1px dashed var(--vidrio-borde);
+  border-radius: var(--radio-chico);
+}
+
+.imagen-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+/* El input queda invisible pero enfocable: el botón visible es el label. */
+.imagen-acciones label {
+  position: relative;
+  cursor: pointer;
+}
+
+.imagen-acciones label:focus-within {
+  box-shadow: var(--anillo);
+}
+
+.imagen-acciones label.deshabilitado {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.imagen-acciones input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .seccion-panel {
   display: grid;
   gap: 12px;

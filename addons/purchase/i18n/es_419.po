@@ -578,7 +578,7 @@ msgid ""
 "Ability to select a package type in purchase orders and to force a quantity "
 "that is a multiple of the number of units per package."
 msgstr ""
-"Permite seleccionar un tipo de paquete en las órdenes de venta y forzar una "
+"Permite seleccionar un tipo de paquete en las notas de pedido y forzar una "
 "cantidad que sea un múltiplo del número de unidades por paquete."
 
 #. module: purchase
@@ -2780,7 +2780,7 @@ msgid ""
 " sales order)"
 msgstr ""
 "Referencia del documento que generó esta solicitud de orden de compra (por "
-"ejemplo, una orden de venta)"
+"ejemplo, una nota de pedido)"
 
 #. module: purchase
 #: model:ir.model.fields,help:purchase.field_purchase_order__partner_ref
@@ -2789,7 +2789,7 @@ msgid ""
 "matching when you receive the products as this reference is usually written "
 "on the delivery order sent by your vendor."
 msgstr ""
-"Referencia de la orden de venta o la oferta que envió el proveedor. Se "
+"Referencia de la nota de pedido o la oferta que envió el proveedor. Se "
 "utiliza para conciliar inventario al recibir los productos, ya que esta "
 "referencia se suele incluir en la nota de entrega que le envía su proveedor."
 

@@ -1,6 +1,6 @@
 {
     'name': 'Sale Extension',
-    'version': '18.0.1.1.0',
+    'version': '18.0.1.2.0',
     'depends': [
         'sale_management',
         'sale_stock',

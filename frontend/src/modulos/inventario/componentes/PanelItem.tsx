@@ -6,6 +6,7 @@ import { formatearCantidad, formatearFechaHora } from '../../../utilidades/forma
 import { type ItemInventario, obtenerHistorial, type TipoInventario } from '../api'
 import { FormularioDatosItem } from './FormularioDatosItem'
 import { FormularioMovimiento } from './FormularioMovimiento'
+import { ImagenItem } from './ImagenItem'
 import { InsigniaEstadoStock } from './InsigniaEstadoStock'
 
 type Props = {
@@ -45,6 +46,10 @@ export function PanelItem({ tipo, item, alCerrar, alGuardar }: Props) {
       titulo={item ? <>{item.name} {item.measure && <span className="texto-suave">{item.measure}</span>}</> : 'Nuevo ítem'}
     >
       <AvisoError error={error} />
+
+      {item
+        ? <ImagenItem key={item.id} item={item} alGuardar={alGuardarItem} alFallar={setError} />
+        : <p className="pista">La imagen se carga después de crear el ítem, desde esta misma ficha.</p>}
 
       {item && (
         <section className="seccion-panel">

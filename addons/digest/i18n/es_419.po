@@ -534,7 +534,7 @@ msgid ""
 msgstr ""
 "Cuando edite un número, puede utilizar fórmulas al escribir el carácter `=`."
 " Esto es útil cuando calcula un margen o un descuento en una cotización, "
-"orden de venta o factura."
+"nota de pedido o factura."
 
 #. module: digest
 #: model_terms:digest.tip,tip_description:digest.digest_tip_digest_4

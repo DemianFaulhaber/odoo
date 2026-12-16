@@ -76,7 +76,7 @@ msgstr "Nombre: %(name)s, IVA: %(vat)s"
 #. module: sale_edi_ubl
 #: model:ir.model,name:sale_edi_ubl.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_edi_ubl
 #. odoo-python

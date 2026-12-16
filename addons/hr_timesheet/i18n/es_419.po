@@ -432,7 +432,7 @@ msgid ""
 "it to a sales order item."
 msgstr ""
 "Ofrezca sus servicios de forma automática cada vez que se alcance un "
-"objetivo, se puede hacer vinculándolo a un artículo de la orden de venta."
+"objetivo, se puede hacer vinculándolo a un artículo de la nota de pedido."
 
 #. module: hr_timesheet
 #: model:ir.model.fields,field_description:hr_timesheet.field_account_analytic_line__department_id
@@ -1057,7 +1057,7 @@ msgstr "Porcentaje de tiempo restante"
 #. module: hr_timesheet
 #: model_terms:ir.ui.view,arch_db:hr_timesheet.view_task_tree2_inherited
 msgid "Time Remaining on SO"
-msgstr "Tiempo restante en la orden de venta"
+msgstr "Tiempo restante en la nota de pedido"
 
 #. module: hr_timesheet
 #: model:ir.model.fields,field_description:hr_timesheet.field_project_project__effective_hours

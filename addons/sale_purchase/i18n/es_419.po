@@ -50,7 +50,7 @@ msgid ""
 msgstr ""
 "<span id=\"display_invoice_alert\" position=\"after\">\n"
 "                <span id=\"display_purchase_orders_alert\" invisible=\"not display_purchase_orders_alert\" groups=\"purchase.group_purchase_user\">\n"
-"                    Hay órdenes de compra activas vinculadas a esta orden de venta que no se cancelan de forma automática. <br/>\n"
+"                    Hay órdenes de compra activas vinculadas a esta nota de pedido que no se cancelan de forma automática. <br/>\n"
 "                </span>\n"
 "            </span>"
 
@@ -63,7 +63,7 @@ msgstr "Excepciones ocurridas en las órdenes de compra:"
 #: model_terms:ir.ui.view,arch_db:sale_purchase.exception_purchase_on_sale_cancellation
 #: model_terms:ir.ui.view,arch_db:sale_purchase.exception_purchase_on_sale_quantity_decreased
 msgid "Exception(s) occurred on the sale order(s):"
-msgstr "Excepciones ocurridas en las órdenes de venta:"
+msgstr "Excepciones ocurridas en las notas de pedido:"
 
 #. module: sale_purchase
 #: model_terms:ir.ui.view,arch_db:sale_purchase.exception_purchase_on_sale_cancellation
@@ -85,8 +85,8 @@ msgid ""
 "automatically created to buy the product. Tip: don't forget to set a vendor "
 "on the product."
 msgstr ""
-"Si se selecciona, cada vez que venda este producto a través de una orden de "
-"venta se creará una solicitud de cotización de forma automática para la "
+"Si se selecciona, cada vez que venda este producto a través de una nota de "
+"pedido se creará una solicitud de cotización de forma automática para la "
 "compra del producto. Le aconsejamos que no olvide establecer un proveedor en"
 " el producto."
 
@@ -182,28 +182,28 @@ msgstr "Reordenamiento"
 #. module: sale_purchase
 #: model:ir.model.fields,field_description:sale_purchase.field_purchase_order_line__sale_order_id
 msgid "Sale Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_purchase
 #: model:ir.model,name:sale_purchase.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_purchase
 #: model:ir.model,name:sale_purchase.model_sale_order_cancel
 msgid "Sales Order Cancel"
-msgstr "Cancelar orden de venta"
+msgstr "Cancelar nota de pedido"
 
 #. module: sale_purchase
 #: model:ir.model,name:sale_purchase.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale_purchase
 #. odoo-python
 #: code:addons/sale_purchase/models/purchase_order.py:0
 msgid "Sources Sale Orders %s"
-msgstr "Órdenes de venta de origen %s"
+msgstr "Notas de pedido de origen %s"
 
 #. module: sale_purchase
 #: model:ir.model.fields,field_description:sale_purchase.field_product_product__service_to_purchase

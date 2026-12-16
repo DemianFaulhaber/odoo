@@ -33,7 +33,7 @@ msgstr "Proyecto"
 #. module: sale_project_stock
 #: model:ir.model,name:sale_project_stock.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale_project_stock
 #: model:ir.model,name:sale_project_stock.model_stock_move
@@ -47,9 +47,9 @@ msgid ""
 "The Sales Order %(order)s linked to the Project %(project)s is cancelled. "
 "You cannot validate a stock picking on a cancelled Sales Order."
 msgstr ""
-"La orden de venta %(order)s vinculada al proyecto %(project)s está "
-"cancelada. No puede validar una recolección de existencias en una orden de "
-"venta cancelada."
+"La nota de pedido %(order)s vinculada al proyecto %(project)s está "
+"cancelada. No puede validar una recolección de existencias en una nota de "
+"pedido cancelada."
 
 #. module: sale_project_stock
 #. odoo-python
@@ -59,9 +59,9 @@ msgid ""
 "locked. You cannot validate a stock picking on a locked Sales Order. Please "
 "create a new SO linked to this Project."
 msgstr ""
-"La orden de venta %(order)s relacionada con el proyecto %(project)s está "
-"bloqueada. No puede validar la recolección de stock en una orden de venta "
-"bloqueada, cree una nueva orden de venta vinculada a este proyecto."
+"La nota de pedido %(order)s relacionada con el proyecto %(project)s está "
+"bloqueada. No puede validar la recolección de stock en una nota de pedido "
+"bloqueada, cree una nueva nota de pedido vinculada a este proyecto."
 
 #. module: sale_project_stock
 #. odoo-python
@@ -70,7 +70,7 @@ msgid ""
 "The Sales Order %(order)s linked to the Project %(project)s must be "
 "validated before validating the stock picking."
 msgstr ""
-"Debe validar la orden de venta %(order)s vinculada al proyecto %(project)s "
+"Debe validar la nota de pedido %(order)s vinculada al proyecto %(project)s "
 "antes de validar la recolección de existencias. "
 
 #. module: sale_project_stock

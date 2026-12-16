@@ -20,3 +20,10 @@ export function formatearFechaHora(fechaUtc: string | false | null | undefined) 
 }
 
 export const fechaDeHoy = () => new Date().toISOString().slice(0, 10)
+
+/** Suma días a una fecha "AAAA-MM-DD". Se calcula en UTC para no depender de la zona horaria. */
+export function sumarDias(fecha: string, dias: number) {
+  const resultado = new Date(`${fecha}T00:00:00Z`)
+  resultado.setUTCDate(resultado.getUTCDate() + dias)
+  return resultado.toISOString().slice(0, 10)
+}

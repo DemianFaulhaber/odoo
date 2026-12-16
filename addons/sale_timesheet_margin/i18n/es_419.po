@@ -22,4 +22,4 @@ msgstr ""
 #. module: sale_timesheet_margin
 #: model:ir.model,name:sale_timesheet_margin.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"

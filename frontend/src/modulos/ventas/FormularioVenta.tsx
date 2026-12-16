@@ -12,7 +12,7 @@ import {
 } from './api'
 import {
   CAMPOS_DE_ESTADO, type CabeceraVenta, cabeceraDesdeVenta, calcularTotales, lineasDesdeVenta,
-  lineasDistintas, valoresCambiados,
+  lineasDistintas, valoresCambiados, vencimientoSugerido,
 } from './borradorVenta'
 import { BarraEtapas, SelectorOpcionVenta } from './componentes/opciones'
 import { TablaLineas } from './componentes/TablaLineas'
@@ -88,6 +88,9 @@ export function FormularioVenta() {
   const cambiar = <Clave extends keyof CabeceraVenta>(clave: Clave, valor: CabeceraVenta[Clave]) =>
     setCabecera((actual) => ({ ...actual, [clave]: valor }))
 
+  const cambiarFechaDeCotizacion = (fecha: string) =>
+    setCabecera((actual) => ({ ...actual, date_order: fecha, validity_date: vencimientoSugerido(fecha) }))
+
   const descartarCambios = () => {
     setCabecera(cabeceraGuardada)
     setLineas(lineasGuardadas)
@@ -114,7 +117,7 @@ export function FormularioVenta() {
         titulo={esNueva ? 'Nuevo presupuesto' : venta?.name}
         acciones={
           <>
-            {venta && venta.quotation_status !== 'draft' && (
+            {venta && (
               <a className="boton-secundario" href={urlReporte('sale.report_saleorder', venta.id)} target="_blank" rel="noreferrer">
                 Imprimir presupuesto
               </a>
@@ -149,9 +152,9 @@ export function FormularioVenta() {
         </Campo>
         <Campo etiqueta="Fecha de cotización">
           <input type="date" value={cabecera.date_order} disabled={!esEditable('date_order')}
-                 onChange={(evento) => cambiar('date_order', evento.target.value)} />
+                 onChange={(evento) => cambiarFechaDeCotizacion(evento.target.value)} />
         </Campo>
-        <Campo etiqueta="Vencimiento">
+        <Campo etiqueta="Vencimiento" ayuda={esEditable('validity_date') ? 'Se sugiere a 10 días de la cotización' : undefined}>
           <input type="date" value={cabecera.validity_date || ''} disabled={!esEditable('validity_date')}
                  onChange={(evento) => cambiar('validity_date', evento.target.value || false)} />
         </Campo>

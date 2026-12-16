@@ -822,7 +822,7 @@ msgstr ""
 "Esto agrega una ruta de triangulación aplicable a los productos para "
 "solicitar que sus proveedores los entreguen a sus clientes. Un producto para"
 " triangulación generará una solicitud de cotización de compra al confirmar "
-"la orden de venta. A esto se le llama flujo bajo demanda. La dirección de "
+"la nota de pedido. A esto se le llama flujo bajo demanda. La dirección de "
 "entrega solicitada será la dirección de entrega del cliente, no su almacén."
 
 #. module: purchase_stock

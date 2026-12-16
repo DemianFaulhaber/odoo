@@ -89,7 +89,7 @@ msgstr ""
 #. module: website_sale_mondialrelay
 #: model:ir.model,name:website_sale_mondialrelay.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: website_sale_mondialrelay
 #. odoo-javascript

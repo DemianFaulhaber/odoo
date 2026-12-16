@@ -1,8 +1,10 @@
 import logging
 import os
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.tools import config
+
+from .sale_order import STAGE_EDITABLE_FIELDS
 
 _logger = logging.getLogger(__name__)
 
@@ -27,7 +29,7 @@ class SaleOrder(models.Model):
     """Archiva automáticamente el PDF del presupuesto y de la nota de pedido.
 
     Generar un PDF tarda segundos (wkhtmltopdf), así que no se hace dentro del
-    guardado: write() marca la venta como pendiente y dispara un cron que la
+    guardado: create() y write() marcan la venta como pendiente y disparan un cron que la
     procesa en segundo plano. El PDF se adjunta a la orden (reemplazando la
     versión anterior) y, si está configurado `sales_folder` en odoo.conf, se
     copia a disco después del commit.
@@ -36,9 +38,17 @@ class SaleOrder(models.Model):
 
     pdf_archive_pending = fields.Char(copy=False, help="Documentos a archivar (técnico).")
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        # El presupuesto nace «Generado»: se archiva desde el principio.
+        orders = super().create(vals_list)
+        orders._queue_pdf_archive('quotation')
+        return orders
+
     def write(self, vals):
         res = super().write(vals)
-        if vals.get('quotation_status') in ('confirmed', 'approved'):
+        # Cambió el estado o el contenido del presupuesto: se rehace el PDF.
+        if 'quotation_status' in vals or any(name in vals for name in STAGE_EDITABLE_FIELDS['quotation']):
             self._queue_pdf_archive('quotation')
         if vals.get('order_note_state') == 'finished':
             self._queue_pdf_archive('order_note')

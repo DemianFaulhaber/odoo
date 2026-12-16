@@ -20,10 +20,12 @@ STOCK_STATES = [
 ]
 
 # Campos que el front de React puede leer/escribir directamente.
-INVENTORY_EDITABLE_FIELDS = (
+INVENTORY_DATA_FIELDS = (
     'name', 'default_code', 'inventory_measure', 'inventory_used_for', 'inventory_supplier',
     'inventory_lead_time', 'stock_min', 'stock_max', 'qty_in_process', 'process_ref',
 )
+# La imagen se escribe (en base64) pero no se lee por acá: el front la pide a /web/image.
+INVENTORY_EDITABLE_FIELDS = (*INVENTORY_DATA_FIELDS, 'image_1920')
 
 
 def compute_stock_state(qty, minimum, maximum):
@@ -70,6 +72,21 @@ class ProductTemplate(models.Model):
     stock_state = fields.Selection(STOCK_STATES, string="Estado de stock", compute='_compute_stock_state')
     stock_suggested = fields.Float(string="Sugerido", compute='_compute_stock_state', digits='Product Unit of Measure')
 
+    inventory_image_version = fields.Char(
+        compute='_compute_inventory_image_version',
+        help="Cambia cuando cambia la imagen; vacío si no tiene (técnico, para la caché del navegador).",
+    )
+
+    @api.depends('image_1920')
+    def _compute_inventory_image_version(self):
+        # Busca los adjuntos en una sola consulta, sin leer las imágenes.
+        attachments = self.env['ir.attachment'].sudo().search([
+            ('res_model', '=', self._name), ('res_field', '=', 'image_1920'), ('res_id', 'in', self.ids),
+        ])
+        versions = {attachment.res_id: attachment.checksum for attachment in attachments}
+        for product in self:
+            product.inventory_image_version = versions.get(product.id, False)
+
     @api.depends('qty_available', 'stock_min', 'stock_max', 'qty_in_process')
     def _compute_stock_state(self):
         for product in self:
@@ -100,7 +117,7 @@ class ProductTemplate(models.Model):
         if kind not in dict(INVENTORY_KINDS):
             raise UserError(_("Tipo de inventario desconocido: %s", kind))
         products = self.search([('inventory_kind', '=', kind)], order='inventory_used_for, name, id')
-        products.fetch(['name', 'default_code', 'uom_id', *INVENTORY_EDITABLE_FIELDS])
+        products.fetch(['uom_id', *INVENTORY_DATA_FIELDS])
         return [product._inventory_row() for product in products]
 
     def _inventory_row(self):
@@ -121,6 +138,7 @@ class ProductTemplate(models.Model):
             'process_ref': self.process_ref or '',
             'state': self.stock_state,
             'suggested': self.stock_suggested,
+            'image': self.inventory_image_version or '',
         }
 
     @api.model

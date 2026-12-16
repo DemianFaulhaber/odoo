@@ -1,6 +1,8 @@
 import base64
 import io
 
+from PIL import Image
+
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
@@ -88,6 +90,30 @@ class TestInventory(TransactionCase):
             product.inventory_update({'list_price': 1})
         with self.assertRaises(UserError):
             product.inventory_update({'stock_min': 20, 'stock_max': 10})
+
+    def test_image(self):
+        def png(color):
+            buffer = io.BytesIO()
+            Image.new('RGB', (300, 200), color).save(buffer, 'PNG')
+            return base64.b64encode(buffer.getvalue()).decode()
+
+        row = self.Product.inventory_create('raw', {'name': 'Con foto'})
+        self.assertEqual(row['image'], '')
+        product = self.Product.browse(row['id'])
+
+        first = product.inventory_update({'image_1920': png('red')})['image']
+        self.assertTrue(first)
+        self.assertTrue(product.image_128)  # miniatura para la tabla
+        second = product.inventory_update({'image_1920': png('blue')})['image']
+        self.assertNotIn(second, ('', first))  # cambia la versión: el navegador no muestra la vieja
+
+        overview = {r['id']: r for r in self.Product.inventory_overview('raw')}
+        self.assertEqual(overview[product.id]['image'], second)
+
+        self.assertEqual(product.inventory_update({'image_1920': False})['image'], '')
+        self.assertFalse(product.image_128)
+        with self.assertRaises(UserError):
+            product.inventory_update({'image_1920': base64.b64encode(b'no es una imagen').decode()})
 
     def test_overview(self):
         self.Product.inventory_create('finished', {'name': 'Unión doble', 'inventory_measure': '1/2"'})

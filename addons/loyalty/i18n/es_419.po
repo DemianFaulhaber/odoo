@@ -1663,7 +1663,7 @@ msgstr "Variante del producto"
 #: model:ir.model.fields,help:loyalty.field_loyalty_program__payment_program_discount_product_id
 msgid "Product used in the sales order to apply the discount."
 msgstr ""
-"Producto que se utiliza en la orden de venta para aplicar el descuento."
+"Producto que se utiliza en la nota de pedido para aplicar el descuento."
 
 #. module: loyalty
 #: model:ir.model.fields,help:loyalty.field_loyalty_reward__discount_line_product_id
@@ -1671,7 +1671,7 @@ msgid ""
 "Product used in the sales order to apply the discount. Each reward has its "
 "own product for reporting purpose"
 msgstr ""
-"Producto usado en órdenes de ventas para aplicar el descuento. Cada "
+"Producto usado en notas de pedido para aplicar el descuento. Cada "
 "recompensa tiene su propio producto y propósito de reporte."
 
 #. module: loyalty

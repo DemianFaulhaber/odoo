@@ -29,7 +29,7 @@ msgstr " Datos obtenidos"
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_crm_team__sale_order_count
 msgid "# Sale Orders"
-msgstr "Número de órdenes de venta"
+msgstr "Número de notas de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_sale_report__nbr
@@ -39,7 +39,7 @@ msgstr "Número de líneas"
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_payment_transaction__sale_order_ids_nbr
 msgid "# of Sales Orders"
-msgstr "Número de órdenes de venta"
+msgstr "Número de notas de pedido"
 
 #. module: sale
 #. odoo-python
@@ -841,8 +841,8 @@ msgid ""
 "<i class=\"fa fa-usd me-1\" role=\"img\" aria-label=\"Sale orders\" "
 "title=\"Sales orders\"/>"
 msgstr ""
-"<i class=\"fa fa-usd me-1\" role=\"img\" aria-label=\"Órdenes de venta\" "
-"title=\"Órdenes de venta\"/>"
+"<i class=\"fa fa-usd me-1\" role=\"img\" aria-label=\"Notas de pedido\" "
+"title=\"Notas de pedido\"/>"
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
@@ -860,7 +860,7 @@ msgid ""
 "<span class=\"d-none d-md-inline\">Sales Order #</span>\n"
 "                            <span class=\"d-block d-md-none\">Ref.</span>"
 msgstr ""
-"<span class=\"d-none d-md-inline\">Orden de venta número</span>\n"
+"<span class=\"d-none d-md-inline\">Nota de pedido número</span>\n"
 "                            <span class=\"d-block d-md-none\">Ref.</span>"
 
 #. module: sale
@@ -1041,7 +1041,7 @@ msgstr "<strong>Su referencia</strong>"
 #. module: sale
 #: model:ir.model.constraint,message:sale.constraint_sale_order_date_order_conditional_required
 msgid "A confirmed sales order requires a confirmation date."
-msgstr "Una orden de venta confirmada requiere una fecha de confirmación."
+msgstr "Una nota de pedido confirmada requiere una fecha de confirmación."
 
 #. module: sale
 #. odoo-python
@@ -1065,7 +1065,7 @@ msgid ""
 "A sale order line's combo item must be among its linked line's available "
 "combo items."
 msgstr ""
-"El artículo del combo de la línea de la orden de venta debe estar entre los "
+"El artículo del combo de la línea de la nota de pedido debe estar entre los "
 "artículos de combo disponibles de su línea vinculada."
 
 #. module: sale
@@ -1073,7 +1073,7 @@ msgstr ""
 #: code:addons/sale/models/sale_order_line.py:0
 msgid "A sale order line's product must match its combo item's product."
 msgstr ""
-"El producto de la línea de la orden de venta debe coincidir con el producto "
+"El producto de la línea de la nota de pedido debe coincidir con el producto "
 "de su artículo de combo."
 
 #. module: sale
@@ -1103,7 +1103,7 @@ msgid ""
 "Ability to select a package type in sales orders and to force a quantity "
 "that is a multiple of the number of units per package."
 msgstr ""
-"Permite seleccionar un tipo de paquete en las órdenes de venta y forzar una "
+"Permite seleccionar un tipo de paquete en las notas de pedido y forzar una "
 "cantidad que sea un múltiplo del número de unidades por paquete."
 
 #. module: sale
@@ -1289,7 +1289,7 @@ msgstr ""
 "Esta opción puede ser útil, por ejemplo, para compartir archivos de descripción de productos.\n"
 "En la confirmación de la orden: los clientes recibirán el documento y podrán consultarlo.\n"
 "Esta opción puede ser útil, por ejemplo, para compartir el manual de usuario o algún contenido digital que se haya comprado mediante comercio electrónico.\n"
-"Dentro de la cotización: el documento se incluirá en el PDF de la cotización y la orden de venta entre el encabezado y la tabla de la cotización."
+"Dentro de la cotización: el documento se incluirá en el PDF de la cotización y la nota de pedido entre el encabezado y la tabla de la cotización."
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_payment_link_wizard__amount_paid
@@ -1335,7 +1335,7 @@ msgid ""
 "An order is to upsell when delivered quantities are above initially\n"
 "            ordered quantities, and the invoicing policy is based on ordered quantities."
 msgstr ""
-"Una orden de venta adicional es aquella en la que las cantidades entregadas son superiores a las que se habían ordenado inicialmente,\n"
+"Una nota de pedido adicional es aquella en la que las cantidades entregadas son superiores a las que se habían ordenado inicialmente,\n"
 "                la política de facturación se basa en las cantidades ordenadas."
 
 #. module: sale
@@ -1379,7 +1379,7 @@ msgid ""
 "Apply manual discounts on sales order lines or display discounts computed "
 "from pricelists (option to activate in the pricelist configuration)."
 msgstr ""
-"Aplique descuentos de forma manual en las líneas de las órdenes de venta o "
+"Aplique descuentos de forma manual en las líneas de las notas de pedido o "
 "muestre los descuentos calculados desde la lista de precios (se activa la "
 "opción en la configuración de la lista de precios)."
 
@@ -1855,7 +1855,7 @@ msgstr "Crear facturas"
 #. module: sale
 #: model_terms:ir.actions.act_window,help:sale.mail_activity_plan_action_sale_order
 msgid "Create a Sale Order Activity Plan"
-msgstr "Crear un plan de actividades para una orden de venta"
+msgstr "Crear un plan de actividades para una nota de pedido"
 
 #. module: sale
 #: model_terms:ir.actions.act_window,help:sale.action_invoice_salesteams
@@ -2375,7 +2375,7 @@ msgid ""
 "Down payments are made when creating invoices from a sales order. They are "
 "not copied when duplicating a sales order."
 msgstr ""
-"Los anticipos se producen cuando se crean facturas desde una orden de venta."
+"Los anticipos se producen cuando se crean facturas desde una nota de pedido."
 " No se copian al duplicar una orden."
 
 #. module: sale
@@ -2507,7 +2507,7 @@ msgid ""
 "customer."
 msgstr ""
 "Las posiciones fiscales se utilizan para adaptar impuestos y cuentas para "
-"determinados clientes u órdenes de venta o facturas. El valor predeterminado"
+"determinados clientes o notas de pedido o facturas. El valor predeterminado"
 " viene del cliente."
 
 #. module: sale
@@ -2538,7 +2538,7 @@ msgstr "Icono de Font Awesome, por ejemplo, fa-tasks"
 #. module: sale
 #: model:ir.model.constraint,message:sale.constraint_sale_order_line_non_accountable_null_fields
 msgid "Forbidden values on non-accountable sale order line"
-msgstr "Valores prohibidos en la línea de orden de venta no contabilizada"
+msgstr "Valores prohibidos en la línea de nota de pedido no contabilizada"
 
 #. module: sale
 #: model_terms:ir.actions.act_window,help:sale.action_account_invoice_report_salesteam
@@ -2620,7 +2620,7 @@ msgstr ""
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.res_config_settings_view_form
 msgid "Grant discounts on sales order lines"
-msgstr "Ofrezca descuentos en las líneas de las órdenes de venta"
+msgstr "Ofrezca descuentos en las líneas de las notas de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_sale_report__weight
@@ -2714,7 +2714,7 @@ msgid ""
 "If set, the SO will invoice in this journal; otherwise the sales journal "
 "with the lowest sequence is used."
 msgstr ""
-"Si se establece, las órdenes de venta se facturarán en este diario. De lo "
+"Si se establece, las notas de pedido se facturarán en este diario. De lo "
 "contrario, se utilizará el diario de ventas con la secuencia más baja."
 
 #. module: sale
@@ -2730,7 +2730,7 @@ msgstr ""
 #: model:ir.model.fields,help:sale.field_product_packaging__sales
 msgid "If true, the packaging can be used for sales orders"
 msgstr ""
-"Si está activo, el paquete se puede utilizar para las órdenes de venta"
+"Si está activo, el paquete se puede utilizar para las notas de pedido"
 
 #. module: sale
 #: model:ir.model.fields,help:sale.field_sale_order__pricelist_id
@@ -2827,7 +2827,7 @@ msgstr "Líneas de factura"
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.view_sale_advance_payment_inv
 msgid "Invoice Sales Order"
-msgstr "Facturar orden de venta"
+msgstr "Facturar nota de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_sale_order__invoice_status
@@ -3001,7 +3001,7 @@ msgstr "¿El producto se puede configurar?"
 msgid ""
 "Is true if the sales order line comes from an expense or a vendor bills"
 msgstr ""
-"Es verdadero si la línea de orden de venta proviene de un gasto o de las "
+"Es verdadero si la línea de nota de pedido proviene de un gasto o de las "
 "facturas de un proveedor"
 
 #. module: sale
@@ -3085,7 +3085,7 @@ msgstr "Creemos una cotización increíble con unos cuantos clics."
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_sale_order_line__linked_line_id
 msgid "Linked Order Line"
-msgstr "Línea de orden de venta vinculada"
+msgstr "Línea de nota de pedido vinculada"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_sale_order_line__linked_line_ids
@@ -3169,7 +3169,7 @@ msgid ""
 msgstr ""
 "Establecer las cantidades en la orden de forma manual: facture según la cantidad que usted ingrese, sin crear una cuenta analítica.\n"
 "Hojas de horas en el contrato: facture según las horas registradas en la hoja de horas correspondiente.\n"
-"Crear una tarea y hacer un seguimiento de las horas: cree una tarea en la validación de la orden de venta y haga un seguimiento de las horas laborales."
+"Crear una tarea y hacer un seguimiento de las horas: cree una tarea en la validación de la nota de pedido y haga un seguimiento de las horas laborales."
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_res_config_settings__module_sale_margin
@@ -3209,13 +3209,13 @@ msgstr "Error al enviar el mensaje"
 #: model:ir.model.fields,field_description:sale.field_res_partner__sale_warn_msg
 #: model:ir.model.fields,field_description:sale.field_res_users__sale_warn_msg
 msgid "Message for Sales Order"
-msgstr "Mensaje para la orden de venta"
+msgstr "Mensaje para la nota de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_product_product__sale_line_warn_msg
 #: model:ir.model.fields,field_description:sale.field_product_template__sale_line_warn_msg
 msgid "Message for Sales Order Line"
-msgstr "Mensaje para la línea de orden de venta"
+msgstr "Mensaje para la línea de nota de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_sale_order__message_ids
@@ -3235,7 +3235,7 @@ msgstr "Método para actualizar la cantidad entregada"
 #. module: sale
 #: model:ir.model.constraint,message:sale.constraint_sale_order_line_accountable_required_fields
 msgid "Missing required fields on accountable sale order line."
-msgstr "Faltan campos obligatorios en la línea de la orden de venta."
+msgstr "Faltan campos obligatorios en la línea de la nota de pedido."
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.report_saleorder_document
@@ -3260,7 +3260,7 @@ msgstr "Mis cotizaciones"
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.view_sales_order_line_filter
 msgid "My Sales Order Lines"
-msgstr "Mis líneas de órdenes de venta"
+msgstr "Mis líneas de notas de pedido"
 
 #. module: sale
 #. odoo-python
@@ -3415,7 +3415,7 @@ msgid ""
 "Once a sales order is confirmed, you can't remove one of its lines (we need to track if something gets invoiced or delivered).\n"
 "                Set the quantity to 0 instead."
 msgstr ""
-"Una vez confirmada la orden de venta ya no es posible quitar ninguna de las líneas (son necesarias para determinar si algo se factura o se entrega).\n"
+"Una vez confirmada la nota de pedido ya no es posible quitar ninguna de las líneas (son necesarias para determinar si algo se factura o se entrega).\n"
 "                En su lugar, establezca la cantidad en 0."
 
 #. module: sale
@@ -3426,7 +3426,7 @@ msgid ""
 "Once the quotation is confirmed by the customer, it becomes a sales "
 "order.<br> You will be able to create an invoice and collect the payment."
 msgstr ""
-"Una cotización se convertirá en una orden de venta hasta que el cliente la "
+"Una cotización se convertirá en una nota de pedido hasta que el cliente la "
 "confirme.<br> Entonces podrá crear una factura y realizar el cobro."
 
 #. module: sale
@@ -3435,7 +3435,7 @@ msgid ""
 "Once the quotation is confirmed, it becomes a sales order.<br> You will be "
 "able to create an invoice and collect the payment."
 msgstr ""
-"La cotización se convertirá en orden de venta hasta que se confirme.<br> "
+"La cotización se convertirá en nota de pedido hasta que se confirme.<br> "
 "Entonces podrá crear una factura y realizar el cobro."
 
 #. module: sale
@@ -3483,7 +3483,7 @@ msgid ""
 "Only one Custom Value is allowed per Attribute Value per Sales Order Line."
 msgstr ""
 "Solo se permite un Valor personalizado por cada Valor de atributo por Línea "
-"de orden de venta."
+"de nota de pedido."
 
 #. module: sale
 #. odoo-python
@@ -3888,7 +3888,7 @@ msgstr "Catálogo de productos"
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_product_product__product_catalog_product_is_in_sale_order
 msgid "Product Catalog Product Is In Sale Order"
-msgstr "El producto del catálogo está en la orden de venta"
+msgstr "El producto del catálogo está en la nota de pedido"
 
 #. module: sale
 #: model:ir.ui.menu,name:sale.menu_product_categories
@@ -4022,7 +4022,7 @@ msgstr "Cant. a facturar"
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.res_config_settings_view_form
 msgid "Quantities to invoice from sales orders"
-msgstr "Cantidades a facturar de las órdenes de venta"
+msgstr "Cantidades a facturar de las notas de pedido"
 
 #. module: sale
 #. odoo-javascript
@@ -4185,7 +4185,7 @@ msgstr "Volver a calcular todos los impuestos según esta posición fiscal"
 #. module: sale
 #: model:ir.model.fields,help:sale.field_sale_order__origin
 msgid "Reference of the document that generated this sales order request"
-msgstr "Referencia del documento que generó esta solicitud de orden de venta."
+msgstr "Referencia del documento que generó esta solicitud de nota de pedido."
 
 #. module: sale
 #: model:ir.model.fields.selection,name:sale.selection__sale_advance_payment_inv__advance_payment_method__delivered
@@ -4308,7 +4308,7 @@ msgstr "Información de la venta"
 #: model:ir.model.fields,field_description:sale.field_sale_order_discount__sale_order_id
 #: model:ir.model.fields.selection,name:sale.selection__account_analytic_applicability__business_domain__sale_order
 msgid "Sale Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_account_bank_statement_line__sale_order_count
@@ -4316,27 +4316,27 @@ msgstr "Orden de venta"
 #: model:ir.model.fields,field_description:sale.field_res_partner__sale_order_count
 #: model:ir.model.fields,field_description:sale.field_res_users__sale_order_count
 msgid "Sale Order Count"
-msgstr "Número de órdenes de venta"
+msgstr "Número de notas de pedido"
 
 #. module: sale
 #: model:ir.actions.act_window,name:sale.mail_activity_plan_action_sale_order
 msgid "Sale Order Plans"
-msgstr "Planes en la orden de venta"
+msgstr "Planes en la nota de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_res_config_settings__group_warning_sale
 msgid "Sale Order Warnings"
-msgstr "Advertencias de órdenes de venta"
+msgstr "Advertencias de notas de pedido"
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.account_invoice_form
 msgid "Sale Orders"
-msgstr "Órdenes de venta"
+msgstr "Notas de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_sale_mass_cancel_orders__sale_orders_count
 msgid "Sale Orders Count"
-msgstr "Número de órdenes de ventas"
+msgstr "Número de notas de pedido"
 
 #. module: sale
 #: model:ir.model,name:sale.model_sale_payment_provider_onboarding_wizard
@@ -4356,7 +4356,7 @@ msgstr "Venta incorporando el método de pago seleccionado"
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_sale_mass_cancel_orders__sale_order_ids
 msgid "Sale orders to cancel"
-msgstr "Órdenes de venta a cancelar"
+msgstr "Notas de pedido a cancelar"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_product_packaging__sales
@@ -4426,24 +4426,24 @@ msgstr "Entrada en la tabla de ventas"
 #: model_terms:ir.ui.view,arch_db:sale.sale_order_view_activity
 #: model_terms:ir.ui.view,arch_db:sale.view_order_form
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale
 #: model:ir.model,name:sale.model_sale_order_cancel
 msgid "Sales Order Cancel"
-msgstr "Cancelar orden de venta"
+msgstr "Cancelar nota de pedido"
 
 #. module: sale
 #: model:mail.message.subtype,name:sale.mt_order_confirmed
 #: model:mail.message.subtype,name:sale.mt_salesteam_order_confirmed
 msgid "Sales Order Confirmed"
-msgstr "Orden de venta confirmada"
+msgstr "Nota de pedido confirmada"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_account_analytic_line__so_line
 #: model_terms:ir.ui.view,arch_db:sale.sale_order_line_view_form_readonly
 msgid "Sales Order Item"
-msgstr "Artículo de la orden de venta"
+msgstr "Artículo de la nota de pedido"
 
 #. module: sale
 #: model:ir.model,name:sale.model_sale_order_line
@@ -4451,32 +4451,32 @@ msgstr "Artículo de la orden de venta"
 #: model:ir.model.fields,field_description:sale.field_product_product__sale_line_warn
 #: model:ir.model.fields,field_description:sale.field_product_template__sale_line_warn
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale
 #: model:ir.model.fields,field_description:sale.field_account_move_line__sale_line_ids
 #: model_terms:ir.ui.view,arch_db:sale.view_order_form
 #: model_terms:ir.ui.view,arch_db:sale.view_order_line_tree
 msgid "Sales Order Lines"
-msgstr "Líneas de la orden de venta"
+msgstr "Líneas de la nota de pedido"
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.view_sales_order_line_filter
 msgid "Sales Order Lines ready to be invoiced"
-msgstr "Líneas de las órdenes de venta listas para facturar"
+msgstr "Líneas de las notas de pedido listas para facturar"
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.view_sales_order_line_filter
 msgid "Sales Order Lines related to a Sales Order of mine"
 msgstr ""
-"Líneas de órdenes de venta relacionadas con una de mis órdenes de venta"
+"Líneas de notas de pedido relacionadas con una de mis notas de pedido"
 
 #. module: sale
 #. odoo-python
 #: code:addons/sale/models/payment_transaction.py:0
 #: model_terms:ir.ui.view,arch_db:sale.transaction_form_inherit_sale
 msgid "Sales Order(s)"
-msgstr "Órdenes de venta"
+msgstr "Notas de pedido"
 
 #. module: sale
 #: model:ir.actions.act_window,name:sale.action_orders
@@ -4494,7 +4494,7 @@ msgstr "Órdenes de venta"
 #: model_terms:ir.ui.view,arch_db:sale.view_sale_order_graph
 #: model_terms:ir.ui.view,arch_db:sale.view_sale_order_pivot
 msgid "Sales Orders"
-msgstr "Órdenes de venta"
+msgstr "Notas de pedido"
 
 #. module: sale
 #: model:ir.model,name:sale.model_crm_team
@@ -4529,9 +4529,9 @@ msgid ""
 "invoiced to your customer. Remove the sales order item for the timesheet "
 "entry to be non-billable."
 msgstr ""
-"Artículo en la orden de venta al que se agregará el tiempo utilizado para "
+"Artículo en la nota de pedido al que se agregará el tiempo utilizado para "
 "facturarlo al cliente. Si no quiere facturar las horas, elimine el artículo "
-"de la orden de venta."
+"de la nota de pedido."
 
 #. module: sale
 #: model:ir.model.fields.selection,name:sale.selection__product_template__expense_policy__sales_price
@@ -4588,7 +4588,7 @@ msgstr "Mensaje programado"
 #: model_terms:ir.ui.view,arch_db:sale.view_sales_order_filter
 #: model_terms:ir.ui.view,arch_db:sale.view_sales_order_line_filter
 msgid "Search Sales Order"
-msgstr "Buscar orden de venta"
+msgstr "Buscar nota de pedido"
 
 #. module: sale
 #. odoo-javascript
@@ -4998,7 +4998,7 @@ msgid ""
 "Team %(team_name)s has %(sale_order_count)s active sale orders. Consider "
 "cancelling them or archiving the team instead."
 msgstr ""
-"El equipo %(team_name)s tiene %(sale_order_count)s órdenes de venta activas."
+"El equipo %(team_name)s tiene %(sale_order_count)s notas de pedido activas."
 " Considere cancelarlas o archivar el equipo."
 
 #. module: sale
@@ -5057,8 +5057,8 @@ msgid ""
 "The Sales Order %(order)s to be reinvoiced is cancelled. You cannot register"
 " an expense on a cancelled Sales Order."
 msgstr ""
-"La orden de venta %(order)s a refacturar está cancelada. No puede registrar "
-"un gasto en una orden de venta cancelada."
+"La nota de pedido %(order)s a refacturar está cancelada. No puede registrar "
+"un gasto en una nota de pedido cancelada."
 
 #. module: sale
 #. odoo-python
@@ -5067,8 +5067,8 @@ msgid ""
 "The Sales Order %(order)s to be reinvoiced is currently locked. You cannot "
 "register an expense on a locked Sales Order."
 msgstr ""
-"La orden de venta %(order)s a refacturar está bloqueada. No puede registrar "
-"un gasto en una orden de venta bloqueada."
+"La nota de pedido %(order)s a refacturar está bloqueada. No puede registrar "
+"un gasto en una nota de pedido bloqueada."
 
 #. module: sale
 #. odoo-python
@@ -5077,7 +5077,7 @@ msgid ""
 "The Sales Order %(order)s to be reinvoiced must be validated before "
 "registering expenses."
 msgstr ""
-"La orden de venta %(order)s a refacturar debe ser validada antes de "
+"La nota de pedido %(order)s a refacturar debe ser validada antes de "
 "registrar los gastos."
 
 #. module: sale
@@ -5090,7 +5090,7 @@ msgstr "El token de acceso no es válido."
 #: model:ir.model.fields,help:sale.field_sale_advance_payment_inv__amount_to_invoice
 msgid "The amount to invoice = Sale Order Total - Confirmed Down Payments."
 msgstr ""
-"La cantidad a facturar = Total de la orden de ventas - Anticipos "
+"La cantidad a facturar = Total de la nota de pedidos - Anticipos "
 "confirmados."
 
 #. module: sale
@@ -5101,7 +5101,7 @@ msgid ""
 "to the sale order."
 msgstr ""
 "La empresa es obligatoria. Seleccione una antes de hacer cualquier otro "
-"cambio en la orden de venta."
+"cambio en la nota de pedido."
 
 #. module: sale
 #. odoo-python
@@ -5126,7 +5126,7 @@ msgid ""
 "%(used_products)s\n"
 "You can archive these products and recreate them with your company restriction instead, or leave them as shared product."
 msgstr ""
-"No se pueden limitar los siguientes productos a esta empresa %(company)s porque ya se han utilizado en cotizaciones u órdenes de venta de otra empresa:\n"
+"No se pueden limitar los siguientes productos a esta empresa %(company)s porque ya se han utilizado en cotizaciones o notas de pedido de otra empresa:\n"
 "%(used_products)s\n"
 "Puede archivar estos productos y volver a crearlos de forma que estén restringidos a esta empresa. También los puede dejar como productos compartidos."
 
@@ -5154,8 +5154,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale.view_sale_advance_payment_inv
 msgid "The new invoice will deduct draft invoices linked to this sale order."
 msgstr ""
-"La nueva factura deducirá las facturas en borrador vinculadas a esta orden "
-"de venta."
+"La nueva factura deducirá las facturas en borrador vinculadas a esta nota "
+"de pedido."
 
 #. module: sale
 #. odoo-python
@@ -5187,7 +5187,7 @@ msgstr "Se actualizó la cantidad ordenada."
 #. module: sale
 #: model:ir.model.fields,help:sale.field_sale_order__reference
 msgid "The payment communication of this sale order."
-msgstr "La comunicación de pago de esta orden de venta."
+msgstr "La comunicación de pago de esta nota de pedido."
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.report_saleorder_document
@@ -5240,7 +5240,7 @@ msgstr "No tiene cotizaciones en su cuenta."
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.portal_my_orders
 msgid "There are currently no sales orders for your account."
-msgstr "Por el momento, no hay órdenes de venta para su cuenta."
+msgstr "Por el momento, no hay notas de pedido para su cuenta."
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.view_sale_advance_payment_inv
@@ -5348,7 +5348,7 @@ msgid ""
 "having invoiced yet. If you want to analyse your turnover, you should use "
 "the Invoice Analysis report in the Accounting application."
 msgstr ""
-"Este reporte realiza un análisis de sus cotizaciones y órdenes de venta, es "
+"Este reporte realiza un análisis de sus cotizaciones y notas de pedido, es "
 "decir, analiza sus ingresos por ventas y los clasifica mediante diferentes "
 "criterios de agrupación (vendedor, contacto, producto, etc.). Utilice este "
 "reporte para realizar el análisis de las ventas que aún no se han facturado."
@@ -5380,7 +5380,7 @@ msgid ""
 "invoiced yet. If you want to analyse your turnover, you should use the "
 "Invoice Analysis report in the Accounting application."
 msgstr ""
-"Este reporte realiza un análisis de sus órdenes de venta, es decir, analiza "
+"Este reporte realiza un análisis de sus notas de pedido, es decir, analiza "
 "sus ingresos por ventas y los clasifica mediante diferentes criterios de "
 "agrupación (vendedor, contacto, producto, etc). Utilice este reporte para "
 "realizar el análisis de las ventas que aún no se han facturado. Si desea "
@@ -5724,7 +5724,7 @@ msgstr "Advertencia de cambio de la empresa de la cotización"
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.res_partner_view_buttons
 msgid "Warning on the Sales Order"
-msgstr "Advertencia en la orden de venta"
+msgstr "Advertencia en la nota de pedido"
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.product_template_form_view
@@ -5754,7 +5754,7 @@ msgid ""
 "You can not delete a sent quotation or a confirmed sales order. You must "
 "first cancel it."
 msgstr ""
-"No puede eliminar una cotización enviada o una orden de venta confirmada, "
+"No puede eliminar una cotización enviada o una nota de pedido confirmada, "
 "primero debe cancelarla."
 
 #. module: sale
@@ -5773,8 +5773,8 @@ msgid ""
 " communication will be given to the customer when they choose the payment "
 "method."
 msgstr ""
-"Puede establecer aquí el tipo de comunicación que aparecerá en las órdenes "
-"de venta. El cliente recibirá esta comunicación cuando seleccionen el método"
+"Puede establecer aquí el tipo de comunicación que aparecerá en las notas "
+"de pedido. El cliente recibirá esta comunicación cuando seleccionen el método"
 " de pago."
 
 #. module: sale
@@ -5798,7 +5798,7 @@ msgid ""
 "orders."
 msgstr ""
 "No puede cambiar el tipo de producto porque ya se está utilizando en alguna "
-"orden de venta."
+"nota de pedido."
 
 #. module: sale
 #. odoo-python
@@ -5807,7 +5807,7 @@ msgid ""
 "You cannot change the type of a sale order line. Instead you should delete "
 "the current line and create a new line of the proper type."
 msgstr ""
-"No puede cambiar el tipo de una línea de orden de venta. Mejor elimine la "
+"No puede cambiar el tipo de una línea de nota de pedido. Mejor elimine la "
 "línea actual y cree una nueva con el tipo adecuado."
 
 #. module: sale
@@ -5924,7 +5924,7 @@ msgstr "para la cotización por un monto de"
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.view_sale_advance_payment_inv
 msgid "for this Sale Order."
-msgstr "para esta orden de venta."
+msgstr "para esta nota de pedido."
 
 #. module: sale
 #. odoo-javascript
@@ -5941,7 +5941,7 @@ msgstr "."
 #. odoo-python
 #: code:addons/sale/models/sale_order.py:0
 msgid "sale order"
-msgstr "orden de venta"
+msgstr "nota de pedido"
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.mass_cancel_orders_view_form

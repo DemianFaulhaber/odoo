@@ -4501,7 +4501,7 @@ msgstr "No se encontraron productos para "
 #. odoo-python
 #: code:addons/point_of_sale/controllers/main.py:0
 msgid "No sale order found."
-msgstr "No se encontró ninguna orden de venta."
+msgstr "No se encontró ninguna nota de pedido."
 
 #. module: point_of_sale
 #: model_terms:ir.actions.act_window,help:point_of_sale.action_pos_session
@@ -6782,7 +6782,7 @@ msgstr "Buscar órdenes..."
 #. module: point_of_sale
 #: model_terms:ir.ui.view,arch_db:point_of_sale.view_pos_order_filter
 msgid "Search Sales Order"
-msgstr "Buscar orden de venta"
+msgstr "Buscar nota de pedido"
 
 #. module: point_of_sale
 #. odoo-javascript

@@ -86,7 +86,7 @@ msgstr "No vincular a un cliente"
 #: code:addons/sale_crm/models/crm_lead.py:0
 msgid "Expected revenue has been updated based on the linked Sales Orders."
 msgstr ""
-"Los ingresos esperados se actualizaron según las órdenes de venta "
+"Los ingresos esperados se actualizaron según las notas de pedido "
 "vinculadas."
 
 #. module: sale_crm
@@ -97,7 +97,7 @@ msgstr "ID"
 #. module: sale_crm
 #: model:ir.model.fields,field_description:sale_crm.field_res_users__target_sales_invoiced
 msgid "Invoiced in Sales Orders Target"
-msgstr "Facturado en objetivo de órdenes de venta"
+msgstr "Facturado en objetivo de notas de pedido"
 
 #. module: sale_crm
 #: model:ir.model.fields,field_description:sale_crm.field_crm_quotation_partner__write_uid
@@ -139,7 +139,7 @@ msgstr "Número de cotizaciones"
 #. module: sale_crm
 #: model:ir.model.fields,field_description:sale_crm.field_crm_lead__sale_order_count
 msgid "Number of Sale Orders"
-msgstr "Número de órdenes de venta"
+msgstr "Número de notas de pedido"
 
 #. module: sale_crm
 #: model:ir.model.fields,field_description:sale_crm.field_sale_order__opportunity_id
@@ -169,7 +169,7 @@ msgstr "Cotizaciones"
 #. module: sale_crm
 #: model_terms:ir.ui.view,arch_db:sale_crm.crm_lead_merge_summary_inherit_sale_crm
 msgid "Sale Orders"
-msgstr "Órdenes de venta"
+msgstr "Notas de pedido"
 
 #. module: sale_crm
 #. odoo-python
@@ -180,7 +180,7 @@ msgstr "Análisis de ventas"
 #. module: sale_crm
 #: model:ir.model,name:sale_crm.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_crm
 #: model:ir.model,name:sale_crm.model_crm_team

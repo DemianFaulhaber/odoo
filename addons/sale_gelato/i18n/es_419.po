@@ -282,12 +282,12 @@ msgstr "Proveedor"
 #. module: sale_gelato
 #: model:ir.model,name:sale_gelato.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_gelato
 #: model:ir.model,name:sale_gelato.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale_gelato
 #: model:mail.template,description:sale_gelato.order_status_update

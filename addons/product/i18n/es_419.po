@@ -150,7 +150,7 @@ msgid ""
 "        Note: this cannot be changed once the attribute is used on a product."
 msgstr ""
 "- Instantáneo: todas las variantes posibles se crean tan pronto como agrega el atributo y sus valores a un producto.\n"
-"        - Dinámico: cada variante se crea solo cuando agrega sus atributos y valores correspondientes a una orden de venta.\n"
+"        - Dinámico: cada variante se crea solo cuando agrega sus atributos y valores correspondientes a una nota de pedido.\n"
 "        - Nunca: nunca se crean variantes para el atributo.\n"
 "        Nota: No puede cambiar la opción que eligió una vez que un producto utiliza un atributo."
 
@@ -355,7 +355,7 @@ msgid ""
 "Customer Invoice/Credit Note"
 msgstr ""
 "La descripción del producto que le quiera dar a sus clientes. Se copiará "
-"esta descripción a cada orden de venta y entrega, así como a las facturas de"
+"esta descripción a cada nota de pedido y entrega, así como a las facturas de"
 " cliente y las notas de crédito."
 
 #. module: product
@@ -370,7 +370,7 @@ msgid ""
 "A price is a set of sales prices or rules to compute the price of sales order lines based on products, product categories, dates and ordered quantities.\n"
 "            This is the perfect tool to handle several pricings, seasonal discounts, etc."
 msgstr ""
-"Un precio es un conjunto de precios de venta o reglas para calcular el precio de las líneas de orden de cliente basado en productos, categorías de productos, fechas y cantidades pedidas.\n"
+"Un precio es un conjunto de precios de venta o reglas para calcular el precio de las líneas de nota de pedido basado en productos, categorías de productos, fechas y cantidades pedidas.\n"
 "Esta es la herramienta perfecta para manejar varios precios, descuentos de temporada, etc."
 
 #. module: product
@@ -3453,7 +3453,7 @@ msgid ""
 msgstr ""
 "El número de variantes por generar es mayor que el límite permitido. Evite "
 "crear variantes para cada combinación o créelas solo bajo pedido desde la "
-"orden de ventas. Para hacerlo, abra la vista de formulario de atributos y "
+"nota de pedidos. Para hacerlo, abra la vista de formulario de atributos y "
 "cambie el modo de *Crear variantes*."
 
 #. module: product
@@ -3545,7 +3545,7 @@ msgstr "Esta es la suma de los precios adicionales de todos los atributos"
 #. module: product
 #: model_terms:ir.ui.view,arch_db:product.product_template_form_view
 msgid "This note is added to sales orders and invoices."
-msgstr "Esta nota se agrega a las órdenes de ventas y facturas."
+msgstr "Esta nota se agrega a las notas de pedido y facturas."
 
 #. module: product
 #: model_terms:ir.ui.view,arch_db:product.product_template_form_view
@@ -3800,7 +3800,7 @@ msgid ""
 msgstr ""
 "El valor del producto (calculado de forma automática con AVCO).\n"
 "        Se utiliza para valorar el producto cuando se desconoce el costo de compra (por ejemplo, en un ajuste de inventario).\n"
-"        Se utiliza para calcular los márgenes de las órdenes de venta."
+"        Se utiliza para calcular los márgenes de las notas de pedido."
 
 #. module: product
 #: model:ir.model.fields,field_description:product.field_product_attribute__value_ids

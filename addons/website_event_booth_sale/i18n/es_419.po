@@ -62,7 +62,7 @@ msgstr "Variante del producto"
 #. module: website_event_booth_sale
 #: model:ir.model,name:website_event_booth_sale.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: website_event_booth_sale
 #. odoo-python

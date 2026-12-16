@@ -68,7 +68,7 @@ msgstr "Gastos"
 #. odoo-python
 #: code:addons/sale_expense/models/product_template.py:0
 msgid "Expenses of this category may not be added to a Sales Order."
-msgstr "No puede agregar gastos de esta categoría a una orden de venta."
+msgstr "No puede agregar gastos de esta categoría a una nota de pedido."
 
 #. module: sale_expense
 #. odoo-python
@@ -76,7 +76,7 @@ msgstr "No puede agregar gastos de esta categoría a una orden de venta."
 msgid ""
 "Expenses will be added to the Sales Order at their actual cost when posted."
 msgstr ""
-"Los gastos se agregarán a la orden de venta a su costo real cuando se "
+"Los gastos se agregarán a la nota de pedido a su costo real cuando se "
 "registren."
 
 #. module: sale_expense
@@ -86,7 +86,7 @@ msgid ""
 "Expenses will be added to the Sales Order at their sales price (product "
 "price, pricelist, etc.) when posted."
 msgstr ""
-"Los gastos se agregarán a la orden de venta a su precio de venta (precio del"
+"Los gastos se agregarán a la nota de pedido a su precio de venta (precio del"
 " producto, lista de precios, etc.) cuando se registren."
 
 #. module: sale_expense
@@ -96,7 +96,7 @@ msgid ""
 "order"
 msgstr ""
 "Si la categoría tiene una política de gastos, se volverá a facturar en esta "
-"orden de venta"
+"nota de pedido"
 
 #. module: sale_expense
 #: model_terms:ir.ui.view,arch_db:sale_expense.product_product_view_form_inherit_sale_expense
@@ -122,19 +122,19 @@ msgstr "Producto"
 #. odoo-python
 #: code:addons/sale_expense/models/hr_expense_sheet.py:0
 msgid "Reinvoiced Sales Orders"
-msgstr "Órdenes de venta refacturadas"
+msgstr "Notas de pedido refacturadas"
 
 #. module: sale_expense
 #: model:ir.model.fields,field_description:sale_expense.field_hr_expense_sheet__sale_order_count
 msgid "Sale Order Count"
-msgstr "Número de órdenes de venta"
+msgstr "Número de notas de pedido"
 
 #. module: sale_expense
 #: model:ir.model,name:sale_expense.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_expense
 #: model_terms:ir.ui.view,arch_db:sale_expense.hr_expense_sheet_view_form
 msgid "Sales Orders"
-msgstr "Órdenes de venta"
+msgstr "Notas de pedido"

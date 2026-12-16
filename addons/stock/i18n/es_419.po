@@ -2863,7 +2863,7 @@ msgid ""
 "customer, between the confirmation of the sales order and the delivery."
 msgstr ""
 "Plazo de entrega, en días. Es el número de días, prometidos al cliente, "
-"desde la confirmación de la orden de venta hasta la entrega."
+"desde la confirmación de la nota de pedido hasta la entrega."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__delivery_count
@@ -9525,7 +9525,7 @@ msgstr ""
 "Esto agrega una ruta de triangulación aplicable a los productos para "
 "solicitar que sus proveedores los entreguen a sus clientes. Un producto para"
 " triangulación generará una solicitud de cotización de compra al confirmar "
-"la orden de venta. A esto se le llama flujo bajo demanda. La dirección de "
+"la nota de pedido. A esto se le llama flujo bajo demanda. La dirección de "
 "entrega solicitada será la dirección de entrega del cliente, no su almacén."
 
 #. module: stock

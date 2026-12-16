@@ -603,7 +603,7 @@ msgid ""
 "Customer Invoice/Credit Note"
 msgstr ""
 "La descripción del producto que sus clientes verán y que  se copiará a cada "
-"pedido de venta, albarán y factura de cliente."
+"nota de pedido, albarán y factura de cliente."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product
@@ -2546,7 +2546,7 @@ msgstr "Emitir facturas a los clientes"
 #: code:addons/website_sale/models/sale_order.py:0
 msgid "It is forbidden to modify a sales order which is not in draft status."
 msgstr ""
-"Está prohibido modificar una orden de venta que no se encuentre en estado de"
+"Está prohibido modificar una nota de pedido que no se encuentre en estado de"
 " borrador."
 
 #. module: website_sale
@@ -2622,7 +2622,7 @@ msgstr "Mes pasado"
 #: model:ir.model.fields,field_description:website_sale.field_res_partner__last_website_so_id
 #: model:ir.model.fields,field_description:website_sale.field_res_users__last_website_so_id
 msgid "Last Online Sales Order"
-msgstr "Última orden de venta en línea"
+msgstr "Última nota de pedido en línea"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_image__write_uid
@@ -3122,7 +3122,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/website_sale/models/res_partner.py:0
 msgid "Open Sale Orders"
-msgstr "Abrir órdenes de venta"
+msgstr "Abrir notas de pedido"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.brand_promotion
@@ -3925,12 +3925,12 @@ msgstr "Reporte del análisis de ventas"
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_crm_team
@@ -3975,7 +3975,7 @@ msgstr "Guardar dirección"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.view_sales_order_filter_ecommerce_abondand
 msgid "Search Abandoned Sales Orders"
-msgstr "Buscar órdenes de venta abandonadas"
+msgstr "Buscar notas de pedido abandonadas"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.snippet_options

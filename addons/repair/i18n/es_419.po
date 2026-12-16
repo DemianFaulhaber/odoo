@@ -96,7 +96,7 @@ msgstr "<span class=\"o_stat_text\">Partes reparadas:</span>"
 #. module: repair
 #: model_terms:ir.ui.view,arch_db:repair.view_repair_order_form
 msgid "<span class=\"o_stat_text\">Sale Order</span>"
-msgstr "<span class=\"o_stat_text\">Orden de venta</span>"
+msgstr "<span class=\"o_stat_text\">Nota de pedido</span>"
 
 #. module: repair
 #: model_terms:ir.ui.view,arch_db:repair.stock_production_lot_view_form
@@ -380,8 +380,8 @@ msgstr "Crear órdenes de reparación desde devoluciones"
 msgid ""
 "Create a linked Repair Order on Sale Order confirmation of this product."
 msgstr ""
-"Cree una orden de reparación vinculada a la confirmación de una orden de "
-"venta para este producto."
+"Cree una orden de reparación vinculada a la confirmación de una nota de "
+"pedido para este producto."
 
 #. module: repair
 #: model_terms:ir.actions.act_window,help:repair.action_repair_order_tag
@@ -1207,38 +1207,38 @@ msgstr "Error en el envío del SMS"
 #: model:ir.model.fields,field_description:repair.field_repair_order__sale_order_id
 #: model_terms:ir.ui.view,arch_db:repair.view_repair_order_form
 msgid "Sale Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: repair
 #: model:ir.model.fields,field_description:repair.field_repair_order__sale_order_line_id
 msgid "Sale Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: repair
 #: model:ir.model.fields,help:repair.field_repair_order__repair_request
 msgid "Sale Order Line Description."
-msgstr "Descripción de la línea de la orden de venta."
+msgstr "Descripción de la línea de la nota de pedido."
 
 #. module: repair
 #: model:ir.model.fields,help:repair.field_repair_order__sale_order_line_id
 msgid "Sale Order Line from which the Repair Order comes from."
 msgstr ""
-"Línea de la orden de venta de la cual proviene la orden de reparación."
+"Línea de la nota de pedido de la cual proviene la orden de reparación."
 
 #. module: repair
 #: model:ir.model.fields,help:repair.field_repair_order__sale_order_id
 msgid "Sale Order from which the Repair Order comes from."
-msgstr "Orden de venta de la cual viene la orden de reparación."
+msgstr "Nota de pedido de la cual viene la orden de reparación."
 
 #. module: repair
 #: model:ir.model,name:repair.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: repair
 #: model:ir.model,name:repair.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: repair
 #: model:ir.model.fields,field_description:repair.field_repair_order__schedule_date
@@ -1559,7 +1559,7 @@ msgid ""
 "Concerned repair order(s):\n"
 "%(ref_str)s"
 msgstr ""
-"No puede crear una cotización para una orden de reparación que ya está vinculada a una orden de venta existente.\n"
+"No puede crear una cotización para una orden de reparación que ya está vinculada a una nota de pedido existente.\n"
 "Órdenes de reparación afectadas:\n"
 "%(ref_str)s"
 

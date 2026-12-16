@@ -162,7 +162,7 @@ msgstr ""
 #. module: sale_stock
 #: model:ir.model.fields,help:sale_stock.field_stock_rules_report__so_route_ids
 msgid "Choose to apply SO lines specific routes."
-msgstr "Elija para aplicar líneas con rutas específicas en la orden de venta."
+msgstr "Elija para aplicar líneas con rutas específicas en la nota de pedido."
 
 #. module: sale_stock
 #: model:ir.model,name:sale_stock.model_res_company
@@ -253,7 +253,7 @@ msgstr "Excepciones producidas en la recolección:"
 #. module: sale_stock
 #: model_terms:ir.ui.view,arch_db:sale_stock.exception_on_so
 msgid "Exception(s) occurred on the sale order(s):"
-msgstr "Excepciones ocurridas en las órdenes de venta:"
+msgstr "Excepciones ocurridas en las notas de pedido:"
 
 #. module: sale_stock
 #: model_terms:ir.ui.view,arch_db:sale_stock.exception_on_picking
@@ -435,7 +435,7 @@ msgstr "Adelantar las fechas de entrega previstas"
 #. module: sale_stock
 #: model_terms:ir.ui.view,arch_db:sale_stock.sale_stock_help_message_template
 msgid "No delivery yet! Automate them with sales orders."
-msgstr "Todavía no hay entregas. Automatícelas con las órdenes de venta. "
+msgstr "Todavía no hay entregas. Automatícelas con las notas de pedido. "
 
 #. module: sale_stock
 #. odoo-javascript
@@ -566,17 +566,17 @@ msgstr "Línea de venta"
 #. module: sale_stock
 #: model:ir.model.fields,field_description:sale_stock.field_procurement_group__sale_id
 msgid "Sale Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_stock
 #: model_terms:ir.ui.view,arch_db:sale_stock.stock_production_lot_view_form
 msgid "Sale Orders"
-msgstr "Órdenes de venta"
+msgstr "Notas de pedido"
 
 #. module: sale_stock
 #: model:ir.model.fields,field_description:sale_stock.field_stock_lot__sale_order_count
 msgid "Sale order count"
-msgstr "Cantidad de órdenes de venta"
+msgstr "Cantidad de notas de pedido"
 
 #. module: sale_stock
 #: model:ir.model,name:sale_stock.model_sale_report
@@ -587,28 +587,28 @@ msgstr "Reporte de análisis de ventas"
 #: model:ir.model,name:sale_stock.model_sale_order
 #: model:ir.model.fields,field_description:sale_stock.field_stock_picking__sale_id
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_stock
 #: model:ir.model,name:sale_stock.model_sale_order_cancel
 msgid "Sales Order Cancel"
-msgstr "Cancelar orden de venta"
+msgstr "Cancelar nota de pedido"
 
 #. module: sale_stock
 #: model:ir.model,name:sale_stock.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale_stock
 #: model_terms:ir.ui.view,arch_db:sale_stock.stock_location_route_view_form_inherit_sale_stock
 msgid "Sales Order Lines"
-msgstr "Líneas de la orden de venta"
+msgstr "Líneas de la nota de pedido"
 
 #. module: sale_stock
 #: model:ir.model.fields,field_description:sale_stock.field_stock_lot__sale_order_ids
 #: model_terms:ir.ui.view,arch_db:sale_stock.sale_stock_help_message_template
 msgid "Sales Orders"
-msgstr "Órdenes de venta"
+msgstr "Notas de pedido"
 
 #. module: sale_stock
 #: model:ir.model.fields,field_description:sale_stock.field_res_company__security_lead
@@ -638,7 +638,7 @@ msgstr "Plazo de seguridad para ventas"
 #. module: sale_stock
 #: model:ir.model.fields,field_description:sale_stock.field_stock_route__sale_selectable
 msgid "Selectable on Sales Order Line"
-msgstr "Se puede seleccionar en la línea de la orden de venta"
+msgstr "Se puede seleccionar en la línea de la nota de pedido"
 
 #. module: sale_stock
 #: model:ir.model.fields.selection,name:sale_stock.selection__res_config_settings__default_picking_policy__one
@@ -706,7 +706,7 @@ msgid ""
 "                        From <strong>\"%(old_address)s\"</strong> to <strong>\"%(new_address)s\"</strong>,\n"
 "                        You should probably update the partner on this document."
 msgstr ""
-"La dirección de entrega de la orden de venta cambió<br/>\n"
+"La dirección de entrega de la nota de pedido cambió<br/>\n"
 "                        de <strong>\"%(old_address)s\"</strong> a <strong>\"%(new_address)s\"</strong>,\n"
 "                        Actualice el contacto en este documento. "
 
@@ -727,7 +727,7 @@ msgid ""
 "The ordered quantity of a sale order line cannot be decreased below the "
 "amount already delivered. Instead, create a return in your inventory."
 msgstr ""
-"La cantidad ordenada en una línea de una orden de venta no puede ser menor "
+"La cantidad ordenada en una línea de una nota de pedido no puede ser menor "
 "que la cantidad que ya se entregó. En cambio, cree una devolución en su "
 "inventario."
 
@@ -804,7 +804,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/sale_stock/models/sale_order.py:0
 msgid "You must set a warehouse on your sale order to proceed."
-msgstr "Debe configurar un almacén en su orden de venta para continuar."
+msgstr "Debe configurar un almacén en su nota de pedido para continuar."
 
 #. module: sale_stock
 #: model_terms:ir.ui.view,arch_db:sale_stock.exception_on_so

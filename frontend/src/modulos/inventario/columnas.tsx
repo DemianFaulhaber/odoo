@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { formatearCantidad } from '../../utilidades/formato'
-import type { ItemInventario, TipoInventario } from './api'
+import { type ItemInventario, type TipoInventario, urlImagenItem } from './api'
 import { InsigniaEstadoStock } from './componentes/InsigniaEstadoStock'
 import { datosDeTipo } from './configuracion'
 
@@ -17,7 +17,14 @@ export type Columna = {
 const mostrarONada = (valor: string) => valor || '—'
 const cantidadONada = (cantidad: number) => (cantidad ? formatearCantidad(cantidad) : '—')
 
-/** Columnas de la tabla según el tipo: replican las de cada planilla de Depósito. */
+const imagen: Columna = {
+  clave: 'image', titulo: 'Imagen',
+  mostrar: (item) => (item.image
+    ? <img className="miniatura" src={urlImagenItem(item, 128)} alt="" loading="lazy" />
+    : <span className="miniatura" aria-hidden="true" />),
+}
+
+/** Columnas de la tabla según el tipo: la imagen y las mismas de cada planilla de Depósito. */
 export function columnasDe(tipo: TipoInventario): Columna[] {
   const columnasDeStock: Columna[] = [
     {
@@ -43,6 +50,7 @@ export function columnasDe(tipo: TipoInventario): Columna[] {
 
   if (tipo === 'finished') {
     return [
+      imagen,
       { clave: 'name', titulo: 'Producto', ordenarPor: 'nombre', mostrar: (item) => item.name },
       { clave: 'measure', titulo: 'Medida', mostrar: (item) => mostrarONada(item.measure) },
       { clave: 'code', titulo: 'Código', mostrar: (item) => <code>{mostrarONada(item.code)}</code> },
@@ -51,6 +59,7 @@ export function columnasDe(tipo: TipoInventario): Columna[] {
   }
   if (tipo === 'semi') {
     return [
+      imagen,
       { clave: 'used_for', titulo: 'Para', mostrar: (item) => mostrarONada(item.used_for) },
       { clave: 'name', titulo: 'Insumo', ordenarPor: 'nombre', mostrar: (item) => item.name },
       { clave: 'uom', titulo: 'Unidad', mostrar: (item) => item.uom },
@@ -58,6 +67,7 @@ export function columnasDe(tipo: TipoInventario): Columna[] {
     ]
   }
   return [
+    imagen,
     { clave: 'name', titulo: 'Descripción', ordenarPor: 'nombre', mostrar: (item) => item.name },
     { clave: 'used_for', titulo: 'Se usa en', mostrar: (item) => mostrarONada(item.used_for) },
     { clave: 'supplier', titulo: 'Proveedor', mostrar: (item) => mostrarONada(item.supplier) },

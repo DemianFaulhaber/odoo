@@ -392,7 +392,7 @@ msgstr "Mejores cotizaciones"
 #: code:addons/spreadsheet_dashboard_sale/data/files/sales_dashboard.json:0
 #: code:addons/spreadsheet_dashboard_sale/data/files/sales_sample_dashboard.json:0
 msgid "Top Sales Orders"
-msgstr "Órdenes de venta principales"
+msgstr "Notas de pedido principales"
 
 #. module: spreadsheet_dashboard_sale
 #. odoo-javascript

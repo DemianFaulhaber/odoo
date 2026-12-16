@@ -21,6 +21,10 @@ FIELD_STAGE = {
     field: stage for stage, names in STAGE_EDITABLE_FIELDS.items() for field in names
 }
 
+# Días entre la fecha de cotización y el vencimiento sugerido del presupuesto.
+# El front muestra la misma sugerencia antes de guardar (borradorVenta.ts).
+QUOTATION_VALIDITY_DAYS = 10
+
 SEQ_ORDER = 'sale_extension.order'
 SEQ_ORDER_NOTE = 'sale_extension.order_note'
 
@@ -49,10 +53,9 @@ class SaleOrder(models.Model):
 
     # --- Workflow -----------------------------------------------------------
     quotation_status = fields.Selection([
-        ('draft', 'Borrador'),
-        ('confirmed', 'Confirmado'),
+        ('confirmed', 'Generado'),
         ('approved', 'Aprobado'),
-    ], string="Estado de presupuesto", default='draft', copy=False)
+    ], string="Estado de presupuesto", default='confirmed', required=True, copy=False)
     order_note_state = fields.Selection([
         ('emitida', 'Emitida'),
         ('process', 'En proceso'),
@@ -68,7 +71,7 @@ class SaleOrder(models.Model):
     ], string="Estado de factura", copy=False)
     sale_status = fields.Selection([
         ('quotation', 'Presupuesto'),
-        ('sale_order', 'Orden de venta'),
+        ('sale_order', 'Nota de pedido'),
         ('remito', 'Remito'),
         ('bill', 'Factura'),
     ], string="Estado de venta", compute='_compute_sale_status', store=True, index=True)
@@ -142,6 +145,23 @@ class SaleOrder(models.Model):
                 order.sale_status = 'remito'
             else:
                 order.sale_status = 'bill'
+
+    @api.depends('date_order')
+    def _compute_validity_date(self):
+        """Sugiere el vencimiento; se puede editar a mano (el campo nativo no es readonly).
+
+        Reemplaza el cálculo de Odoo (días desde hoy, según la empresa o la plantilla).
+        Si después cambia la fecha de cotización, se vuelve a sugerir.
+        """
+        for order in self:
+            if order.state == 'sale' and order.validity_date:
+                # Al confirmar, Odoo pisa date_order con la fecha actual: el vencimiento no se mueve.
+                order.validity_date = order.validity_date
+            elif order.date_order:
+                quotation_date = fields.Datetime.context_timestamp(order, order.date_order).date()
+                order.validity_date = quotation_date + relativedelta(days=QUOTATION_VALIDITY_DAYS)
+            else:
+                order.validity_date = False
 
     @api.depends('buy_order', 'buy_order_number')
     def _compute_buy_order_display(self):
@@ -230,7 +250,7 @@ class SaleOrder(models.Model):
                 ))
 
     def _assign_order_note_id(self):
-        """Numera la nota de pedido la primera vez que la venta pasa a orden de venta."""
+        """Numera la nota de pedido la primera vez que la venta pasa a nota de pedido."""
         for order in self.filtered(lambda o: o.sale_status != 'quotation' and not o.order_note_id):
             order.order_note_id = order._next_order_note_number()
 

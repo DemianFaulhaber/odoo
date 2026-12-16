@@ -86,7 +86,7 @@ msgstr "Cantidad de entrega"
 #: code:addons/pos_sale/static/src/overrides/models/pos_store.js:0
 msgid "Do you want to load the SN/Lots linked to the Sales Order?"
 msgstr ""
-"¿Desea cargar los números de serie/lotes vinculados a la orden de venta?"
+"¿Desea cargar los números de serie/lotes vinculados a la nota de pedido?"
 
 #. module: pos_sale
 #. odoo-javascript
@@ -162,13 +162,13 @@ msgstr "Órdenes del PdV vinculadas"
 #. module: pos_sale
 #: model:ir.model.fields,field_description:pos_sale.field_pos_order_line__sale_order_origin_id
 msgid "Linked Sale Order"
-msgstr "Orden de ventas vinculada"
+msgstr "Nota de pedidos vinculada"
 
 #. module: pos_sale
 #. odoo-python
 #: code:addons/pos_sale/models/pos_order.py:0
 msgid "Linked Sale Orders"
-msgstr "Órdenes de ventas vinculadas"
+msgstr "Notas de pedido vinculadas"
 
 #. module: pos_sale
 #. odoo-javascript
@@ -269,12 +269,12 @@ msgstr "Cargar número de serie/lote"
 #. odoo-javascript
 #: code:addons/pos_sale/static/src/overrides/components/orderline/orderline.xml:0
 msgid "SO"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: pos_sale
 #: model:ir.model.fields,field_description:pos_sale.field_pos_order__sale_order_count
 msgid "Sale Order Count"
-msgstr "Número de órdenes de venta"
+msgstr "Número de notas de pedido"
 
 #. module: pos_sale
 #: model_terms:ir.ui.view,arch_db:pos_sale.res_config_settings_view_form
@@ -289,12 +289,12 @@ msgstr "Reporte del análisis de ventas"
 #. module: pos_sale
 #: model:ir.model,name:pos_sale.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: pos_sale
 #: model:ir.model,name:pos_sale.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: pos_sale
 #: model:ir.model,name:pos_sale.model_crm_team
@@ -334,7 +334,7 @@ msgstr "Sesiones activas"
 #. odoo-javascript
 #: code:addons/pos_sale/static/src/overrides/components/control_buttons/control_buttons.xml:0
 msgid "Set Sale Order"
-msgstr "Configurar orden de venta"
+msgstr "Configurar nota de pedido"
 
 #. module: pos_sale
 #. odoo-javascript
@@ -345,7 +345,7 @@ msgstr "Cerrar la orden"
 #. module: pos_sale
 #: model:ir.model.fields,field_description:pos_sale.field_pos_order_line__sale_order_line_id
 msgid "Source Sale Order Line"
-msgstr "Fuente de la línea de orden de venta"
+msgstr "Fuente de la línea de nota de pedido"
 
 #. module: pos_sale
 #: model:ir.model.fields,field_description:pos_sale.field_sale_report__state
@@ -378,7 +378,7 @@ msgstr "Este producto se aplicará al hacer un anticipo"
 #: model:ir.model.fields,help:pos_sale.field_pos_config__down_payment_product_id
 #: model:ir.model.fields,help:pos_sale.field_res_config_settings__pos_down_payment_product_id
 msgid "This product will be used as down payment on a sale order."
-msgstr "Este producto se usará como anticipo en una orden de venta."
+msgstr "Este producto se usará como anticipo en una nota de pedido."
 
 #. module: pos_sale
 #: model:ir.model,name:pos_sale.model_stock_picking

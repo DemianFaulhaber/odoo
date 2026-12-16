@@ -202,7 +202,7 @@ msgstr "Invalidar producto para reclamar."
 #. odoo-python
 #: code:addons/sale_loyalty/wizard/sale_loyalty_coupon_wizard.py:0
 msgid "Invalid sales order."
-msgstr "Invalidar órdenes de venta."
+msgstr "Invalidar notas de pedido."
 
 #. module: sale_loyalty
 #: model:ir.model.fields,field_description:sale_loyalty.field_sale_order_line__is_reward_line
@@ -300,7 +300,7 @@ msgstr "No hay recompensas disponibles para este cliente"
 #. odoo-python
 #: code:addons/sale_loyalty/models/sale_order.py:0
 msgid "One or more rewards on the sale order is invalid. Please check them."
-msgstr "Una o más recompensas en esta orden de venta no es válida. Revíselas."
+msgstr "Una o más recompensas en esta nota de pedido no es válida. Revíselas."
 
 #. module: sale_loyalty
 #: model:ir.model.fields,field_description:sale_loyalty.field_sale_loyalty_coupon_wizard__order_id
@@ -374,7 +374,7 @@ msgstr "Lealtad de venta - Asistente de selección de recompensa"
 msgid ""
 "Sale Order Coupon Points - Keeps track of how a sale order impacts a coupon"
 msgstr ""
-"Puntos de cupón de la orden de venta - Rastrea cómo una orden de venta "
+"Puntos de cupón de la nota de pedido - Rastrea cómo una nota de pedido "
 "impacta un cupón"
 
 #. module: sale_loyalty
@@ -385,12 +385,12 @@ msgstr "Ventas"
 #. module: sale_loyalty
 #: model:ir.model,name:sale_loyalty.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_loyalty
 #: model:ir.model,name:sale_loyalty.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale_loyalty
 #: model:ir.model.fields,field_description:sale_loyalty.field_sale_loyalty_reward_wizard__selected_product_id
@@ -443,7 +443,7 @@ msgstr "El programa no está disponible para esta orden."
 #. module: sale_loyalty
 #: model:ir.model.fields,help:sale_loyalty.field_loyalty_card__order_id
 msgid "The sales order from which coupon is generated"
-msgstr "La orden de venta a partir de la cual se genera el cupón"
+msgstr "La nota de pedido a partir de la cual se genera el cupón"
 
 #. module: sale_loyalty
 #. odoo-python
@@ -542,7 +542,7 @@ msgstr "Utilizado:"
 #. odoo-python
 #: code:addons/sale_loyalty/models/sale_order.py:0
 msgid "You don't have the required product quantities on your sales order."
-msgstr "No tiene las cantidades requeridas del producto en la orden de venta."
+msgstr "No tiene las cantidades requeridas del producto en la nota de pedido."
 
 #. module: sale_loyalty
 #: model_terms:ir.ui.view,arch_db:sale_loyalty.sale_purchased_gift_card

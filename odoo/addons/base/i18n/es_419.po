@@ -2256,7 +2256,7 @@ msgid ""
 "Add relation information between Sale Orders and Purchase Orders if Make to Order (MTO) is activated on one sold product.\n"
 msgstr ""
 "\n"
-"Agregue información de relación entre Órdenes de venta y Órdenes de compra si la opción fabricación sobre pedido (MTO) está habilitada en un producto vendido.\n"
+"Agregue información de relación entre Notas de pedido y Órdenes de compra si la opción fabricación sobre pedido (MTO) está habilitada en un producto vendido.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_it_edi_doi
@@ -2685,9 +2685,9 @@ msgid ""
 "This module allows to generate a project/task from sales orders.\n"
 msgstr ""
 "\n"
-"Permite crear tareas desde una orden de venta.\n"
+"Permite crear tareas desde una nota de pedido.\n"
 "=============================================\n"
-"Este módulo permite generar un proyecto o tarea a partir de una orden de venta.\n"
+"Este módulo permite generar un proyecto o tarea a partir de una nota de pedido.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_sale_service
@@ -2698,9 +2698,9 @@ msgid ""
 "Additional information is displayed in the name of the SOL when it is used in services apps (project and planning). \n"
 msgstr ""
 "\n"
-"Permite mostrar información de la venta en las aplicaciones de servicios de la línea de orden de venta\n"
+"Permite mostrar información de la venta en las aplicaciones de servicios de la línea de nota de pedido\n"
 "===========================================================\n"
-"Aparece información adicional en el nombre de la línea de orden de venta cuando se utiliza en las aplicaciones de servicios (Proyecto y Planeación).\n"
+"Aparece información adicional en el nombre de la línea de nota de pedido cuando se utiliza en las aplicaciones de servicios (Proyecto y Planeación).\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_purchase_edi_ubl_bis3
@@ -2727,7 +2727,7 @@ msgid ""
 "have real delivered quantities in sales orders.\n"
 msgstr ""
 "\n"
-"Permite vender hojas de horas en sus órdenes de venta\n"
+"Permite vender hojas de horas en sus notas de pedido\n"
 "=====================================================\n"
 "\n"
 "Este módulo establece el producto adecuado en las hojas de horas, de acuerdo con la orden o contrato en el que esté trabajando. Esto permite detallar las horas que realmente se trabajó en las órdenes.\n"
@@ -2808,7 +2808,7 @@ msgid ""
 "The system is able to add and compute the shipping line.\n"
 msgstr ""
 "\n"
-"Le permite agregar métodos de entrega en las órdenes de venta.\n"
+"Le permite agregar métodos de entrega en las notas de pedido.\n"
 "==================================================\n"
 "Puede definir su propio transportista para los precios.\n"
 "El sistema es capaz de agregar y calcular la línea de envío.\n"
@@ -3353,9 +3353,9 @@ msgstr ""
 "configurar Odoo y poder usar AvaTax de forma correcta, así como para poder enviar la información\n"
 "fiscal necesaria para obtener los impuestos correctos.\n"
 "\n"
-"AvaTax para órdenes de venta en Brasil (l10n_br_avatax_sale)\n"
+"AvaTax para notas de pedido en Brasil (l10n_br_avatax_sale)\n"
 "----------------------------------------------\n"
-"La información es la misma que la del módulo l10n_br_avatax pero agregamos el módulo de órdenes de venta.\n"
+"La información es la misma que la del módulo l10n_br_avatax pero agregamos el módulo de notas de pedido.\n"
 "\n"
 "Facturación electrónica mediante AvaTax (l10n_br_edi)\n"
 "-------------------------------------------------\n"
@@ -3600,7 +3600,7 @@ msgstr ""
 "\n"
 "EDI para contabilidad brasileña para Ventas\n"
 "=================================\n"
-"Agrega algunos campos a las órdenes de venta, luego estos se agregarán a la factura.\n"
+"Agrega algunos campos a las notas de pedido, luego estos se agregarán a la factura.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_br_edi_website_sale
@@ -4269,7 +4269,7 @@ msgid ""
 "Create Sales order with timesheets and products from tasks\n"
 msgstr ""
 "\n"
-"Cree órdenes de venta con hojas de horas y productos a partir de tareas\n"
+"Cree notas de pedido con hojas de horas y productos a partir de tareas\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_survey
@@ -4378,7 +4378,7 @@ msgid ""
 "this event.\n"
 msgstr ""
 "\n"
-"Crear registros con órdenes de venta.\n"
+"Crear registros con notas de pedido.\n"
 "=========================================\n"
 "\n"
 "Este módulo le permite automatizar y conectar la creación de registros con el flujo de venta\n"
@@ -4617,7 +4617,7 @@ msgstr ""
 "También usamos una secuencia separada para el DDT, ya que el número\n"
 "no puede tener separaciones y solo se debe aplicar cuando se envíen los bienes.\n"
 "\n"
-"Cuando las facturas están relacionadas a su orden de venta y la orden de venta está relacionada \n"
+"Cuando las facturas están relacionadas a su nota de pedido y la nota de pedido está relacionada \n"
 "a la entrega, el sistema calculará los DDT de forma automática para cada \n"
 "línea de factura para exportarlo al XML de FatturaPA.\n"
 
@@ -6110,7 +6110,7 @@ msgid ""
 msgstr ""
 "\n"
 "Genere enlaces cortos con rastreadores analíticos (UTM) para compartir sus páginas a través de campañas de marketing.\n"
-"Esos rastreadores se pueden usar en Google Analytics para rastrear clics y visitantes, también se pueden usar en reportes de Odoo para analizar la eficacia de esas campañas en términos de generación de leads, ingresos relacionados (órdenes de ventas), reclutamiento, etc.\n"
+"Esos rastreadores se pueden usar en Google Analytics para rastrear clics y visitantes, también se pueden usar en reportes de Odoo para analizar la eficacia de esas campañas en términos de generación de leads, ingresos relacionados (notas de pedido), reclutamiento, etc.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_project
@@ -6217,7 +6217,7 @@ msgstr ""
 "Obtenga la dirección del almacén si la factura se crea a partir de la orden de compra.\n"
 "En el intercambio electrónico de datos de India, enviamos la dirección de envío en caso de que esté disponible.\n"
 "\n"
-"Este módulo sirve para obtener la dirección del almacén si la factura se crea a partir de una orden de venta.\n"
+"Este módulo sirve para obtener la dirección del almacén si la factura se crea a partir de una nota de pedido.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_l10n_uk_hmrc
@@ -6688,7 +6688,7 @@ msgstr ""
 "Este módulo permite distinguir direcciones a nivel de línea al recibir los impuestos de AvaTax.\n"
 "\n"
 "Una limitación actual es una sola línea de una orden con más de un movimiento de existencias (por ejemplo, 10 unidades de \n"
-"producto A, 2 se envían desde el almacén #1 y 8 desde el almacén #2). En este caso, las órdenes de venta se deben\n"
+"producto A, 2 se envían desde el almacén #1 y 8 desde el almacén #2). En este caso, las notas de pedido se deben\n"
 "dividir por entrega.\n"
 
 #. module: base
@@ -7223,14 +7223,14 @@ msgid ""
 "* Monthly Turnover (Graph)\n"
 msgstr ""
 "\n"
-"Gestione cotizaciones y órdenes de ventas\n"
+"Gestione cotizaciones y notas de pedido\n"
 "==================================\n"
 "\n"
-"Esta aplicación le permite dar seguimiento a todas sus órdenes de venta y el historial para que pueda gestionar sus objetivos de venta de forma efectiva.\n"
+"Esta aplicación le permite dar seguimiento a todas sus notas de pedido y el historial para que pueda gestionar sus objetivos de venta de forma efectiva.\n"
 "\n"
 "Gestiona todo el flujo de trabajo de ventas:\n"
 "\n"
-"* **Cotización** -> **Orden de ventas** -> **Factura**\n"
+"* **Cotización** -> **Nota de pedido** -> **Factura**\n"
 "\n"
 "Preferencias (solo con Gestión de almacenes instalada)\n"
 "------------------------------------------------------\n"
@@ -7241,7 +7241,7 @@ msgstr ""
 "* Facturación: elija cómo se pagarán las facturas\n"
 "* Incoterms: términos de comercio internacional\n"
 "\n"
-"Con este módulo puede personalizar la orden de ventas y el reporte de facturas con\n"
+"Con este módulo puede personalizar la nota de pedido y el reporte de facturas con\n"
 "categorías, subtotales o saltos de página.\n"
 "\n"
 "El tablero de Gestión de ventas incluirá\n"
@@ -7266,7 +7266,7 @@ msgid ""
 "\n"
 msgstr ""
 "\n"
-"Gestione cotizaciones y órdenes de ventas\n"
+"Gestione cotizaciones y notas de pedido\n"
 "==================================\n"
 "\n"
 "Este módulo vincula las aplicaciones de gestión de ventas y almacenes.\n"
@@ -8144,7 +8144,7 @@ msgid ""
 "Notify that a matching sale order exists in the reconciliation widget.\n"
 msgstr ""
 "\n"
-"Notifique que existe una orden de venta que coincide en el widget de conciliación.\n"
+"Notifique que existe una nota de pedido que coincide en el widget de conciliación.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_web_enterprise
@@ -8714,7 +8714,7 @@ msgstr ""
 "==========================\n"
 "\n"
 "Cree algunos productos para los que pueda volver a facturar los costos.\n"
-"Este módulo le permite facturar de nuevo los gastos de los empleados al crear la orden de venta directamente en el gasto.\n"
+"Este módulo le permite facturar de nuevo los gastos de los empleados al crear la nota de pedido directamente en el gasto.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_helpdesk_repair
@@ -8982,7 +8982,7 @@ msgid ""
 "Sell your event booths and track payments on sale orders.\n"
 msgstr ""
 "\n"
-"Venda estands para sus eventos y monitoree sus pagos en las órdenes de venta.\n"
+"Venda estands para sus eventos y monitoree sus pagos en las notas de pedido.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_digest
@@ -9591,7 +9591,7 @@ msgstr ""
 "de que está enviando bienes entre A y B.\n"
 "\n"
 "Se puede configurar en el contacto si se necesitan los precios\n"
-"en la guía de entrega y si necesitan provenir de la orden de venta\n"
+"en la guía de entrega y si necesitan provenir de la nota de pedido\n"
 "o del producto en sí.\n"
 "\n"
 "Podrá crear la guía de entrega solo cuando valide la orden \n"
@@ -9847,7 +9847,7 @@ msgstr ""
 "    * Plan de cuentas de Finlandia\n"
 "    * Posiciones fiscales\n"
 "    * Tipos de referencias de pago en las facturas (referencia estándar de Finlandia y referencia financiera de Finlandia (RF))\n"
-"    * Formato de la referencia de Finlandia para órdenes de venta\n"
+"    * Formato de la referencia de Finlandia para notas de pedido\n"
 "\n"
 "Configure el tipo de referencia de pago desde el diario de ventas.\n"
 
@@ -10764,9 +10764,9 @@ msgstr ""
 "Este módulo agrega un acceso directo a uno o varios casos de oportunidades en CRM.\n"
 "===========================================================================\n"
 "\n"
-"Este acceso directo le permite generar una orden de ventas según el caso seleccionado.\n"
+"Este acceso directo le permite generar una nota de pedido según el caso seleccionado.\n"
 "Genera una orden por caso si hay varios casos diferentes abiertos (una lista).\n"
-"El caso se cierra y se vincula a la orden de venta generada.\n"
+"El caso se cierra y se vincula a la nota de pedido generada.\n"
 "\n"
 "Le sugerimos que instale este módulo si instaló el módulo de venta\n"
 "y el de CRM.\n"
@@ -10843,7 +10843,7 @@ msgid ""
 "Price and Cost Price.\n"
 msgstr ""
 "\n"
-"Este módulo agrega el campo 'Margen' a las órdenes de venta.\n"
+"Este módulo agrega el campo 'Margen' a las notas de pedido.\n"
 "===================================================\n"
 "\n"
 "Proporciona la rentabilidad calculando la diferencia entre el precio unitario \n"
@@ -11020,7 +11020,7 @@ msgid ""
 "by choosing product variants quantity through a Grid Entry.\n"
 msgstr ""
 "\n"
-"Este módulo permite completar con rapidez las órdenes de venta\n"
+"Este módulo permite completar con rapidez las notas de pedido\n"
 "al elegir la cantidad de variantes de producto mediante una tabla.\n"
 
 #. module: base
@@ -11261,7 +11261,7 @@ msgstr ""
 "\n"
 "Funciones:\n"
 "- Crear y editar suscripciones.\n"
-"- Modificar suscripciones con las órdenes de ventas.\n"
+"- Modificar suscripciones con las notas de pedido.\n"
 "- Generar facturas de forma automática a intervalos fijos.\n"
 
 #. module: base
@@ -11296,7 +11296,7 @@ msgid ""
 "Forecast shifts and keep an eye on the hours consumed on your plannable products.\n"
 msgstr ""
 "\n"
-"Este módulo le permite programar sus órdenes de venta de acuerdo con la configuración del producto.\n"
+"Este módulo le permite programar sus notas de pedido de acuerdo con la configuración del producto.\n"
 "\n"
 "En los productos que tengan activada la opción \"Planear servicios\", tendrá la oportunidad\n"
 "de pronosticar en automático los turnos de los empleados que puedan tomar el turno\n"
@@ -11316,7 +11316,7 @@ msgid ""
 "Plan shifts and keep an eye on the hours consumed on your plannable products.\n"
 msgstr ""
 "\n"
-"Este módulo le permite programar sus órdenes de venta de acuerdo con la configuración del producto.\n"
+"Este módulo le permite programar sus notas de pedido de acuerdo con la configuración del producto.\n"
 "\n"
 "En los productos que tengan activada la opción \"Planear servicios\", tendrá la oportunidad\n"
 "de pronosticar en automático los turnos de los empleados que puedan tomar el turno\n"
@@ -12308,7 +12308,7 @@ msgstr ""
 "====================================================================================\n"
 "\n"
 "Se utiliza para llevar seguimiento de las órdenes de producción generadas desde \n"
-"las órdenes de venta. Agrega el nombre y la referencia de ventas en la orden de producción.\n"
+"las notas de pedido. Agrega el nombre y la referencia de ventas en la orden de producción.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_iot
@@ -13070,7 +13070,7 @@ msgid ""
 msgstr ""
 "\n"
 "Al facturar hojas de horas, permite facturar todas las hojas de horas\n"
-"vinculadas a una orden de ventas o solo las hojas de horas validadas\n"
+"vinculadas a una nota de pedido o solo las hojas de horas validadas\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_website_documents
@@ -14368,14 +14368,14 @@ msgstr ""
 "\n"
 ".. figure:: static/description/validate_landed_cost.png\n"
 "\n"
-"* Cree una orden de venta con el producto que se compró en el extranjero.\n"
+"* Cree una nota de pedido con el producto que se compró en el extranjero.\n"
 ".. figure:: static/description/sale_order_new.png\n"
 "\n"
-"* Entregue el producto relacionado a la orden de venta.\n"
+"* Entregue el producto relacionado a la nota de pedido.\n"
 "\n"
 ".. figure:: static/description/picking_done_sale.png\n"
 "\n"
-"* Cree y valide una nueva factura asociada a la orden de venta.\n"
+"* Cree y valide una nueva factura asociada a la nota de pedido.\n"
 "\n"
 ".. figure:: static/description/validate_invoice_customs.png\n"
 "\n"
@@ -15335,7 +15335,7 @@ msgid ""
 "Add information of sale order linked to the registration for the creation of"
 " the lead."
 msgstr ""
-"Agregue información de la orden de venta vinculada al registro para crear el"
+"Agregue información de la nota de pedido vinculada al registro para crear el"
 " lead."
 
 #. module: base
@@ -15362,13 +15362,13 @@ msgstr "Agregue información sobre UTM a Marketing social"
 #. module: base
 #: model:ir.module.module,summary:base.module_mass_mailing_sale
 msgid "Add sale order UTM info on mass mailing"
-msgstr "Agregue información sobre UTM de órdenes de venta a correo masivo"
+msgstr "Agregue información sobre UTM de notas de pedido a correo masivo"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_mass_mailing_sale_sms
 msgid "Add sale order info on mass mailing sms"
 msgstr ""
-"Agregue información sobre las órdenes de venta en los SMS de envío masivo"
+"Agregue información sobre las notas de pedido en los SMS de envío masivo"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_mass_mailing_sale_subscription
@@ -15395,7 +15395,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_product_matrix
 msgid "Add variants to Sales Order through a grid entry."
-msgstr "Agregue variantes a la orden de ventas mediante una entrada de tabla."
+msgstr "Agregue variantes a la nota de pedido mediante una entrada de tabla."
 
 #. module: base
 #: model:ir.module.module,summary:base.module_purchase_product_matrix
@@ -15559,7 +15559,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_loyalty_delivery
 msgid "Adds free shipping mechanism in sales orders"
-msgstr "Agrega un mecanismo de envío gratis a las órdenes de ventas"
+msgstr "Agrega un mecanismo de envío gratis a las notas de pedido"
 
 #. module: base
 #: model:ir.module.module,description:base.module_contacts_enterprise
@@ -18741,7 +18741,7 @@ msgstr "AvaTax para Inventario"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_avatax_sale
 msgid "Avatax for SO"
-msgstr "AvaTax para órdenes de venta"
+msgstr "AvaTax para notas de pedido"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_account_avatax_geolocalize
@@ -19954,7 +19954,7 @@ msgstr "CET"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_mx_edi_sale
 msgid "CFDI 4.0 fields for sale orders"
-msgstr "Campos CFDI 4.0 para órdenes de venta"
+msgstr "Campos CFDI 4.0 para notas de pedido"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_accounting_localizations_uk_cis
@@ -26719,8 +26719,8 @@ msgstr ""
 #: model:ir.module.module,summary:base.module_l10n_in_sale_stock
 msgid "Get warehouse address if the invoice is created from Sale Order"
 msgstr ""
-"Obtenga la dirección del almacén si la factura se genera desde la orden de "
-"venta"
+"Obtenga la dirección del almacén si la factura se genera desde la nota de "
+"pedido"
 
 #. module: base
 #: model:res.country,name:base.gh
@@ -27395,7 +27395,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.category,description:base.module_category_sales_sales
 msgid "Helps you handle your quotations, sale orders and invoicing."
-msgstr "Ayuda a gestionar los presupuestos, ordenes de venta y facturas."
+msgstr "Ayuda a gestionar los presupuestos, notas de pedido y facturas."
 
 #. module: base
 #: model:ir.module.category,description:base.module_category_user_type
@@ -28749,8 +28749,8 @@ msgstr "Integre WhatsApp a sus campañas de marketing"
 #: model:ir.module.module,description:base.module_sale_loyalty
 msgid "Integrate discount and loyalty programs mechanisms in sales orders."
 msgstr ""
-"Integre mecanismos de descuento y programas de lealtad en las órdenes de "
-"venta"
+"Integre mecanismos de descuento y programas de lealtad en las notas de "
+"pedido"
 
 #. module: base
 #: model:ir.module.module,description:base.module_resource_mail
@@ -28764,7 +28764,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,description:base.module_sale_loyalty_delivery
 msgid "Integrate free shipping in sales orders."
-msgstr "Integre envíos gratis con las órdenes de venta"
+msgstr "Integre envíos gratis con las notas de pedido"
 
 #. module: base
 #: model:ir.module.module,description:base.module_helpdesk_mail_plugin
@@ -28857,7 +28857,7 @@ msgstr ""
 #: model:ir.module.module,shortdesc:base.module_account_inter_company_rules
 #: model:ir.module.module,shortdesc:base.module_sale_purchase_inter_company_rules
 msgid "Inter Company Module for Sale/Purchase Orders and Invoices"
-msgstr "Módulo para órdenes de venta/compra y facturación interempresa"
+msgstr "Módulo para notas de pedido/órdenes de compra y facturación interempresa"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_service
@@ -28874,13 +28874,13 @@ msgstr "Interacción entre reglas"
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_purchase_stock_inter_company_rules
 msgid "Intercompany SO/PO"
-msgstr "Órdenes de venta y compra dentro de la empresa"
+msgstr "Notas de pedido y órdenes de compra dentro de la empresa"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_account_inter_company_rules
 #: model:ir.module.module,summary:base.module_sale_purchase_inter_company_rules
 msgid "Intercompany SO/PO/INV rules"
-msgstr "Reglas para las órdenes de compra/venta y facturas en interempresas"
+msgstr "Reglas para las notas de pedido, órdenes de compra y facturas interempresas"
 
 #. module: base
 #: model_terms:ir.ui.view,arch_db:base.view_groups_search
@@ -30395,7 +30395,7 @@ msgid ""
 "a Sale Order."
 msgstr ""
 "Vincule una hoja de cálculo a las plantillas de cotización y acceda a su "
-"calculadora desde una orden de venta. "
+"calculadora desde una nota de pedido. "
 
 #. module: base
 #: model:ir.module.module,summary:base.module_pos_sale_subscription
@@ -31436,7 +31436,7 @@ msgstr "Márgenes por productos"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_sale_margin
 msgid "Margins in Sales Orders"
-msgstr "Márgenes en órdenes de venta"
+msgstr "Márgenes en notas de pedido"
 
 #. module: base
 #: model:res.currency,currency_unit_label:base.BAM
@@ -31520,7 +31520,7 @@ msgstr "Correo masivo en leads/oportunidades"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_mass_mailing_sale
 msgid "Mass mailing on sale orders"
-msgstr "Correos masivos en órdenes de venta"
+msgstr "Correos masivos en notas de pedido"
 
 #. module: base
 #: model:ir.module.module,description:base.module_mass_mailing_sale_subscription
@@ -31543,7 +31543,7 @@ msgstr "Mensajes SMS masivos en leads/oportunidades"
 #: model:ir.module.module,description:base.module_mass_mailing_sale_sms
 #: model:ir.module.module,shortdesc:base.module_mass_mailing_sale_sms
 msgid "Mass mailing sms on sale orders"
-msgstr "Mensajes SMS masivos en órdenes de compra"
+msgstr "Mensajes SMS masivos en notas de pedido"
 
 #. module: base
 #: model:ir.module.module,description:base.module_hr_recruitment_sms
@@ -32241,9 +32241,9 @@ msgid ""
 "\n"
 "   Supported documents are SO, PO.\n"
 msgstr ""
-"Módulo para sincronizar documentos entre varias empresas. Por ejemplo, este permite crear una orden de venta en automático cuando otra empresa registrada en el servidor como proveedora valide la orden de compra y viceversa.\n"
+"Módulo para sincronizar documentos entre varias empresas. Por ejemplo, este permite crear una nota de pedido en automático cuando otra empresa registrada en el servidor como proveedora valide la orden de compra y viceversa.\n"
 "\n"
-"Los documentos compatibles son las órdenes de venta y de compra.\n"
+"Los documentos compatibles son las notas de pedido y órdenes de compra.\n"
 
 #. module: base
 #: model:ir.module.module,description:base.module_account_inter_company_rules
@@ -32252,7 +32252,7 @@ msgid ""
 "\n"
 "   Supported documents are invoices/credit notes.\n"
 msgstr ""
-"Módulo para sincronizar documentos entre varias empresas. Por ejemplo, este permite crear una orden de venta en automático cuando otra empresa registrada en el servidor como proveedora valide la orden de compra y viceversa.\n"
+"Módulo para sincronizar documentos entre varias empresas. Por ejemplo, este permite crear una nota de pedido en automático cuando otra empresa registrada en el servidor como proveedora valide la orden de compra y viceversa.\n"
 "\n"
 "Los documentos compatibles son las facturas y notas de crédito.\n"
 
@@ -34340,7 +34340,7 @@ msgstr ""
 "Reduzca el nivel del inventario con reglas de aprovisionamiento. Obtenga la propuesta de compra\n"
 "correcta en el momento indicado para reducir su nivel de inventario. Mejore el\n"
 "rendimiento de sus compras y el inventario con reglas de aprovisionamiento que dependan de los niveles\n"
-"de existencias, reglas de logística, órdenes de venta, órdenes de fabricación pronosticadas, etc.\n"
+"de existencias, reglas de logística, notas de pedido, órdenes de fabricación pronosticadas, etc.\n"
 "\n"
 "Envíe solicitudes de cotización u órdenes de compra a su proveedor con un clic.\n"
 "Obtenga acceso a las recepciones de productos y facturas desde su orden de compra.\n"
@@ -35038,7 +35038,7 @@ msgid ""
 "Once the delivery is validated, update the cost on the SO to have an exact "
 "margin computation."
 msgstr ""
-"Una vez que se valide la entrega, actualice el costo en la orden de venta "
+"Una vez que se valide la entrega, actualice el costo en la nota de pedido "
 "para calcular el margen exacto."
 
 #. module: base
@@ -37799,13 +37799,13 @@ msgstr "Habilidades del proyecto"
 #: model:ir.module.module,summary:base.module_helpdesk_fsm_sale
 msgid "Project, Helpdesk, FSM, Timesheet and Sale Orders"
 msgstr ""
-"Proyecto, Soporte al cliente, Servicio externo, Hojas de horas y Órdenes de "
-"venta"
+"Proyecto, Soporte al cliente, Servicio externo, Hojas de horas y Notas de "
+"pedido"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_helpdesk_sale_timesheet
 msgid "Project, Helpdesk, Timesheet and Sale Orders"
-msgstr "Proyecto, soporte al cliente, hojas de horas y órdenes de venta"
+msgstr "Proyecto, soporte al cliente, hojas de horas y notas de pedido"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_helpdesk_account
@@ -38184,7 +38184,7 @@ msgstr "Encuestas en sesiones"
 #: model:ir.module.module,summary:base.module_sale_expense
 #: model:ir.module.module,summary:base.module_sale_stock
 msgid "Quotation, Sales Orders, Delivery & Invoicing Control"
-msgstr "Cotizaciones, órdenes de venta, entregas y control de facturas"
+msgstr "Cotizaciones, notas de pedido, entregas y control de facturas"
 
 #. module: base
 #: model:ir.model,name:base.model_ir_qweb
@@ -39256,7 +39256,7 @@ msgstr "Servidor SMTP"
 #: model:ir.module.module,summary:base.module_sale_purchase_stock
 msgid "SO/PO relation in case of MTO"
 msgstr ""
-"Relación de órdenes de ventas y de compra en caso de fabricación bajo pedido"
+"Relación de notas de pedido y órdenes de compra en caso de fabricación bajo pedido"
 
 #. module: base
 #: model:ir.model.fields,help:base.field_ir_model__order
@@ -39385,7 +39385,7 @@ msgstr "Venta "
 #: model:ir.module.module,summary:base.module_test_sale_purchase_edi_ubl
 msgid "Sale & Purchase Order EDI Tests: Ensure Flow Robustness"
 msgstr ""
-"Pruebas EDI de las órdenes de venta y compra: asegurar la solidez del flujo"
+"Pruebas EDI de las notas de pedido y órdenes de compra: asegurar la solidez del flujo"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_sale_sms
@@ -39511,7 +39511,7 @@ msgstr ""
 "\n"
 "Venta de suscripción en existencias es un módulo de enlace entre sale_subscription y\n"
 "sale_stock.  El propósito de este módulo es permitir\n"
-"que el usuario cree una orden de venta de suscripción con un producto almacenable que resultará en\n"
+"que el usuario cree una nota de pedido de suscripción con un producto almacenable que resultará en\n"
 "una orden de entrega recurrente y la facturación de esos productos.\n"
 "Funciones:\n"
 "- Permite la creación de productos almacenables recurrentes\n"
@@ -39539,7 +39539,7 @@ msgstr "Modificaciones de venta para la facturación electrónica de Italia"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_spreadsheet_sale_management
 msgid "Sale order spreadsheet"
-msgstr "Orden de venta y hojas de cálculo"
+msgstr "Nota de pedido y hojas de cálculo"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_social_sale
@@ -40366,7 +40366,7 @@ msgstr ""
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_sale_timesheet_margin
 msgid "Service Margins in Sales Orders"
-msgstr "Márgenes de servicio en órdenes de venta"
+msgstr "Márgenes de servicio en notas de pedido"
 
 #. module: base
 #: model:ir.module.category,name:base.module_category_services
@@ -41937,7 +41937,7 @@ msgstr "Ventana destino"
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_project
 msgid "Task Generation from Sales Orders"
-msgstr "Genere tareas a partir de las órdenes de venta"
+msgstr "Genere tareas a partir de las notas de pedido"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_hr_timesheet
@@ -42078,7 +42078,7 @@ msgstr "Prueba - Recurso"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_test_sale_purchase_edi_ubl
 msgid "Test - Sale & Purchase Order EDI"
-msgstr "Prueba - EDI de órdenes de venta y compra"
+msgstr "Prueba - EDI de notas de pedido y órdenes de compra"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_test_html_field_history
@@ -42165,7 +42165,7 @@ msgstr "Probar RPC"
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_l10n_br_test_avatax_sale
 msgid "Test SOs for the Brazilian Avatax"
-msgstr "Probar órdenes de venta para AvaTax en Brasil"
+msgstr "Probar notas de pedido para AvaTax en Brasil"
 
 #. module: base
 #: model:ir.module.module,shortdesc:base.module_test_sale_subscription
@@ -43609,7 +43609,7 @@ msgid ""
 "    Ensure export and import of order working properly and filling details properly from\n"
 "    order XML file."
 msgstr ""
-"Este módulo incluye pruebas relacionadas con los EDI de las órdenes de venta y de compra.\n"
+"Este módulo incluye pruebas relacionadas con los EDI de las notas de pedido y órdenes de compra.\n"
 "    Asegura la exportación e importación de las órdenes de forma correcta y completa los detalles con\n"
 "    el archivo XML de la orden."
 
@@ -44635,12 +44635,12 @@ msgstr "UTM y correos masivos en leads y oportunidades"
 #. module: base
 #: model:ir.module.module,description:base.module_mass_mailing_sale
 msgid "UTM and mass mailing on sale orders"
-msgstr "UTM y correos masivos en órdenes de venta"
+msgstr "UTM y correos masivos en notas de pedido"
 
 #. module: base
 #: model:ir.module.module,description:base.module_social_sale
 msgid "UTM and post on sale orders"
-msgstr "UTM y publicaciones en órdenes de venta"
+msgstr "UTM y publicaciones en notas de pedido"
 
 #. module: base
 #: model:ir.module.module,description:base.module_social_crm
@@ -45168,7 +45168,7 @@ msgstr "Use los márgenes CSS"
 #. module: base
 #: model:ir.module.module,summary:base.module_sale_loyalty
 msgid "Use discounts and loyalty programs in sales orders"
-msgstr "Use descuentos y programas de lealtad en las órdenes de venta"
+msgstr "Use descuentos y programas de lealtad en las notas de pedido"
 
 #. module: base
 #: model:ir.module.module,summary:base.module_loyalty
@@ -45516,7 +45516,7 @@ msgid ""
 "Validate stock moves for product added on sales orders through Field Service"
 " Management App"
 msgstr ""
-"Valide movimientos de existencias para los productos agregados a una orden "
+"Valide movimientos de existencias para los productos agregados a una nota de pedido "
 "con la aplicación Servicio externo"
 
 #. module: base
@@ -46201,7 +46201,7 @@ msgid ""
 "When a task is generated through a SO itself generated through an "
 "appointment, use the appointment dates on the generated task."
 msgstr ""
-"Cuando se genera una tarea mediante una orden de venta que se generó a "
+"Cuando se genera una tarea mediante una nota de pedido que se generó a "
 "través de una cita, utilice las fechas de la cita en la tarea generada."
 
 #. module: base
@@ -46242,7 +46242,7 @@ msgid ""
 "When re-invoicing the expense on the SO, set the cost to the total untaxed "
 "amount of the expense."
 msgstr ""
-"Al volver a facturar el gasto en la orden de ventas, configure el costo a la"
+"Al volver a facturar el gasto en la nota de pedido, configure el costo a la"
 " cantidad del gasto sin impuestos."
 
 #. module: base

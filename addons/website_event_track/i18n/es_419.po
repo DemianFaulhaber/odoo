@@ -1091,7 +1091,7 @@ msgstr "Cómo integrar materiales de hardware en sus muebles"
 #. module: website_event_track
 #: model:event.track,name:website_event_track.event_track8
 msgid "How to optimize your sales, from leads to sales orders"
-msgstr "Cómo optimizar sus ventas, desde leads hasta órdenes de ventas."
+msgstr "Cómo optimizar sus ventas, desde leads hasta notas de pedido."
 
 #. module: website_event_track
 #: model:ir.model.fields,field_description:website_event_track.field_event_track__id

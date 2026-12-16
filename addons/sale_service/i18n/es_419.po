@@ -22,4 +22,4 @@ msgstr ""
 #. module: sale_service
 #: model:ir.model,name:sale_service.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"

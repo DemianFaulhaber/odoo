@@ -249,7 +249,7 @@ msgid ""
 "Configure company rules to automatically create SO/PO when one of your "
 "company sells/buys to another of your company."
 msgstr ""
-"Configure las reglas de la empresa para crear órdenes de venta o compra de "
+"Configure las reglas de la empresa para crear notas de pedido u órdenes de compra de "
 "manera automática cada que una de sus empresas venda o compre a otra de sus "
 "empresas."
 

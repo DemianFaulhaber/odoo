@@ -27,7 +27,7 @@ msgstr "Plantilla de correo pendiente"
 #. module: sale_async_emails
 #: model:ir.model,name:sale_async_emails.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_async_emails
 #: model:ir.actions.server,name:sale_async_emails.cron_ir_actions_server

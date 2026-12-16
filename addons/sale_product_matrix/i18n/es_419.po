@@ -75,12 +75,12 @@ msgstr "Configurador de productos"
 #. module: sale_product_matrix
 #: model:ir.model,name:sale_product_matrix.model_sale_order
 msgid "Sales Order"
-msgstr "Orden de venta"
+msgstr "Nota de pedido"
 
 #. module: sale_product_matrix
 #: model:ir.model,name:sale_product_matrix.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Línea de la orden de venta"
+msgstr "Línea de la nota de pedido"
 
 #. module: sale_product_matrix
 #: model_terms:ir.ui.view,arch_db:sale_product_matrix.product_template_grid_view_form
@@ -95,7 +95,7 @@ msgid ""
 "If not, represents the matrix to open."
 msgstr ""
 "Almacenamiento técnico local de la tabla.\n"
-"Si es grid_update, se cargará en la orden de venta.\n"
+"Si es grid_update, se cargará en la nota de pedido.\n"
 "Si no, representa la matriz a abrir."
 
 #. module: sale_product_matrix

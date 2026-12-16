@@ -7575,7 +7575,7 @@ msgid ""
 "customer."
 msgstr ""
 "Las posiciones fiscales se utilizan para adaptar impuestos y cuentas para "
-"determinados clientes u ordenes de venta/facturas. El valor predeterminado "
+"determinados clientes o notas de pedido/facturas. El valor predeterminado "
 "viene del cliente."
 
 #. module: account
@@ -13864,7 +13864,7 @@ msgid ""
 msgstr ""
 "Seleccione una categoría de producto que utilizará la cuenta analítica que "
 "se especifica en el análisis predeterminado (por ejemplo, al crear una nueva"
-" factura de cliente o una orden de venta, si seleccionamos este producto, "
+" factura de cliente o una nota de pedido, si seleccionamos este producto, "
 "considerará esto como una cuenta analítica de forma automática)"
 
 #. module: account
@@ -13875,7 +13875,7 @@ msgid ""
 "will automatically take this as an analytic account)"
 msgstr ""
 "Seleccione un producto para el que se utilizará la distribución analítica "
-"(por ejemplo, al crear una nueva factura de cliente o una orden de venta, si"
+"(por ejemplo, al crear una nueva factura de cliente o una nota de pedido, si"
 " seleccionamos este producto, lo considerará automáticamente como una cuenta"
 " analítica)"
 
@@ -16797,8 +16797,8 @@ msgid ""
 "This payment term will be used instead of the default one for sales orders "
 "and customer invoices"
 msgstr ""
-"Se utilizará este término de pago en lugar del predeterminado para órdenes "
-"de venta y facturas de clientes"
+"Se utilizará este término de pago en lugar del predeterminado para notas "
+"de pedido y facturas de clientes"
 
 #. module: account
 #. odoo-python
@@ -17081,7 +17081,7 @@ msgid ""
 "Total amount due (including sales orders and this document): "
 "%(total_credit)s"
 msgstr ""
-"Cantidad total debida (incluyendo las órdenes de venta y este documento): "
+"Cantidad total debida (incluyendo las notas de pedido y este documento): "
 "%(total_credit)s"
 
 #. module: account
@@ -17089,7 +17089,7 @@ msgstr ""
 #: code:addons/account/models/account_move.py:0
 msgid "Total amount due (including sales orders): %(total_credit)s"
 msgstr ""
-"Cantidad total debida (incluyendo las órdenes de venta): %(total_credit)s"
+"Cantidad total debida (incluyendo las notas de pedido): %(total_credit)s"
 
 #. module: account
 #. odoo-python
@@ -17234,7 +17234,7 @@ msgid ""
 "                                      Set a value greater than 0.0 to "
 "activate a credit limit check"
 msgstr ""
-"Active alertas al crear facturas y órdenes de venta para los contactos que "
+"Active alertas al crear facturas y notas de pedido para los contactos que "
 "tengan un importe total por cobrar que exceda un límite."
 "                                      Defina un valor superior a 0.0 para "
 "activar la verificación del límite de crédito."
