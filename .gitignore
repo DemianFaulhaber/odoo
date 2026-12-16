@@ -60,3 +60,4 @@ odoo.conf
 !.dockerignore
 !frontend/package.json
 !frontend/package-lock.json
+!frontend/tsconfig.json
