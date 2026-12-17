@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 
 // En desarrollo, Vite reenvía las llamadas a Odoo para que todo sea "mismo origen"
 // (la cookie de sesión de Odoo funciona sin CORS). En producción lo hace nginx.
-const ODOO_URL = process.env.ODOO_URL ?? 'http://localhost:8069'
+// Por defecto usa el stack de Docker; para otro Odoo: ODOO_URL=http://… npm run dev
+const ODOO_URL = process.env.ODOO_URL ?? 'http://localhost:8080'
 
 export default defineConfig({
   base: '/app/',
@@ -11,10 +12,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/web': ODOO_URL,
-      '/report': ODOO_URL,
-      // Íconos de las apps de Odoo (ej. /sale_management/static/description/icon.png)
-      '^/[^/]+/static/': ODOO_URL,
+      // Todo lo que no es /app va a Odoo, igual que en nginx: datos, PDFs, imágenes y backoffice.
+      '^/(?!app(/|$))': ODOO_URL,
     },
   },
 })

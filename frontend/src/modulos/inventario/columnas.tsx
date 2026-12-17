@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { formatearCantidad } from '../../utilidades/formato'
+import { formatearCantidad, formatearDolares } from '../../utilidades/formato'
 import { type ItemInventario, type TipoInventario, urlImagenItem } from './api'
 import { InsigniaEstadoStock } from './componentes/InsigniaEstadoStock'
 import { datosDeTipo } from './configuracion'
@@ -27,6 +27,10 @@ const imagen: Columna = {
 /** Columnas de la tabla según el tipo: la imagen y las mismas de cada planilla de Depósito. */
 export function columnasDe(tipo: TipoInventario): Columna[] {
   const columnasDeStock: Columna[] = [
+    {
+      clave: 'price', titulo: 'Precio USD', esNumero: true,
+      mostrar: (item) => (item.price ? formatearDolares(item.price) : '—'),
+    },
     {
       clave: 'qty', titulo: 'Stock', esNumero: true, ordenarPor: 'stock',
       mostrar: (item) => <span className={item.qty < 0 ? 'negativo' : ''}>{formatearCantidad(item.qty)}</span>,

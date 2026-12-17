@@ -40,6 +40,8 @@ UOMS = {
     'metro': 'uom.product_uom_meter', 'metros': 'uom.product_uom_meter', 'mts': 'uom.product_uom_meter',
     'kilogramo': 'uom.product_uom_kgm', 'kilogramos': 'uom.product_uom_kgm', 'kg': 'uom.product_uom_kgm',
 }
+# Hoja oculta que identifica la planilla descargada desde la app.
+TEMPLATE_SHEET = '_index'
 NUMBER_RE = re.compile(r'^\s*(-?\d+(?:[.,]\d+)?)\s*(.*)$')
 
 
@@ -80,30 +82,38 @@ class ProductTemplate(models.Model):
         except Exception as error:
             raise UserError(_("No se pudo leer el archivo como Excel (.xlsx): %s", error))
 
+        if TEMPLATE_SHEET in workbook.sheetnames:
+            # Planilla descargada desde la app: trae los tres tipos (ver inventory_workbook.py).
+            return self._inventory_import_template(workbook, dry_run)
+
         rows, warnings = self._inventory_parse_workbook(kind, workbook)
         if not rows:
             raise UserError(_("No se encontraron filas con los encabezados esperados para este tipo de inventario."))
 
         report = {'rows': len(rows), 'created': 0, 'updated': 0, 'adjusted': 0, 'linked': 0,
                   'warnings': warnings, 'dry_run': dry_run}
-
-        class _DryRun(Exception):
-            pass
-
-        try:
-            with self.env.cr.savepoint():
-                self._inventory_apply_rows(kind, rows, report)
-                self.env.flush_all()
-                if dry_run:
-                    raise _DryRun()
-        except _DryRun:
-            self.env.invalidate_all()
+        self._inventory_run_import(lambda: self._inventory_apply_rows(kind, rows, report), dry_run)
         known = {row['key'] for row in rows}
         report['missing'] = self.with_context(active_test=False).search_count([
             ('inventory_kind', '=', kind), ('inventory_source_key', '!=', False),
             ('inventory_source_key', 'not in', list(known)),
         ])
         return report
+
+    @api.model
+    def _inventory_run_import(self, apply, dry_run):
+        """Ejecuta `apply()`; con dry_run lo deshace al final (sirve de vista previa)."""
+        class _DryRun(Exception):
+            pass
+
+        try:
+            with self.env.cr.savepoint():
+                apply()
+                self.env.flush_all()
+                if dry_run:
+                    raise _DryRun()
+        except _DryRun:
+            self.env.invalidate_all()
 
     # -------------------------------------------------------------------------
 

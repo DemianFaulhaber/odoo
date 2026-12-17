@@ -13,6 +13,7 @@ type DefinicionCampo = {
 }
 
 const CAMPOS_DE_NIVELES: DefinicionCampo[] = [
+  { campoOdoo: 'inventory_price', etiqueta: 'Precio (USD)', datoDelItem: 'price', esNumero: true },
   { campoOdoo: 'stock_min', etiqueta: 'Stock mínimo', datoDelItem: 'min', esNumero: true },
   { campoOdoo: 'stock_max', etiqueta: 'Stock máximo', datoDelItem: 'max', esNumero: true },
   { campoOdoo: 'qty_in_process', etiqueta: 'En proceso', datoDelItem: 'in_process', esNumero: true },

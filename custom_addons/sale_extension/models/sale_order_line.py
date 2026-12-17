@@ -7,7 +7,7 @@ DEFAULT_DELIVERY_LEAD_DAYS = 15
 
 # Campos "comerciales" de la línea: solo se tocan mientras la venta es presupuesto.
 LOCKED_LINE_FIELDS = {
-    'product_id', 'product_uom_qty', 'product_uom', 'price_unit', 'discount', 'tax_id', 'name',
+    'product_id', 'product_uom_qty', 'product_uom', 'price_unit', 'price_unit_usd', 'discount', 'tax_id', 'name',
 }
 
 

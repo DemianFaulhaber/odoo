@@ -1,7 +1,7 @@
 import { SelectorRegistro, type RegistroElegido } from '../../../componentes/SelectorRegistro'
-import { formatearFecha, formatearMoneda } from '../../../utilidades/formato'
+import { formatearDolares, formatearFecha, formatearMoneda } from '../../../utilidades/formato'
 import { type BorradorLinea, type LineaVenta, obtenerPrecioProducto } from '../api'
-import type { Totales } from '../borradorVenta'
+import { type CabeceraVenta, precioDeLinea, type Totales } from '../borradorVenta'
 
 type Props = {
   lineas: BorradorLinea[]
@@ -11,6 +11,10 @@ type Props = {
   porcentajeDescuento: number
   porcentajeImpuestos: number
   totales: Totales
+  /** Moneda y cotización del presupuesto. */
+  cabecera: CabeceraVenta
+  /** Falso en ventas viejas: el precio se carga directo en pesos. */
+  preciosEnDolares: boolean
 }
 
 let contadorLineasNuevas = 0
@@ -19,17 +23,22 @@ const nuevaClaveLocal = () => `nueva-${++contadorLineasNuevas}`
 /** Productos de la venta con sus totales. */
 export function TablaLineas({
   lineas, lineasGuardadas, alCambiarLineas, editable, porcentajeDescuento, porcentajeImpuestos, totales,
+  cabecera, preciosEnDolares,
 }: Props) {
+  const formatear = preciosEnDolares && cabecera.quote_in_usd ? formatearDolares : formatearMoneda
+  // Presupuesto en pesos con precios en dólares: se ve el precio USD (editable) y el precio en pesos.
+  const muestraConversion = preciosEnDolares && !cabecera.quote_in_usd
+
   const modificarLinea = (claveLocal: string, cambios: Partial<BorradorLinea>) =>
     alCambiarLineas((actuales) => actuales.map((linea) => (linea.claveLocal === claveLocal ? { ...linea, ...cambios } : linea)))
 
   async function elegirProducto(claveLocal: string, producto: RegistroElegido | null) {
-    const precioDeLista = producto ? await obtenerPrecioProducto(producto.id) : 0
-    modificarLinea(claveLocal, { producto, precioUnitario: precioDeLista })
+    const precio = producto ? await obtenerPrecioProducto(producto.id) : { pesos: 0, dolares: 0 }
+    modificarLinea(claveLocal, { producto, precioUnitario: precio.pesos, precioUsd: precio.dolares })
   }
 
   const agregarLinea = () =>
-    alCambiarLineas((actuales) => [...actuales, { claveLocal: nuevaClaveLocal(), producto: null, cantidad: 1, precioUnitario: 0 }])
+    alCambiarLineas((actuales) => [...actuales, { claveLocal: nuevaClaveLocal(), producto: null, cantidad: 1, precioUnitario: 0, precioUsd: 0 }])
 
   const quitarLinea = (claveLocal: string) =>
     alCambiarLineas((actuales) => actuales.filter((linea) => linea.claveLocal !== claveLocal))
@@ -43,7 +52,8 @@ export function TablaLineas({
             <tr>
               <th>Producto</th>
               <th className="numero">Cantidad</th>
-              <th className="numero">Precio unitario</th>
+              {preciosEnDolares && <th className="numero">Precio USD</th>}
+              {(!preciosEnDolares || muestraConversion) && <th className="numero">Precio unitario</th>}
               <th className="numero">Subtotal</th>
               <th>Entrega</th>
               {editable && <th aria-label="Acciones" />}
@@ -52,6 +62,7 @@ export function TablaLineas({
           <tbody>
             {lineas.map((linea) => {
               const lineaGuardada = lineasGuardadas.find((guardada) => guardada.id === linea.id)
+              const precio = precioDeLinea(linea, cabecera, preciosEnDolares)
               return (
                 <tr key={linea.claveLocal}>
                   <td>
@@ -69,13 +80,22 @@ export function TablaLineas({
                            aria-label="Cantidad"
                            onChange={(evento) => modificarLinea(linea.claveLocal, { cantidad: Number(evento.target.value) })} />
                   </td>
+                  {preciosEnDolares ? (
+                    <td className="numero">
+                      <input type="number" min={0} step="0.01" value={linea.precioUsd} disabled={!editable}
+                             aria-label="Precio USD"
+                             onChange={(evento) => modificarLinea(linea.claveLocal, { precioUsd: Number(evento.target.value) })} />
+                    </td>
+                  ) : (
+                    <td className="numero">
+                      <input type="number" min={0} step="0.01" value={linea.precioUnitario} disabled={!editable}
+                             aria-label="Precio unitario"
+                             onChange={(evento) => modificarLinea(linea.claveLocal, { precioUnitario: Number(evento.target.value) })} />
+                    </td>
+                  )}
+                  {muestraConversion && <td className="numero">{formatearMoneda(precio)}</td>}
                   <td className="numero">
-                    <input type="number" min={0} step="0.01" value={linea.precioUnitario} disabled={!editable}
-                           aria-label="Precio unitario"
-                           onChange={(evento) => modificarLinea(linea.claveLocal, { precioUnitario: Number(evento.target.value) })} />
-                  </td>
-                  <td className="numero">
-                    {formatearMoneda(linea.cantidad * linea.precioUnitario * (1 - porcentajeDescuento / 100))}
+                    {formatear(linea.cantidad * precio * (1 - porcentajeDescuento / 100))}
                   </td>
                   <td>{lineaGuardada ? formatearFecha(lineaGuardada.item_delivery_date) : <span className="texto-suave">al guardar</span>}</td>
                   {editable && (
@@ -88,7 +108,7 @@ export function TablaLineas({
                 </tr>
               )
             })}
-            {!lineas.length && <tr><td colSpan={6} className="celda-vacia">Sin productos.</td></tr>}
+            {!lineas.length && <tr><td colSpan={muestraConversion ? 7 : 6} className="celda-vacia">Sin productos.</td></tr>}
           </tbody>
         </table>
       </div>
@@ -99,10 +119,10 @@ export function TablaLineas({
       )}
 
       <dl className="totales">
-        <dt>Subtotal</dt><dd>{formatearMoneda(totales.subtotal)}</dd>
-        {porcentajeDescuento > 0 && <><dt>Descuento ({porcentajeDescuento}%)</dt><dd>−{formatearMoneda(totales.descuento)}</dd></>}
-        {porcentajeImpuestos > 0 && <><dt>Impuestos ({porcentajeImpuestos}%)</dt><dd>{formatearMoneda(totales.impuestos)}</dd></>}
-        <dt className="total">Total</dt><dd className="total">{formatearMoneda(totales.total)}</dd>
+        <dt>Subtotal</dt><dd>{formatear(totales.subtotal)}</dd>
+        {porcentajeDescuento > 0 && <><dt>Descuento ({porcentajeDescuento}%)</dt><dd>−{formatear(totales.descuento)}</dd></>}
+        {porcentajeImpuestos > 0 && <><dt>Impuestos ({porcentajeImpuestos}%)</dt><dd>{formatear(totales.impuestos)}</dd></>}
+        <dt className="total">Total</dt><dd className="total">{formatear(totales.total)}</dd>
       </dl>
       {totales.esEstimado && <p className="pista derecha">Estimado: el total final lo calcula Odoo al guardar.</p>}
     </section>

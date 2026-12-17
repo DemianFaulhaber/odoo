@@ -15,11 +15,12 @@ Con el stack de Docker corriendo (`docker compose up -d` en la raíz):
 
 ```bash
 npm install
-ODOO_URL=http://localhost:8080 npm run dev   # http://localhost:5173/app/
+npm run dev   # http://localhost:5173/app/
 ```
 
-Vite reenvía a Odoo `/web`, `/report` y los íconos de las apps (`/<módulo>/static/…`). Contra un Odoo
-local sin Docker usá `ODOO_URL=http://localhost:8069` y la base que corresponda en `public/config.js`.
+Los cambios en `src/` se ven al guardar. Vite reenvía a Odoo todo lo que no sea `/app` (por defecto a
+`http://localhost:8080`). Contra un Odoo local sin Docker usá `ODOO_URL=http://localhost:8069 npm run dev`
+y la base que corresponda en `public/config.js`.
 
 ```bash
 npm run typecheck   # tipos

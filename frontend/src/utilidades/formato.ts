@@ -3,7 +3,10 @@
 const formatoMoneda = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' })
 const formatoCantidad = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 })
 
+const formatoDolares = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'USD' })
+
 export const formatearMoneda = (importe: number) => formatoMoneda.format(importe)
+export const formatearDolares = (importe: number) => formatoDolares.format(importe)
 export const formatearCantidad = (cantidad: number) => formatoCantidad.format(cantidad)
 
 /** "2026-12-09" o "2026-12-09 15:30:00" → "09/12/2026" */

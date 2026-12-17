@@ -11,6 +11,7 @@ export type ResumenVenta = {
   date_order: string
   delivery_date: string | false
   amount_total: number
+  quote_in_usd: boolean
   sale_status: EtapaVenta
   quotation_status: string
   order_note_state: string | false
@@ -23,12 +24,18 @@ export type LineaVenta = {
   product_id: MuchosAUno
   product_uom_qty: number
   price_unit: number
+  price_unit_usd: number
   item_delivery_date: string | false
   display_type: string | false
 }
 
 export type Venta = ResumenVenta & {
   validity_date: string | false
+  /** Falso solo en ventas anteriores a los precios en dólares: esas siguen con su precio en pesos. */
+  usd_pricing: boolean
+  quote_in_usd: boolean
+  usd_rate: number
+  usd_rate_date: string | false
   delivery_method: string | false
   discount: number
   taxes: number
@@ -49,17 +56,17 @@ export type Venta = ResumenVenta & {
 }
 
 const CAMPOS_RESUMEN = [
-  'name', 'partner_id', 'date_order', 'delivery_date', 'amount_total',
+  'name', 'partner_id', 'date_order', 'delivery_date', 'amount_total', 'quote_in_usd',
   'sale_status', 'quotation_status', 'order_note_state', 'remito_status', 'bill_status',
 ]
 const CAMPOS_VENTA = [
   ...CAMPOS_RESUMEN,
-  'validity_date', 'delivery_method', 'discount', 'taxes',
-  'amount_untaxed_before_discount', 'amount_discount', 'amount_tax',
+  'validity_date', 'usd_pricing', 'usd_rate', 'usd_rate_date',
+  'delivery_method', 'discount', 'taxes', 'amount_untaxed_before_discount', 'amount_discount', 'amount_tax',
   'order_note_id', 'buy_order', 'buy_order_number', 'buy_order_date', 'order_note_date',
   'remito_number', 'remito_date', 'bill_number', 'bill_date', 'order_line',
 ]
-const CAMPOS_LINEA = ['product_id', 'product_uom_qty', 'price_unit', 'item_delivery_date', 'display_type']
+const CAMPOS_LINEA = ['product_id', 'product_uom_qty', 'price_unit', 'price_unit_usd', 'item_delivery_date', 'display_type']
 
 // --- Lectura ----------------------------------------------------------------------
 
@@ -81,6 +88,25 @@ export async function listarVentas({ etapa, texto, pagina, tamanoPagina }: Filtr
   ])
   return { ventas, total }
 }
+
+export type ActualizacionCotizacion = {
+  updated: boolean
+  rate: number | false
+  previous: number | false
+  date: string | false
+  error: string | false
+}
+
+/**
+ * Al abrir un presupuesto en pesos no aprobado, el backend le pone la cotización del día
+ * (y recalcula los precios). En cualquier otro caso no hace nada.
+ */
+export const actualizarCotizacion = (idVenta: number) =>
+  llamarMetodo<ActualizacionCotizacion>('sale.order', 'action_refresh_usd_rate', [[idVenta]])
+
+/** Dólar oficial BNA (venta) de hoy, para estimar precios de un presupuesto que todavía no se guardó. */
+export const obtenerCotizacionDelDia = () =>
+  llamarMetodo<{ rate: number; date: string }>('sale.order', 'get_usd_rate')
 
 export async function obtenerVenta(idVenta: number): Promise<Venta> {
   const [venta] = await leer<Omit<Venta, 'lineas'>>('sale.order', [idVenta], CAMPOS_VENTA)
@@ -107,9 +133,12 @@ export async function obtenerOpcionesDeSeleccion(): Promise<OpcionesDeSeleccion>
   return Object.fromEntries(Object.entries(campos).map(([nombre, campo]) => [nombre, campo.selection ?? []]))
 }
 
+/** Precio de lista en pesos (ventas viejas) y Precio (USD) del ítem de inventario. */
 export async function obtenerPrecioProducto(idProducto: number) {
-  const [producto] = await leer<{ lst_price: number }>('product.product', [idProducto], ['lst_price'])
-  return producto?.lst_price ?? 0
+  const [producto] = await leer<{ lst_price: number; inventory_price: number }>(
+    'product.product', [idProducto], ['lst_price', 'inventory_price'],
+  )
+  return { pesos: producto?.lst_price ?? 0, dolares: producto?.inventory_price ?? 0 }
 }
 
 // --- Escritura ------------------------------------------------------------------------
@@ -121,11 +150,16 @@ export type BorradorLinea = {
   claveLocal: string
   producto: { id: number; nombre: string } | null
   cantidad: number
+  /** En pesos; en ventas con precios en dólares lo calcula el backend (USD × cotización). */
   precioUnitario: number
+  precioUsd: number
 }
 
-/** Compara las líneas editadas con las guardadas y arma los comandos para Odoo. */
-export function comandosDeLineas(lineasGuardadas: LineaVenta[], borradores: BorradorLinea[]) {
+/**
+ * Compara las líneas editadas con las guardadas y arma los comandos para Odoo.
+ * Con precios en dólares se manda solo el precio USD: el precio final lo calcula el backend.
+ */
+export function comandosDeLineas(lineasGuardadas: LineaVenta[], borradores: BorradorLinea[], preciosEnDolares: boolean) {
   const comandos: unknown[] = []
   const idsQueQuedan = new Set(borradores.map((borrador) => borrador.id).filter(Boolean))
   for (const linea of lineasGuardadas) {
@@ -136,7 +170,7 @@ export function comandosDeLineas(lineasGuardadas: LineaVenta[], borradores: Borr
     const valores = {
       product_id: borrador.producto.id,
       product_uom_qty: borrador.cantidad,
-      price_unit: borrador.precioUnitario,
+      ...(preciosEnDolares ? { price_unit_usd: borrador.precioUsd } : { price_unit: borrador.precioUnitario }),
     }
     if (!borrador.id) {
       comandos.push(Comando.crear(valores))
@@ -147,7 +181,7 @@ export function comandosDeLineas(lineasGuardadas: LineaVenta[], borradores: Borr
       !guardada ||
       (guardada.product_id && guardada.product_id[0]) !== borrador.producto.id ||
       guardada.product_uom_qty !== borrador.cantidad ||
-      guardada.price_unit !== borrador.precioUnitario
+      (preciosEnDolares ? guardada.price_unit_usd !== borrador.precioUsd : guardada.price_unit !== borrador.precioUnitario)
     if (cambio) comandos.push(Comando.actualizar(borrador.id, valores))
   }
   return comandos

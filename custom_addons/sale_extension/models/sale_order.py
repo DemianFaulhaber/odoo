@@ -11,7 +11,7 @@ from odoo.exceptions import UserError, ValidationError
 STAGE_EDITABLE_FIELDS = {
     'quotation': (
         'partner_id', 'date_order', 'validity_date', 'delivery_date',
-        'delivery_method', 'discount', 'taxes', 'order_line',
+        'delivery_method', 'discount', 'taxes', 'order_line', 'quote_in_usd', 'usd_rate',
     ),
     'sale_order': ('buy_order', 'buy_order_number', 'buy_order_date', 'order_note_date'),
     'remito': ('remito_number', 'remito_date'),

@@ -47,7 +47,8 @@ export function DialogoImportacion({ tipo, alCerrar }: { tipo: TipoInventario; a
         return
       }
       setResultado(informe)
-      clienteConsultas.invalidateQueries({ queryKey: ['inventario', tipo] })
+      // La planilla de la app trae los tres tipos: se refrescan todas las pestañas.
+      clienteConsultas.invalidateQueries({ queryKey: ['inventario'] })
     },
   })
 
@@ -69,12 +70,14 @@ export function DialogoImportacion({ tipo, alCerrar }: { tipo: TipoInventario; a
   )
 
   return (
-    <Dialogo titulo={`Importar planilla · ${titulo}`} alCerrar={alCerrar} pie={pie}>
+    <Dialogo titulo="Importar planilla" alCerrar={alCerrar} pie={pie}>
       {!resultado && (
         <>
           <p className="pista">
-            Elegí la planilla actual de Depósito, por ejemplo <code>{planilla}</code>. Se puede importar las veces que haga
-            falta: los ítems se actualizan (no se duplican) y el stock se ajusta con un movimiento en el historial.
+            Elegí la planilla que se descarga con <strong>Descargar planilla</strong>, ya completada: actualiza los tres tipos de
+            inventario a la vez. También sirve una planilla vieja de Depósito de {titulo.toLowerCase()}, por
+            ejemplo <code>{planilla}</code>. Se puede importar las veces que haga falta: los ítems se actualizan (no se
+            duplican) y el stock se ajusta con un movimiento en el historial.
           </p>
           <label className={`selector-archivo ${archivo ? 'con-archivo' : ''}`}>
             <input

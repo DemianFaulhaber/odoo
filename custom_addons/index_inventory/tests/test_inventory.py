@@ -115,6 +115,106 @@ class TestInventory(TransactionCase):
         with self.assertRaises(UserError):
             product.inventory_update({'image_1920': base64.b64encode(b'no es una imagen').decode()})
 
+    def test_price(self):
+        row = self.Product.inventory_create('raw', {'name': 'Con precio', 'inventory_price': 2.5})
+        self.assertEqual(row['price'], 2.5)
+        row = self.Product.browse(row['id']).inventory_update({'inventory_price': 3})
+        self.assertEqual(row['price'], 3)
+
+    # --- Planilla de la app ---------------------------------------------------
+
+    def _export(self):
+        import openpyxl
+        content = self.Product.inventory_export_xlsx()['content']
+        return openpyxl.load_workbook(io.BytesIO(base64.b64decode(content)))
+
+    @staticmethod
+    def _save(workbook):
+        buffer = io.BytesIO()
+        workbook.save(buffer)
+        return base64.b64encode(buffer.getvalue()).decode()
+
+    @staticmethod
+    def _find(sheet, header, value):
+        """(fila, {encabezado: columna}) de la fila cuyo `header` vale `value`."""
+        rows = list(sheet.iter_rows())
+        header_index = next(i for i, row in enumerate(rows) if [c.value for c in row][:1] == ['ID'])
+        columns = {cell.value: cell.column for cell in rows[header_index]}
+        for row in rows[header_index + 1:]:
+            if row[columns[header] - 1].value == value:
+                return row[0].row, columns
+        return None, columns
+
+    def test_template_roundtrip(self):
+        finished = self.Product.browse(self.Product.inventory_create('finished', {
+            'name': 'Unión doble', 'inventory_measure': '1/2"', 'default_code': 'UD1', 'inventory_price': 1,
+            'stock_min': 10, 'stock_max': 40,
+        })['id'])
+        finished.inventory_set_quantity(5)
+        raw = self.Product.browse(self.Product.inventory_create('raw', {'name': 'Tuerca', 'inventory_supplier': 'Dinox'})['id'])
+
+        workbook = self._export()
+        self.assertEqual(workbook.sheetnames, ['Instrucciones', 'Productos terminados', 'Semielaborados', 'Materia prima', '_index'])
+        sheet = workbook['Productos terminados']
+        row, columns = self._find(sheet, 'ID', finished.id)
+        self.assertEqual(sheet.cell(row, columns['Producto']).value, 'Unión doble')
+        self.assertEqual(sheet.cell(row, columns['Stock']).value, 5)
+        self.assertTrue(str(sheet.cell(row, columns['Estado']).value).startswith('=IF('))  # fórmula
+
+        # Sin cambios: no modifica nada
+        report = self.Product.inventory_import_xlsx('finished', self._save(workbook), dry_run=True)
+        self.assertEqual((report['created'], report['updated'], report['adjusted']), (0, 0, 0))
+        self.assertFalse(report['warnings'])
+
+        # Cambios: precio, stock, un ítem nuevo y un ID inexistente
+        sheet.cell(row, columns['Precio USD']).value = 7.5
+        sheet.cell(row, columns['Stock']).value = 12
+        new_row = sheet.max_row + 1
+        sheet.cell(new_row, columns['Producto']).value = 'Niple nuevo'
+        sheet.cell(new_row, columns['Unidad']).value = 'kg'
+        sheet.cell(new_row, columns['Stock']).value = 3
+        sheet.cell(new_row, columns['Precio USD']).value = 2
+        sheet.cell(new_row + 1, columns['ID']).value = 999999999
+        sheet.cell(new_row + 1, columns['Producto']).value = 'No existe'
+        raw_sheet = workbook['Materia prima']
+        raw_row, raw_columns = self._find(raw_sheet, 'ID', raw.id)
+        raw_sheet.cell(raw_row, raw_columns['Proveedor']).value = 'Acero FB'
+        file = self._save(workbook)
+
+        preview = self.Product.inventory_import_xlsx('finished', file, dry_run=True)
+        self.assertEqual((preview['created'], preview['updated'], preview['adjusted']), (1, 2, 2))
+        self.assertEqual(finished.inventory_price, 1)  # la vista previa no guarda
+
+        report = self.Product.inventory_import_xlsx('finished', file)
+        self.assertEqual((report['created'], report['updated'], report['adjusted']), (1, 2, 2))
+        self.assertEqual([w['message'] for w in report['warnings']], [f"No existe un ítem con ID 999999999: se ignoró la fila."])
+        self.assertEqual((finished.inventory_price, finished.qty_available), (7.5, 12))
+        self.assertEqual(raw.inventory_supplier, 'Acero FB')
+        new = self.Product.search([('name', '=', 'Niple nuevo'), ('inventory_kind', '=', 'finished')])
+        self.assertEqual((new.qty_available, new.inventory_price, new.uom_id), (3, 2, self.env.ref('uom.product_uom_kgm')))
+        self.assertIn('Importación planilla Index', finished.inventory_history()[0]['reason'])
+
+        # Re-exportar y volver a importar: nada que cambiar
+        again = self.Product.inventory_import_xlsx('finished', self._save(self._export()))
+        self.assertEqual((again['created'], again['updated'], again['adjusted']), (0, 0, 0))
+
+    def test_template_bad_values(self):
+        product = self.Product.browse(self.Product.inventory_create('semi', {
+            'name': 'Capuchón', 'inventory_used_for': 'Flexible', 'stock_min': 5, 'stock_max': 10, 'inventory_price': 1,
+        })['id'])
+        workbook = self._export()
+        sheet = workbook['Semielaborados']
+        row, columns = self._find(sheet, 'ID', product.id)
+        sheet.cell(row, columns['Precio USD']).value = 'caro'   # no es número: no se toca
+        sheet.cell(row, columns['Mín']).value = 50               # mayor que el máximo: máximo = mínimo
+        sheet.cell(row, columns['Stock']).value = None           # vacío: no se ajusta el stock
+        sheet.cell(row + 1, columns['ID']).value = product.id    # ID repetido
+        sheet.cell(row + 1, columns['Insumo']).value = 'Copia'
+        report = self.Product.inventory_import_xlsx('semi', self._save(workbook))
+        self.assertEqual(len(report['warnings']), 3)
+        self.assertEqual((product.inventory_price, product.stock_min, product.stock_max, product.name), (1, 50, 50, 'Capuchón'))
+        self.assertEqual(report['adjusted'], 0)
+
     def test_overview(self):
         self.Product.inventory_create('finished', {'name': 'Unión doble', 'inventory_measure': '1/2"'})
         rows = self.Product.inventory_overview('finished')

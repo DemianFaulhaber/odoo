@@ -1,8 +1,13 @@
+import json
+from datetime import datetime
 from unittest.mock import patch
 
 from odoo import Command, fields
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, TransactionCase, tagged
+
+from odoo.addons.sale_extension.models import usd_quote
+from odoo.addons.sale_extension.models.usd_quote import RATE_PARAM
 
 
 @tagged('post_install', '-at_install')
@@ -14,13 +19,27 @@ class TestSaleFlow(TransactionCase):
         cls.tax21 = cls._sale_tax(21)
         cls.tax105 = cls._sale_tax(10.5)
         cls.partner = cls.env['res.partner'].create({'name': 'Cliente test'})
-        cls.product_a = cls.env['product.product'].create({'name': 'A', 'list_price': 100, 'taxes_id': [Command.clear()]})
+        # Precio USD × cotización de prueba (100) = 100 y 250 pesos.
+        cls.product_a = cls.env['product.product'].create({
+            'name': 'A', 'list_price': 100, 'inventory_price': 1, 'taxes_id': [Command.clear()],
+        })
         cls.product_b = cls.env['product.product'].create({
-            'name': 'B', 'list_price': 250, 'taxes_id': [Command.clear()], 'item_delivery_lead': 7,
+            'name': 'B', 'list_price': 250, 'inventory_price': 2.5, 'taxes_id': [Command.clear()], 'item_delivery_lead': 7,
         })
         # Evita depender de wkhtmltopdf en los tests.
         patcher = patch.object(type(cls.env['ir.actions.report']), '_render_qweb_pdf', return_value=(b'%PDF-test', 'pdf'))
         cls.startClassPatcher(patcher)
+        # Ni de internet para la cotización del dólar.
+        cls.env['ir.config_parameter'].sudo().set_param(RATE_PARAM, False)
+        cls.rate_patcher = patch(f'{usd_quote.__name__}.fetch_official_usd_rate',
+                                 return_value=(100.0, datetime(2026, 12, 16, 15, 0)))
+        cls.fetch_rate = cls.startClassPatcher(cls.rate_patcher)
+
+    def setUp(self):
+        super().setUp()
+        self.fetch_rate.reset_mock()
+        self.fetch_rate.side_effect = None
+        self.fetch_rate.return_value = (100.0, datetime(2026, 12, 16, 15, 0))
 
     @classmethod
     def _sale_tax(cls, rate):
@@ -226,3 +245,90 @@ class TestSaleFlow(TransactionCase):
         self.assertEqual(sorted(attachments.mapped('name')), sorted([
             f'Presupuesto_{order.name}.pdf', f'Nota_de_pedido_{order.order_note_id}.pdf',
         ]))
+
+    # --- Presupuesto en dólares / pesos --------------------------------------
+
+    def _set_rate(self, rate):
+        """Cambia la cotización que "devuelve la API" y vacía la caché."""
+        self.fetch_rate.return_value = (rate, datetime(2026, 12, 17, 15, 0))
+        self.env['ir.config_parameter'].sudo().set_param(RATE_PARAM, False)
+
+    def test_peso_quote_uses_usd_price_times_rate(self):
+        order = self._order()
+        self.assertTrue(order.usd_pricing)
+        self.assertEqual(order.usd_rate, 100)
+        self.assertEqual(order.currency_id, self.env.ref('base.ARS'))
+        self.assertEqual(order.order_line.mapped('price_unit_usd'), [1, 2.5])
+        self.assertEqual(order.order_line.mapped('price_unit'), [100, 250])
+        self.assertEqual(order.amount_untaxed, 450)
+
+    def test_usd_quote(self):
+        order = self._order(quote_in_usd=True)
+        self.assertEqual(order.currency_id, self.env.ref('base.USD'))
+        self.assertEqual(order.order_line.mapped('price_unit'), [1, 2.5])
+        self.assertEqual(order.amount_untaxed, 4.5)
+        # Pasarlo a pesos recalcula con la cotización
+        order.quote_in_usd = False
+        self.assertEqual(order.currency_id, self.env.ref('base.ARS'))
+        self.assertEqual(order.order_line.mapped('price_unit'), [100, 250])
+
+    def test_usd_price_can_be_edited_per_line(self):
+        order = self._order()
+        order.order_line[0].price_unit_usd = 1.25
+        self.assertEqual(order.order_line[0].price_unit, 125)
+        # Una línea nueva toma el precio USD del ítem
+        order.write({'order_line': [Command.create({'product_id': self.product_b.id, 'price_unit_usd': 3})]})
+        self.assertEqual(order.order_line[-1].price_unit, 300)
+
+    def test_rate_refreshes_on_open_until_approved(self):
+        order = self._order()
+        self.assertEqual(order.usd_rate, 100)
+        self._set_rate(120.5)
+        result = order.action_refresh_usd_rate()
+        self.assertTrue(result['updated'])
+        self.assertEqual((result['previous'], result['rate']), (100, 120.5))
+        self.assertEqual(order.order_line.mapped('price_unit'), [120.5, 301.25])
+        # Misma cotización: no cambia nada
+        self.assertFalse(order.action_refresh_usd_rate()['updated'])
+
+        order.quotation_status = 'approved'
+        self._set_rate(200)
+        self.assertFalse(order.action_refresh_usd_rate()['updated'])
+        self.assertEqual(order.usd_rate, 120.5)
+        self.assertEqual(order.order_line.mapped('price_unit'), [120.5, 301.25])
+        with self.assertRaises(UserError):
+            order.usd_rate = 200
+
+    def test_usd_quote_is_not_refreshed(self):
+        order = self._order(quote_in_usd=True)
+        self._set_rate(150)
+        self.assertFalse(order.action_refresh_usd_rate()['updated'])
+        self.assertEqual(order.usd_rate, 100)
+
+    def test_rate_is_cached(self):
+        self.env['sale.order'].get_usd_rate()
+        self.env['sale.order'].get_usd_rate()
+        self.assertEqual(self.fetch_rate.call_count, 1)
+
+    def test_rate_api_down(self):
+        self.fetch_rate.side_effect = OSError('sin red')
+        # Sin cotización conocida: error claro
+        with self.assertRaises(UserError):
+            self.env['sale.order'].get_usd_rate()
+        # Con una conocida (aunque la caché esté vencida): se usa esa
+        self.env['ir.config_parameter'].sudo().set_param(RATE_PARAM, json.dumps({
+            'rate': 100.0, 'date': '2026-12-16 15:00:00', 'checked': '2000-01-01 00:00:00',
+        }))
+        order = self._order()
+        self.assertEqual(order.usd_rate, 100)
+        result = order.action_refresh_usd_rate()
+        self.assertFalse(result['error'])
+        self.assertEqual(result['rate'], 100)
+
+    def test_legacy_orders_keep_peso_prices(self):
+        order = self._order(usd_pricing=False)
+        self.assertEqual(order.order_line.mapped('price_unit'), [100, 250])
+        order.order_line[0].price_unit = 90
+        self._set_rate(150)
+        self.assertFalse(order.action_refresh_usd_rate()['updated'])
+        self.assertEqual(order.order_line.mapped('price_unit'), [90, 250])

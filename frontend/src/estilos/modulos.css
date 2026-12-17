@@ -196,6 +196,19 @@
   border-radius: 8px;
 }
 
+.archivo-lote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+  word-break: break-all;
+}
+
+.tabla-imagenes-lote select {
+  width: 100%;
+  min-width: 220px;
+}
+
 .imagen-item {
   display: grid;
   gap: 10px;

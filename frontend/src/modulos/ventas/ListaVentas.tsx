@@ -5,7 +5,7 @@ import { AvisoError } from '../../componentes/Aviso'
 import { EncabezadoPagina } from '../../componentes/EncabezadoPagina'
 import { Paginador } from '../../componentes/Paginador'
 import { Pestanas } from '../../componentes/Pestanas'
-import { formatearFecha, formatearMoneda } from '../../utilidades/formato'
+import { formatearDolares, formatearFecha, formatearMoneda } from '../../utilidades/formato'
 import { ETAPAS, type EtapaVenta, listarVentas } from './api'
 import { etiquetaDeOpcion, InsigniaEstadoVenta, useOpcionesVenta } from './componentes/opciones'
 
@@ -103,7 +103,7 @@ export function ListaVentas() {
                 <td><InsigniaEstadoVenta campo="order_note_state" valor={venta.order_note_state} /></td>
                 <td><InsigniaEstadoVenta campo="remito_status" valor={venta.remito_status} /></td>
                 <td><InsigniaEstadoVenta campo="bill_status" valor={venta.bill_status} /></td>
-                <td className="numero">{formatearMoneda(venta.amount_total)}</td>
+                <td className="numero">{(venta.quote_in_usd ? formatearDolares : formatearMoneda)(venta.amount_total)}</td>
               </tr>
             ))}
             {data && !data.ventas.length && <tr><td colSpan={9} className="celda-vacia">No hay ventas para mostrar.</td></tr>}

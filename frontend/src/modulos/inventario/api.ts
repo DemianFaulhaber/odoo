@@ -15,6 +15,8 @@ export type ItemInventario = {
   used_for: string
   supplier: string
   lead_time: string
+  /** Precio unitario en dólares */
+  price: number
   qty: number
   min: number
   max: number
@@ -34,6 +36,7 @@ export type ValoresItem = Partial<{
   inventory_used_for: string
   inventory_supplier: string
   inventory_lead_time: string
+  inventory_price: number
   stock_min: number
   stock_max: number
   qty_in_process: number
@@ -83,6 +86,17 @@ export const sumarCantidad = (idItem: number, diferencia: number, motivo?: strin
 
 export const obtenerHistorial = (idItem: number) =>
   llamarMetodo<MovimientoHistorial[]>(MODELO, 'inventory_history', [[idItem]])
+
+/** Descarga la planilla de inventario (los tres tipos, con los datos actuales) para completar y volver a importar. */
+export async function descargarPlanilla() {
+  const { filename, content } = await llamarMetodo<{ filename: string; content: string }>(MODELO, 'inventory_export_xlsx')
+  const bytes = Uint8Array.from(atob(content), (caracter) => caracter.charCodeAt(0))
+  const url = URL.createObjectURL(new Blob([bytes], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  }))
+  Object.assign(document.createElement('a'), { href: url, download: filename }).click()
+  URL.revokeObjectURL(url)
+}
 
 /** Sube la planilla .xlsx. Con soloVistaPrevia no se guarda nada: devuelve qué pasaría. */
 export async function importarPlanilla(tipo: TipoInventario, archivo: File, soloVistaPrevia: boolean) {

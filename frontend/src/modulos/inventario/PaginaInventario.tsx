@@ -1,11 +1,12 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { AvisoError } from '../../componentes/Aviso'
 import { EncabezadoPagina } from '../../componentes/EncabezadoPagina'
 import { Pestanas } from '../../componentes/Pestanas'
-import { type ItemInventario, listarItems, type TipoInventario } from './api'
+import { descargarPlanilla, type ItemInventario, listarItems, type TipoInventario } from './api'
 import { columnasDe } from './columnas'
+import { DialogoImagenesLote } from './componentes/DialogoImagenesLote'
 import { DialogoImportacion } from './componentes/DialogoImportacion'
 import { PanelItem } from './componentes/PanelItem'
 import { TarjetasDeEstado } from './componentes/TarjetasDeEstado'
@@ -21,6 +22,8 @@ export function PaginaInventario() {
   const [orden, setOrden] = useState<Orden>({ criterio: null, descendente: false })
   const [itemAbierto, setItemAbierto] = useState<ItemInventario | 'nuevo' | null>(null)
   const [importando, setImportando] = useState(false)
+  const [cargandoImagenes, setCargandoImagenes] = useState(false)
+  const descarga = useMutation({ mutationFn: descargarPlanilla })
 
   const cambiarParametro = (clave: 'tipo' | 'estado', valor: string | null) => {
     const nuevosParametros = new URLSearchParams(parametros)
@@ -51,7 +54,13 @@ export function PaginaInventario() {
             <button type="button" className="boton-secundario" onClick={() => exportarCsv(tipo, itemsVisibles)} disabled={!itemsVisibles.length}>
               Exportar CSV
             </button>
+            <button type="button" className="boton-secundario" onClick={() => descarga.mutate()} disabled={descarga.isPending}>
+              {descarga.isPending ? 'Preparando…' : 'Descargar planilla'}
+            </button>
             <button type="button" className="boton-secundario" onClick={() => setImportando(true)}>Importar planilla</button>
+            <button type="button" className="boton-secundario" onClick={() => setCargandoImagenes(true)} disabled={!items.length}>
+              Imágenes en lote
+            </button>
             <button type="button" className="boton-primario" onClick={() => setItemAbierto('nuevo')}>Nuevo ítem</button>
           </>
         }
@@ -82,7 +91,7 @@ export function PaginaInventario() {
         <span className="texto-suave chico">{itemsVisibles.length} de {items.length} ítems</span>
       </div>
 
-      <AvisoError error={error} />
+      <AvisoError error={error ?? descarga.error} />
 
       <div className="tabla-contenedor vidrio">
         <table className="tabla">
@@ -141,6 +150,7 @@ export function PaginaInventario() {
         />
       )}
       {importando && <DialogoImportacion tipo={tipo} alCerrar={() => setImportando(false)} />}
+      {cargandoImagenes && <DialogoImagenesLote tipo={tipo} items={items} alCerrar={() => setCargandoImagenes(false)} />}
     </section>
   )
 }

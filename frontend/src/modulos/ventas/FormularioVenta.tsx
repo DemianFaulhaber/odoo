@@ -1,18 +1,19 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { AvisoError } from '../../componentes/Aviso'
+import { Aviso, AvisoError } from '../../componentes/Aviso'
 import { Campo } from '../../componentes/Campo'
 import { EncabezadoPagina } from '../../componentes/EncabezadoPagina'
 import { SelectorRegistro } from '../../componentes/SelectorRegistro'
 import { urlReporte } from '../../odoo/enlaces'
+import { formatearFechaHora, formatearMoneda } from '../../utilidades/formato'
 import {
-  actualizarVenta, type BorradorLinea, comandosDeLineas, crearVenta, type EtapaVenta,
-  obtenerCamposEditablesPorEtapa, obtenerVenta, type ValoresVenta,
+  actualizarCotizacion, actualizarVenta, type BorradorLinea, comandosDeLineas, crearVenta, type EtapaVenta,
+  obtenerCamposEditablesPorEtapa, obtenerCotizacionDelDia, obtenerVenta, type ValoresVenta,
 } from './api'
 import {
   CAMPOS_DE_ESTADO, type CabeceraVenta, cabeceraDesdeVenta, calcularTotales, lineasDesdeVenta,
-  lineasDistintas, valoresCambiados, vencimientoSugerido,
+  lineasDistintas, usaPreciosEnDolares, valoresCambiados, vencimientoSugerido,
 } from './borradorVenta'
 import { BarraEtapas, SelectorOpcionVenta } from './componentes/opciones'
 import { TablaLineas } from './componentes/TablaLineas'
@@ -29,10 +30,28 @@ export function FormularioVenta() {
     queryFn: obtenerCamposEditablesPorEtapa,
     staleTime: Infinity,
   })
+  // Primero se pone al día la cotización (solo cambia algo si es un presupuesto en pesos sin aprobar),
+  // después se lee la venta. Se repite cada vez que se abre el formulario (gcTime 0).
+  const { data: actualizacionCotizacion, isFetched: cotizacionRevisada } = useQuery({
+    queryKey: ['cotizacion-al-abrir', idVenta],
+    queryFn: () => actualizarCotizacion(idVenta!),
+    enabled: !esNueva,
+    staleTime: Infinity,
+    gcTime: 0,
+    retry: false,
+  })
   const { data: venta, isPending, error: errorAlCargar } = useQuery({
     queryKey: ['venta', idVenta],
     queryFn: () => obtenerVenta(idVenta!),
-    enabled: !esNueva,
+    enabled: !esNueva && cotizacionRevisada,
+  })
+  // Presupuesto nuevo: la cotización del día, para estimar los precios en pesos antes de guardar.
+  const { data: cotizacionDelDia, error: errorCotizacionDelDia } = useQuery({
+    queryKey: ['cotizacion-del-dia'],
+    queryFn: obtenerCotizacionDelDia,
+    enabled: esNueva,
+    staleTime: 10 * 60 * 1000,
+    retry: false,
   })
 
   const cabeceraGuardada = useMemo(() => cabeceraDesdeVenta(venta), [venta])
@@ -47,15 +66,22 @@ export function FormularioVenta() {
     setLineas(lineasGuardadas)
   }, [cabeceraGuardada, lineasGuardadas])
 
+  useEffect(() => {
+    if (esNueva && cotizacionDelDia) {
+      setCabecera((actual) => (actual.usd_rate ? actual : { ...actual, usd_rate: cotizacionDelDia.rate }))
+    }
+  }, [esNueva, cotizacionDelDia])
+
   const etapa: EtapaVenta = venta?.sale_status ?? 'quotation'
   const esEditable = (campo: string) =>
     CAMPOS_DE_ESTADO.includes(campo) || Boolean(camposEditablesPorEtapa?.[etapa]?.includes(campo))
   const lineasEditables = esEditable('order_line')
+  const preciosEnDolares = usaPreciosEnDolares(venta)
 
   const cambiaronLineas = lineasDistintas(lineas, lineasGuardadas)
   const valoresDeCabecera = valoresCambiados(cabecera, cabeceraGuardada, esEditable)
   const hayCambios = esNueva || cambiaronLineas || Object.keys(valoresDeCabecera).length > 0
-  const totales = calcularTotales(venta, hayCambios, lineas, cabecera)
+  const totales = calcularTotales(venta, hayCambios, lineas, cabecera, preciosEnDolares)
 
   // Avisa si se cierra la pestaña con cambios sin guardar.
   useEffect(() => {
@@ -67,7 +93,7 @@ export function FormularioVenta() {
 
   const guardar = useMutation({
     mutationFn: async () => {
-      const comandos = lineasEditables && cambiaronLineas ? comandosDeLineas(venta?.lineas ?? [], lineas) : []
+      const comandos = lineasEditables && cambiaronLineas ? comandosDeLineas(venta?.lineas ?? [], lineas, preciosEnDolares) : []
       const valores: ValoresVenta = { ...valoresDeCabecera, ...(comandos.length ? { order_line: comandos } : {}) }
       if (esNueva) return crearVenta(valores)
       await actualizarVenta(idVenta, valores)
@@ -77,12 +103,14 @@ export function FormularioVenta() {
       setErrorAlGuardar(null)
       await clienteConsultas.invalidateQueries({ queryKey: ['ventas'] })
       await clienteConsultas.invalidateQueries({ queryKey: ['venta', idGuardado] })
+      // Puede haber cambiado de pesos a dólares (o al revés): que se revise la cotización.
+      await clienteConsultas.invalidateQueries({ queryKey: ['cotizacion-al-abrir', idGuardado] })
       if (esNueva) navegar(`/ventas/${idGuardado}`, { replace: true })
     },
     onError: (error: Error) => setErrorAlGuardar(error.message),
   })
 
-  if (!esNueva && isPending) return <p className="vacio">Cargando…</p>
+  if (!esNueva && isPending && !errorAlCargar) return <p className="vacio">Cargando…</p>
   if (errorAlCargar) return <AvisoError error={errorAlCargar} />
 
   const cambiar = <Clave extends keyof CabeceraVenta>(clave: Clave, valor: CabeceraVenta[Clave]) =>
@@ -104,6 +132,12 @@ export function FormularioVenta() {
       return
     }
     guardar.mutate()
+  }
+
+  function ayudaCotizacion() {
+    if (etapa !== 'quotation') return 'Fija desde que se aprobó el presupuesto'
+    const fecha = venta?.usd_rate_date || cotizacionDelDia?.date
+    return `Oficial BNA venta${fecha ? ` al ${formatearFechaHora(fecha)}` : ''}. Se actualiza al abrir hasta que se apruebe`
   }
 
   const mostrarNotaDePedido = etapa !== 'quotation'
@@ -139,6 +173,17 @@ export function FormularioVenta() {
 
       {!esNueva && <BarraEtapas etapaActual={etapa} />}
       <AvisoError error={errorAlGuardar} />
+      {actualizacionCotizacion?.updated && actualizacionCotizacion.rate && (
+        <Aviso tipo="info">
+          Se actualizó la cotización del dólar a {formatearMoneda(actualizacionCotizacion.rate)}
+          {actualizacionCotizacion.previous ? ` (antes ${formatearMoneda(actualizacionCotizacion.previous)})` : ''}.
+          Los precios en pesos se recalcularon.
+        </Aviso>
+      )}
+      {actualizacionCotizacion?.error && (
+        <Aviso tipo="error">{actualizacionCotizacion.error} Se mantiene la cotización anterior.</Aviso>
+      )}
+      {preciosEnDolares && !cabecera.quote_in_usd && <AvisoError error={errorCotizacionDelDia} />}
 
       <section className="tarjeta vidrio grilla-campos">
         <Campo etiqueta="Cliente" obligatorio>
@@ -174,6 +219,23 @@ export function FormularioVenta() {
           <input type="number" min={0} step="0.5" value={cabecera.taxes} disabled={!esEditable('taxes')}
                  onChange={(evento) => cambiar('taxes', Number(evento.target.value))} />
         </Campo>
+        {preciosEnDolares && (
+          <>
+            <Campo etiqueta="Moneda" ayuda={cabecera.quote_in_usd ? 'Precios en dólares, sin conversión' : 'Precios USD × dólar oficial BNA'}>
+              <span className="opcion-casilla">
+                <input type="checkbox" checked={cabecera.quote_in_usd} disabled={!esEditable('quote_in_usd')}
+                       onChange={(evento) => cambiar('quote_in_usd', evento.target.checked)} />
+                Presupuesto en dólares
+              </span>
+            </Campo>
+            {!cabecera.quote_in_usd && (
+              <Campo etiqueta="Cotización del dólar" ayuda={ayudaCotizacion()}>
+                <input type="number" min={0} step="0.01" value={cabecera.usd_rate || ''} disabled={!esEditable('usd_rate')}
+                       onChange={(evento) => cambiar('usd_rate', Number(evento.target.value))} />
+              </Campo>
+            )}
+          </>
+        )}
         <Campo etiqueta="Estado de presupuesto">
           <SelectorOpcionVenta campo="quotation_status" permitirVacio={false} valor={cabecera.quotation_status}
                                alCambiar={(valor) => cambiar('quotation_status', valor)} />
@@ -188,6 +250,8 @@ export function FormularioVenta() {
         porcentajeDescuento={cabecera.discount}
         porcentajeImpuestos={cabecera.taxes}
         totales={totales}
+        cabecera={cabecera}
+        preciosEnDolares={preciosEnDolares}
       />
 
       {mostrarNotaDePedido && (

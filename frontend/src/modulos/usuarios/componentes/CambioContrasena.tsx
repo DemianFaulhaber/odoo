@@ -30,7 +30,7 @@ export function CambioContrasena({ idUsuario }: { idUsuario: number }) {
     <form className="tarjeta vidrio" onSubmit={enviar}>
       <h2>Contraseña</h2>
       <p className="pista">Asigná una contraseña nueva y pasásela a la persona. Mínimo {LARGO_MINIMO} caracteres.</p>
-      <div className="grilla-campos">
+      <div className="grilla-campos" style={{ marginBottom: '1vw' }}>
         <Campo etiqueta="Contraseña nueva">
           <input type="password" autoComplete="new-password" value={contrasena} onChange={(evento) => setContrasena(evento.target.value)} />
         </Campo>
@@ -40,7 +40,8 @@ export function CambioContrasena({ idUsuario }: { idUsuario: number }) {
       </div>
       <AvisoError error={cambiar.error} />
       {cambiar.isSuccess && <Aviso tipo="ok">Contraseña cambiada.</Aviso>}
-      <button className="boton-secundario" disabled={!esValida || cambiar.isPending}>
+      <button className="boton-secundario" disabled={!esValida || cambiar.isPending}
+      style={{ marginTop: '1vw' }}>
         {cambiar.isPending ? 'Cambiando…' : 'Cambiar contraseña'}
       </button>
     </form>

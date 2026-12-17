@@ -104,6 +104,9 @@
                 <xpath expr="(//group[@name='order_details']/field[@name='date_order'])[last()]" position="after">
                     <field name="discount" string="Descuento" readonly="sale_status != 'quotation'"/>
                     <field name="taxes" string="Impuestos (%)" readonly="sale_status != 'quotation'"/>
+                    <field name="usd_pricing" invisible="1"/>
+                    <field name="quote_in_usd" invisible="not usd_pricing" readonly="sale_status != 'quotation'"/>
+                    <field name="usd_rate" invisible="not usd_pricing or quote_in_usd" readonly="sale_status != 'quotation'"/>
                     <field name="quotation_status" string="Estado de Presupuesto"/>
                 </xpath>
             </field>
@@ -217,6 +220,13 @@
                 </xpath>
                 <xpath expr="//field[@name='order_line']/list/field[@name='tax_id']" position="attributes">
                     <attribute name="readonly">1</attribute>
+                </xpath>
+                <!-- Con precios en dólares se carga el precio USD; el precio final lo calcula la cotización -->
+                <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="before">
+                    <field name="price_unit_usd" column_invisible="not parent.usd_pricing"/>
+                </xpath>
+                <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="attributes">
+                    <attribute name="readonly">parent.usd_pricing or qty_invoiced &gt; 0</attribute>
                 </xpath>
             </field>
         </record>

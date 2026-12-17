@@ -22,7 +22,7 @@ STOCK_STATES = [
 # Campos que el front de React puede leer/escribir directamente.
 INVENTORY_DATA_FIELDS = (
     'name', 'default_code', 'inventory_measure', 'inventory_used_for', 'inventory_supplier',
-    'inventory_lead_time', 'stock_min', 'stock_max', 'qty_in_process', 'process_ref',
+    'inventory_lead_time', 'inventory_price', 'stock_min', 'stock_max', 'qty_in_process', 'process_ref',
 )
 # La imagen se escribe (en base64) pero no se lee por acá: el front la pide a /web/image.
 INVENTORY_EDITABLE_FIELDS = (*INVENTORY_DATA_FIELDS, 'image_1920')
@@ -62,6 +62,9 @@ class ProductTemplate(models.Model):
     inventory_used_for = fields.Char(string="Se usa en", help="Producto o línea donde se usa (columna PARA / PRODUCTO de las planillas).")
     inventory_supplier = fields.Char(string="Proveedor")
     inventory_lead_time = fields.Char(string="Tiempo de reposición")
+    # Aparte del precio de venta (list_price, en pesos), que es el que usan los presupuestos.
+    inventory_price = fields.Float(string="Precio (USD)", digits='Product Price',
+                                   help="Precio unitario del ítem en dólares.")
     stock_min = fields.Float(string="Stock mínimo", digits='Product Unit of Measure')
     stock_max = fields.Float(string="Stock máximo", digits='Product Unit of Measure')
     qty_in_process = fields.Float(string="En proceso", digits='Product Unit of Measure',
@@ -131,6 +134,7 @@ class ProductTemplate(models.Model):
             'used_for': self.inventory_used_for or '',
             'supplier': self.inventory_supplier or '',
             'lead_time': self.inventory_lead_time or '',
+            'price': self.inventory_price,
             'qty': self.qty_available,
             'min': self.stock_min,
             'max': self.stock_max,
