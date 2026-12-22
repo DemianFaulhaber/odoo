@@ -6,7 +6,10 @@ import type { RouteObject } from 'react-router'
  * 2. exportar un ModuloApp desde modulos/<nombre>/index.ts,
  * 3. sumarlo a la lista MODULOS en modulos/registro.ts.
  * El menú, la página de inicio y las rutas se arman solos a partir de esa lista.
- */
+ *
+*/
+
+
 export type ModuloApp = {
   /** Ruta base, sin barra: "ventas" → /app/ventas */
   ruta: string

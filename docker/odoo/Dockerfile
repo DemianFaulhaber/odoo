@@ -20,10 +20,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libpq5 libldap-2.5-0 libsasl2-2 libxml2 libxslt1.1 libjpeg62-turbo zlib1g \
         postgresql-client curl ca-certificates \
         fontconfig fonts-dejavu-core fonts-noto-core xfonts-75dpi xfonts-base libxrender1 libxext6 \
-    && curl -fsSL -o /tmp/wkhtmltox.deb \
-        "https://github.com/wkhtmltopdf/packaging/releases/download/${WKHTMLTOPDF_VERSION}/wkhtmltox_${WKHTMLTOPDF_VERSION}.bookworm_${TARGETARCH:-amd64}.deb" \
-    && apt-get install -y --no-install-recommends /tmp/wkhtmltox.deb \
-    && rm -rf /tmp/wkhtmltox.deb /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/*
+
+# wkhtmltopdf (PDFs). Se descarga con descargar.py (ver ahí por qué no curl). Sin acceso a GitHub,
+# dejá el .deb en docker/odoo/vendor/ (ver el README de esa carpeta) y se usa ese.
+COPY docker/odoo/vendor/ /tmp/vendor/
+COPY docker/odoo/descargar.py /tmp/descargar.py
+RUN set -eu; \
+    deb="wkhtmltox_${WKHTMLTOPDF_VERSION}.bookworm_${TARGETARCH:-amd64}.deb"; \
+    if [ -f "/tmp/vendor/$deb" ]; then \
+        echo "wkhtmltopdf: usando docker/odoo/vendor/$deb"; cp "/tmp/vendor/$deb" /tmp/wkhtmltox.deb; \
+    else \
+        echo "wkhtmltopdf: descargando $deb"; \
+        python /tmp/descargar.py \
+            "https://github.com/wkhtmltopdf/packaging/releases/download/${WKHTMLTOPDF_VERSION}/$deb" /tmp/wkhtmltox.deb; \
+    fi; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends /tmp/wkhtmltox.deb; \
+    rm -rf /tmp/wkhtmltox.deb /tmp/vendor /tmp/descargar.py /var/lib/apt/lists/*
 
 COPY --from=deps /opt/venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH \

@@ -2,6 +2,7 @@ import type { ModuloApp } from '../tipos'
 import { FormularioVenta } from './FormularioVenta'
 import { ListaVentas } from './ListaVentas'
 
+
 export const moduloVentas: ModuloApp = {
   ruta: 'ventas',
   titulo: 'Ventas',
