@@ -1,0 +1,4 @@
+<odoo>
+    <!-- Fechas dd/mm/aaaa en todos los idiomas (ver models/res_lang.py) -->
+    <function model="res.lang" name="_index_force_date_format"/>
+</odoo>

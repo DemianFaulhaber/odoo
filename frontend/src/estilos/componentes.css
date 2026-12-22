@@ -648,3 +648,54 @@ a.boton-primario {
   border: 1px solid var(--linea);
   border-radius: 999px;
 }
+
+/* Fecha dd/mm/aaaa + botón de calendario (ver EntradaFecha.tsx) */
+.entrada-fecha {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.entrada-fecha > input[type='text'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.entrada-fecha > input[aria-invalid='true'] {
+  border-color: var(--peligro);
+}
+
+.entrada-fecha > .boton-icono {
+  flex: none;
+}
+
+/* El selector nativo solo aporta el calendario: invisible, abajo del botón. */
+.campo-control .entrada-fecha > .entrada-fecha-selector,
+.entrada-fecha > .entrada-fecha-selector {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  min-height: 0;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.entrada-fecha-hora {
+  display: flex;
+  gap: 6px;
+}
+
+.entrada-fecha-hora > .entrada-fecha {
+  flex: 1;
+}
+
+.campo-control .entrada-fecha-hora > input,
+.entrada-fecha-hora > input {
+  width: 5.5em;
+  flex: none;
+}

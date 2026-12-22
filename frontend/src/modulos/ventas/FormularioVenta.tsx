@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router'
 import { Aviso, AvisoError } from '../../componentes/Aviso'
 import { Campo } from '../../componentes/Campo'
 import { EncabezadoPagina } from '../../componentes/EncabezadoPagina'
+import { EntradaFecha } from '../../componentes/EntradaFecha'
 import { SelectorRegistro } from '../../componentes/SelectorRegistro'
 import { urlReporte } from '../../odoo/enlaces'
 import { formatearFechaHora, formatearMoneda } from '../../utilidades/formato'
@@ -196,16 +197,16 @@ export function FormularioVenta() {
           />
         </Campo>
         <Campo etiqueta="Fecha de cotización">
-          <input type="date" value={cabecera.date_order} disabled={!esEditable('date_order')}
-                 onChange={(evento) => cambiarFechaDeCotizacion(evento.target.value)} />
+          <EntradaFecha valor={cabecera.date_order} deshabilitado={!esEditable('date_order')} requerido
+                      alCambiar={(fecha) => fecha && cambiarFechaDeCotizacion(fecha)} />
         </Campo>
         <Campo etiqueta="Vencimiento" ayuda={esEditable('validity_date') ? 'Se sugiere a 10 días de la cotización' : undefined}>
-          <input type="date" value={cabecera.validity_date || ''} disabled={!esEditable('validity_date')}
-                 onChange={(evento) => cambiar('validity_date', evento.target.value || false)} />
+          <EntradaFecha valor={cabecera.validity_date} deshabilitado={!esEditable('validity_date')}
+                      alCambiar={(fecha) => cambiar('validity_date', fecha)} />
         </Campo>
         <Campo etiqueta="Fecha de entrega" ayuda={esNueva ? 'Se sugiere según el stock al guardar' : undefined}>
-          <input type="date" value={cabecera.delivery_date || ''} disabled={!esEditable('delivery_date')}
-                 onChange={(evento) => cambiar('delivery_date', evento.target.value || false)} />
+          <EntradaFecha valor={cabecera.delivery_date} deshabilitado={!esEditable('delivery_date')}
+                      alCambiar={(fecha) => cambiar('delivery_date', fecha)} />
         </Campo>
         <Campo etiqueta="Lugar de entrega">
           <SelectorOpcionVenta campo="delivery_method" valor={cabecera.delivery_method} deshabilitado={!esEditable('delivery_method')}
@@ -263,8 +264,8 @@ export function FormularioVenta() {
                                    alCambiar={(valor) => cambiar('order_note_state', valor)} />
             </Campo>
             <Campo etiqueta="Fecha de nota de pedido">
-              <input type="date" value={cabecera.order_note_date || ''} disabled={!esEditable('order_note_date')}
-                     onChange={(evento) => cambiar('order_note_date', evento.target.value || false)} />
+              <EntradaFecha valor={cabecera.order_note_date} deshabilitado={!esEditable('order_note_date')}
+                      alCambiar={(fecha) => cambiar('order_note_date', fecha)} />
             </Campo>
             <Campo etiqueta="Orden de compra del cliente">
               <SelectorOpcionVenta campo="buy_order" valor={cabecera.buy_order} deshabilitado={!esEditable('buy_order')}
@@ -277,8 +278,8 @@ export function FormularioVenta() {
               </Campo>
             )}
             <Campo etiqueta="Fecha orden de compra">
-              <input type="date" value={cabecera.buy_order_date || ''} disabled={!esEditable('buy_order_date')}
-                     onChange={(evento) => cambiar('buy_order_date', evento.target.value || false)} />
+              <EntradaFecha valor={cabecera.buy_order_date} deshabilitado={!esEditable('buy_order_date')}
+                      alCambiar={(fecha) => cambiar('buy_order_date', fecha)} />
             </Campo>
           </div>
         </section>
@@ -297,8 +298,8 @@ export function FormularioVenta() {
                      onChange={(evento) => cambiar('remito_number', evento.target.value || false)} />
             </Campo>
             <Campo etiqueta="Fecha de remito">
-              <input type="date" value={cabecera.remito_date || ''} disabled={!esEditable('remito_date')}
-                     onChange={(evento) => cambiar('remito_date', evento.target.value || false)} />
+              <EntradaFecha valor={cabecera.remito_date} deshabilitado={!esEditable('remito_date')}
+                      alCambiar={(fecha) => cambiar('remito_date', fecha)} />
             </Campo>
           </div>
         </section>
@@ -317,8 +318,8 @@ export function FormularioVenta() {
                      onChange={(evento) => cambiar('bill_number', Number(evento.target.value))} />
             </Campo>
             <Campo etiqueta="Fecha de factura">
-              <input type="date" value={cabecera.bill_date || ''} disabled={!esEditable('bill_date')}
-                     onChange={(evento) => cambiar('bill_date', evento.target.value || false)} />
+              <EntradaFecha valor={cabecera.bill_date} deshabilitado={!esEditable('bill_date')}
+                      alCambiar={(fecha) => cambiar('bill_date', fecha)} />
             </Campo>
           </div>
         </section>

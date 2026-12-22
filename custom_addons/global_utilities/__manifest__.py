@@ -11,13 +11,13 @@ LQ Modules to easy work on anothers
     'author': "Faulhaber Demian",
     
     'category': 'Uncategorized',
-    'version': '0.1',
+    'version': '0.2',
 
     # any module necessary for this one to work correctly
     'depends': ['base'],
 
-    'data':[
-        
+    'data': [
+        'data/res_lang.xml',
     ],
 
     'assets': {

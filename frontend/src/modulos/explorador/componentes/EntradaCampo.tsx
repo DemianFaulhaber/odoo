@@ -1,3 +1,4 @@
+import { EntradaFecha, EntradaFechaHora } from '../../../componentes/EntradaFecha'
 import { SelectorRegistro } from '../../../componentes/SelectorRegistro'
 import type { DescripcionCampo, ValorRelacionado } from '../../../odoo/vistas'
 import { ValorCampo } from './ValorCampo'
@@ -43,11 +44,10 @@ export function EntradaCampo({ campo, valor, alCambiar }: Props) {
         />
       )
     case 'date':
-      return <input type="date" value={valor ? String(valor) : ''} required={campo.required}
-                    onChange={(evento) => alCambiar(evento.target.value || false)} />
+      return <EntradaFecha valor={valor ? String(valor) : false} requerido={campo.required} alCambiar={alCambiar} />
     case 'datetime':
-      return <input type="datetime-local" value={valor ? utcAInputLocal(String(valor)) : ''} required={campo.required}
-                    onChange={(evento) => alCambiar(evento.target.value ? inputLocalAUtc(evento.target.value) : false)} />
+      return <EntradaFechaHora valor={valor ? utcAInputLocal(String(valor)) : false} requerido={campo.required}
+                               alCambiar={(local) => alCambiar(local ? inputLocalAUtc(local) : false)} />
     case 'selection':
       return (
         <select value={valor ? String(valor) : ''} required={campo.required} onChange={(evento) => alCambiar(evento.target.value || false)}>
